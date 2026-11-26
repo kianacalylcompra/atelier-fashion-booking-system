@@ -1,0 +1,195 @@
+
+<!-- ATELIER RECAPTCHA V2 SCRIPT -->
+<!-- Supports Login and Multi-Step Registration -->
+
+<script>
+(function () {
+    "use strict";
+
+    let captchaApiReady = false;
+
+    // ==========================================
+    // RENDER VISIBLE CAPTCHA WIDGETS
+    // ==========================================
+
+    function renderVisibleCaptchas() {
+
+        if (
+            !captchaApiReady ||
+            !window.grecaptcha ||
+            typeof window.grecaptcha.render !== "function"
+        ) {
+            return;
+        }
+
+        const widgets = document.querySelectorAll(
+            ".atelier-recaptcha"
+        );
+
+        widgets.forEach(function (element) {
+
+            // Never render the same widget twice.
+            if (element.dataset.rendered === "yes") {
+                return;
+            }
+
+            // Skip CAPTCHA widgets inside hidden
+            // tabs or registration steps.
+            if (element.closest("[hidden]")) {
+                return;
+            }
+
+            const siteKey = element.dataset.sitekey;
+
+            if (!siteKey) {
+                console.error(
+                    "Atelier reCAPTCHA site key is missing."
+                );
+                return;
+            }
+
+            try {
+
+                const widgetId = window.grecaptcha.render(
+                    element,
+                    {
+                        sitekey: siteKey,
+                        theme: "light",
+                        size: (
+                            window.innerWidth < 420
+                                ? "compact"
+                                : "normal"
+                        )
+                    }
+                );
+
+                element.dataset.rendered = "yes";
+                element.dataset.widgetId = String(
+                    widgetId
+                );
+
+            } catch (error) {
+
+                console.error(
+                    "Atelier reCAPTCHA rendering failed:",
+                    error
+                );
+
+            }
+        });
+    }
+
+    // ==========================================
+    // GOOGLE RECAPTCHA API CALLBACK
+    // ==========================================
+
+    window.atelierRecaptchaLoaded = function () {
+
+        captchaApiReady = true;
+
+        renderVisibleCaptchas();
+
+    };
+
+    // ==========================================
+    // SUPPORT LOGIN / REGISTER TAB SWITCHING
+    // ==========================================
+
+    document.addEventListener(
+        "click",
+        function (event) {
+
+            const button = event.target.closest(
+                "[data-tab], [data-switch]"
+            );
+
+            if (!button) {
+                return;
+            }
+
+            // Run after the tab switching code
+            // updates the visible panel.
+            window.setTimeout(
+                renderVisibleCaptchas,
+                0
+            );
+        }
+    );
+
+    // ==========================================
+    // SUPPORT MULTI-STEP REGISTRATION
+    // ==========================================
+
+    // Observe changes to the hidden attribute.
+    // When Step 3 becomes visible, the CAPTCHA
+    // will render automatically.
+
+    const captchaObserver = new MutationObserver(
+        function (mutations) {
+
+            const visibilityChanged = mutations.some(
+                function (mutation) {
+
+                    return (
+                        mutation.type === "attributes" &&
+                        mutation.attributeName === "hidden"
+                    );
+
+                }
+            );
+
+            if (visibilityChanged) {
+                renderVisibleCaptchas();
+            }
+        }
+    );
+
+    function initializeCaptchaObserver() {
+
+        const authLayout = document.querySelector(
+            ".auth-layout"
+        );
+
+        if (!authLayout) {
+            return;
+        }
+
+        captchaObserver.observe(
+            authLayout,
+            {
+                attributes: true,
+                attributeFilter: ["hidden"],
+                subtree: true
+            }
+        );
+
+        renderVisibleCaptchas();
+    }
+
+    // ==========================================
+    // INITIALIZE ON PAGE LOAD
+    // ==========================================
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initializeCaptchaObserver
+        );
+
+    } else {
+
+        initializeCaptchaObserver();
+
+    }
+
+})();
+</script>
+
+<!-- GOOGLE RECAPTCHA V2 API -->
+
+<script
+    src="https://www.google.com/recaptcha/api.js?onload=atelierRecaptchaLoaded&amp;render=explicit"
+    async
+    defer
+></script>

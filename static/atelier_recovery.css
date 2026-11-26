@@ -1,0 +1,748 @@
+
+/* ==========================================
+   ATELIER STUDIO
+   COMPACT ACCOUNT RECOVERY DESIGN
+   Midnight Burgundy × Champagne Gold × Soft Ivory
+   ========================================== */
+
+/* PAGE BACKGROUND */
+
+.atelier-recovery {
+    position: relative;
+    isolation: isolate;
+}
+
+.atelier-recovery::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 420px;
+    height: 420px;
+    top: 0;
+    left: -140px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(220, 162, 164, .23),
+        transparent 72%
+    );
+    filter: blur(15px);
+    pointer-events: none;
+    animation: recovery-atmosphere 12s ease-in-out infinite;
+}
+
+/* SHARED CARD */
+
+.atelier-recovery .recovery-card {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    padding: 28px 32px;
+    border: 1px solid #e8d4cc;
+    border-radius: 20px;
+    background: #fffdfb;
+    box-shadow:
+        0 20px 50px rgba(94, 60, 58, .11),
+        0 3px 12px rgba(94, 60, 58, .035);
+    overflow: hidden;
+    animation: recovery-card-enter .6s ease both;
+}
+
+.atelier-recovery .recovery-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        #71454e,
+        #a77578,
+        #eac5bb,
+        #a77578
+    );
+    background-size: 200% 100%;
+    animation: recovery-shimmer 11s ease-in-out infinite;
+}
+
+/* TOP BRANDING */
+
+.recovery-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.recovery-mini-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #71454e;
+    font-size: .70rem;
+    font-weight: 700;
+    letter-spacing: .09em;
+}
+
+.recovery-mini-brand span {
+    color: #a77578;
+    font-size: 1rem;
+}
+
+.recovery-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border: 1px solid #ead8d0;
+    border-radius: 99px;
+    background: #f7ece8;
+    color: #71454e;
+    font-size: .64rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.recovery-status-pill::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #52775d;
+}
+
+/* ANIMATED EMBLEM */
+
+.recovery-emblem {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 15px;
+    border: 1px solid #e5c9c5;
+    border-radius: 17px;
+    background: linear-gradient(
+        145deg,
+        #f4e8e3,
+        #fff9f5
+    );
+    color: #71454e;
+    box-shadow:
+        0 0 0 7px rgba(167, 117, 120, .045),
+        0 10px 20px rgba(113, 69, 78, .09);
+    animation: recovery-float 5.5s ease-in-out infinite;
+}
+
+.recovery-emblem::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border: 1px solid rgba(167, 117, 120, .2);
+    border-radius: 24px;
+    pointer-events: none;
+    animation: recovery-halo 4s ease-in-out infinite;
+}
+
+.recovery-emblem svg {
+    width: 31px;
+    height: 31px;
+    stroke: currentColor;
+}
+
+/* HEADINGS */
+
+.recovery-eyebrow {
+    display: block;
+    margin-bottom: 6px;
+    text-align: center;
+    color: #a77578;
+}
+
+.recovery-card .recovery-title {
+    margin: 6px 0 9px;
+    color: #58343d;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.recovery-title em {
+    color: #a77578;
+}
+
+.recovery-description {
+    max-width: 470px;
+    margin: 0 auto 12px;
+    color: #776e6a;
+    font-size: .82rem;
+    line-height: 1.55;
+    text-align: center;
+}
+
+/* RECOVERY PROGRESS */
+
+.recovery-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    margin: 15px 0 15px;
+}
+
+.recovery-step {
+    height: 5px;
+    border-radius: 99px;
+    background: #eddfd9;
+}
+
+.recovery-step.is-complete {
+    background: #b99498;
+}
+
+.recovery-step.is-active {
+    background: #71454e;
+    box-shadow: 0 0 10px rgba(113, 69, 78, .13);
+}
+
+.recovery-step-label {
+    margin: -5px 0 12px;
+    color: #94817e;
+    font-size: .72rem;
+    text-align: center;
+}
+
+/* SECURITY NOTICE */
+
+.recovery-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 14px 0;
+    padding: 11px 13px;
+    border: 1px solid #e8d8d0;
+    border-left: 4px solid #a77578;
+    border-radius: 11px;
+    background: #fcf4ef;
+    color: #765762;
+    font-size: .77rem;
+    line-height: 1.55;
+    text-align: left;
+}
+
+.recovery-notice-icon {
+    flex-shrink: 0;
+    color: #71454e;
+    font-size: 1.1rem;
+    line-height: 1.1;
+}
+
+.recovery-notice strong {
+    color: #58343d;
+}
+
+/* FORM FIELDS */
+
+.recovery-form {
+    margin-top: 14px;
+    text-align: left;
+}
+
+.recovery-field {
+    margin-bottom: 14px;
+}
+
+.recovery-field > label {
+    display: block;
+    margin-bottom: 6px;
+    color: #574a46;
+    font-size: .80rem;
+    font-weight: 700;
+}
+
+.recovery-field .atelier-input {
+    width: 100%;
+    min-height: 43px;
+    border: 1px solid #e2d1c9;
+    border-radius: 10px;
+    background: #fffcfa;
+    color: #342b2a;
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease,
+        background-color .25s ease;
+}
+
+.recovery-field .atelier-input:hover {
+    border-color: #caa8a6;
+}
+
+.recovery-field .atelier-input:focus {
+    background: #ffffff;
+    border-color: #a77578;
+    box-shadow:
+        0 0 0 4px rgba(167, 117, 120, .13),
+        0 5px 15px rgba(113, 69, 78, .045);
+}
+
+.recovery-required {
+    color: #a15463;
+}
+
+.recovery-helper {
+    margin: 5px 0 0;
+    color: #8c7975;
+    font-size: .72rem;
+    line-height: 1.5;
+}
+
+/* PASSWORD FIELD AND VISIBILITY */
+
+.recovery-password-field {
+    position: relative;
+}
+
+.recovery-password-field .atelier-input {
+    padding-right: 66px;
+}
+
+.recovery-toggle {
+    position: absolute;
+    top: 50%;
+    right: 9px;
+    transform: translateY(-50%);
+    padding: 8px 5px;
+    border: 0;
+    background: transparent;
+    color: #71454e;
+    font-size: .73rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.recovery-toggle:hover {
+    color: #a77578;
+}
+
+.recovery-password-field input::-ms-reveal {
+    display: none;
+}
+
+/* PRIMARY BUTTON */
+
+.recovery-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px 15px;
+    border: 0;
+    border-radius: 11px;
+    background: linear-gradient(
+        120deg,
+        #97616c,
+        #71454e
+    );
+    color: #ffffff;
+    font-size: .84rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 9px 19px rgba(113, 69, 78, .14);
+    transition:
+        background .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.recovery-submit:hover:not(:disabled) {
+    background: linear-gradient(
+        120deg,
+        #85525e,
+        #58343d
+    );
+    transform: translateY(-2px);
+    box-shadow: 0 13px 25px rgba(113, 69, 78, .2);
+}
+
+.recovery-submit:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.recovery-submit:disabled {
+    opacity: .7;
+    cursor: not-allowed;
+}
+
+.recovery-submit-arrow {
+    margin-left: auto;
+    font-size: 1.05rem;
+}
+
+/* ERROR / SUCCESS MESSAGES */
+
+.recovery-inline-alert {
+    margin: 10px 0;
+    padding: 10px 12px;
+    border: 1px solid #e6c4c1;
+    border-radius: 10px;
+    background: #f8eae8;
+    color: #93404d;
+    font-size: .8rem;
+    line-height: 1.5;
+    animation: recovery-notice-enter .25s ease both;
+}
+
+.recovery-inline-alert[hidden] {
+    display: none !important;
+}
+
+.recovery-valid-hint {
+    color: #52775d;
+}
+
+.recovery-invalid-hint {
+    color: #a34553;
+}
+
+/* PASSWORD STRENGTH METER */
+
+.atelier-strength {
+    margin: 10px 0 15px;
+}
+
+.atelier-strength-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    color: #695a55;
+    font-size: .79rem;
+}
+
+.atelier-strength-heading strong {
+    color: #71454e;
+    font-weight: 700;
+}
+
+.atelier-strength-bars {
+    display: flex;
+    gap: 6px;
+}
+
+.atelier-strength-bar {
+    flex: 1;
+    height: 7px;
+    border-radius: 99px;
+    background: #e9ddd6;
+    transition:
+        background-color .3s ease,
+        box-shadow .3s ease;
+}
+
+.atelier-strength-bar.weak {
+    background: #c65f60;
+}
+
+.atelier-strength-bar.medium {
+    background: #d49a3a;
+}
+
+.atelier-strength-bar.strong {
+    background: #52775d;
+    box-shadow: 0 0 8px rgba(82, 119, 93, .14);
+}
+
+.atelier-password-policy {
+    margin: 8px 0 0;
+    color: #796b65;
+    font-size: .73rem;
+    line-height: 1.55;
+}
+
+/* SUCCESSFUL SECURITY QUESTION ENROLLMENT */
+
+.recovery-success {
+    padding: 20px 18px;
+    margin: 18px 0;
+    border: 1px solid #ccdacb;
+    border-radius: 15px;
+    background: linear-gradient(
+        135deg,
+        #edf2ec,
+        #f9fcf8
+    );
+    text-align: center;
+    color: #42694d;
+}
+
+.recovery-success-icon {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: #dceadd;
+    color: #52775d;
+    font-size: 1.7rem;
+    animation: recovery-success-enter .55s ease both;
+}
+
+.recovery-success h2 {
+    color: #42694d;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.5rem;
+    margin: 0 0 10px;
+}
+
+.recovery-success p {
+    color: #53705a;
+    font-size: .82rem;
+    line-height: 1.55;
+    margin: 0 0 8px;
+}
+
+/* THREE SECURITY QUESTIONS */
+
+.atelier-recovery .atelier-questions-card {
+    max-width: 750px;
+}
+
+.recovery-question-group {
+    padding: 17px;
+    margin-bottom: 13px;
+    border: 1px solid #edddd6;
+    border-radius: 14px;
+    background: #fff9f5;
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.recovery-question-group:focus-within {
+    border-color: #d5b3b0;
+    box-shadow: 0 5px 18px rgba(113, 69, 78, .05);
+}
+
+.recovery-question-number {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 10px;
+    color: #71454e;
+    font-size: .73rem;
+    font-weight: 700;
+    letter-spacing: .035em;
+}
+
+.recovery-question-number span {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #f1e0da;
+    color: #71454e;
+}
+
+.recovery-question-group .recovery-field:last-child {
+    margin-bottom: 0;
+}
+
+/* CAPTCHA */
+
+.recovery-form .atelier-captcha-section {
+    margin-top: 12px !important;
+    border-radius: 12px !important;
+    background: #fff8f4 !important;
+}
+
+/* FOOTER NAVIGATION */
+
+.recovery-divider {
+    height: 1px;
+    margin: 18px 0 14px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #e2d0c8,
+        transparent
+    );
+}
+
+.recovery-back-link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin-top: 12px;
+    color: #875762;
+    font-size: .8rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.recovery-back-link:hover {
+    color: #58343d;
+    text-decoration: underline;
+}
+
+.recovery-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 22px;
+}
+
+.recovery-footnote {
+    padding-top: 13px;
+    margin-top: 18px;
+    border-top: 1px solid #eaded6;
+    color: #aa9a92;
+    font-size: .72rem;
+    text-align: center;
+}
+
+/* ANIMATIONS */
+
+@keyframes recovery-card-enter {
+    from {
+        opacity: 0;
+        transform: translateY(19px) scale(.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes recovery-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes recovery-halo {
+    0%, 100% {
+        opacity: .3;
+        transform: scale(1);
+    }
+    50% {
+        opacity: .8;
+        transform: scale(1.055);
+    }
+}
+
+@keyframes recovery-atmosphere {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+    50% {
+        transform: translate(25px, -15px);
+    }
+}
+
+@keyframes recovery-shimmer {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes recovery-notice-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes recovery-success-enter {
+    from {
+        opacity: .4;
+        transform: scale(.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    .atelier-recovery .recovery-card {
+        padding: 22px 18px;
+        border-radius: 18px;
+    }
+
+    .recovery-topbar {
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    .recovery-mini-brand {
+        font-size: .62rem;
+    }
+
+    .recovery-status-pill {
+        padding: 6px 8px;
+        font-size: .59rem;
+    }
+
+    .recovery-question-group {
+        padding: 14px;
+    }
+
+    .recovery-emblem {
+        width: 54px;
+        height: 54px;
+    }
+
+    .recovery-emblem svg {
+        width: 29px;
+        height: 29px;
+    }
+
+    .recovery-card .recovery-title {
+        font-size: clamp(1.65rem, 7vw, 2rem);
+    }
+
+    .recovery-description {
+        font-size: .8rem;
+    }
+}
+
+/* ACCESSIBILITY */
+
+.recovery-toggle:focus-visible,
+.recovery-submit:focus-visible,
+.recovery-back-link:focus-visible {
+    outline: 3px solid #a77578;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .atelier-recovery::before,
+    .atelier-recovery .recovery-card,
+    .atelier-recovery .recovery-card::before,
+    .recovery-emblem,
+    .recovery-emblem::after,
+    .recovery-success-icon {
+        animation: none !important;
+    }
+}

@@ -1,0 +1,868 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard | Atelier Studio{% endblock %}
+
+{% block content %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='atelier_dashboard.css') }}"
+>
+
+<style>
+    /*
+       ADMIN DASHBOARD REFINEMENTS
+       Uses the shared burgundy-and-gold dashboard theme.
+       Scoped to the Admin Dashboard only.
+    */
+
+    .atelier-admin-dashboard .atelier-dashboard-hero {
+        min-height: 205px;
+    }
+
+    .atelier-admin-dashboard .atelier-dash-greeting {
+        margin-top: 13px;
+    }
+
+    .atelier-admin-dashboard .atelier-dash-lead {
+        max-width: 610px;
+    }
+
+    /* Administrator toolbar */
+
+    .atelier-admin-dashboard .atelier-admin-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 11px;
+
+        margin: 0 0 22px;
+    }
+
+    .atelier-admin-dashboard .atelier-dash-action-link {
+        position: relative;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+
+        min-height: 43px;
+        padding: 10px 16px;
+
+        overflow: hidden;
+
+        border-radius: 11px;
+    }
+
+    .atelier-admin-dashboard .atelier-dash-action-link > span {
+        margin-left: 3px;
+        font-size: 1rem;
+    }
+
+    .atelier-admin-dashboard .atelier-dash-action-link:focus-visible {
+        outline: 3px solid #dca968;
+        outline-offset: 3px;
+    }
+
+    /* Statistics heading */
+
+    .atelier-admin-dashboard .atelier-admin-heading {
+        margin-bottom: 15px;
+    }
+
+    .atelier-admin-dashboard .atelier-admin-heading h2 {
+        margin: 0;
+
+        color: #602e43;
+
+        font-family:
+            'Playfair Display',
+            Georgia,
+            serif;
+
+        font-size: 1.55rem;
+        font-weight: 600;
+    }
+
+    .atelier-admin-dashboard .heading-chip {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 7px 11px;
+
+        border: 1px solid #e6ccb3;
+        border-radius: 99px;
+
+        background: #fff8ee;
+        color: #86553e;
+
+        font-size: .64rem;
+        font-weight: 800;
+        letter-spacing: .1em;
+
+        white-space: nowrap;
+    }
+
+    /* Statistics cards */
+
+    .atelier-admin-dashboard .stat-card {
+        min-height: 144px;
+    }
+
+    .atelier-admin-dashboard .stat-card:nth-child(2)::before {
+        background: linear-gradient(
+            90deg,
+            #9c3854,
+            #e4b16f,
+            #f5d7a2
+        );
+    }
+
+    .atelier-admin-dashboard .stat-card:nth-child(3)::before {
+        background: linear-gradient(
+            90deg,
+            #417456,
+            #93b698,
+            #d3dec2
+        );
+    }
+
+    .atelier-admin-dashboard .stat-card:nth-child(4)::before {
+        background: linear-gradient(
+            90deg,
+            #7b4269,
+            #c79eb6,
+            #efd7c5
+        );
+    }
+
+    /* Appointment schedule */
+
+    .atelier-admin-dashboard .admin-table-card {
+        margin-top: 0;
+    }
+
+    .atelier-admin-dashboard .atelier-table {
+        width: 100%;
+    }
+
+    .atelier-admin-dashboard .atelier-table .sub-cell {
+        display: block;
+
+        margin-top: 5px;
+
+        color: #927b80;
+
+        font-size: .72rem;
+        line-height: 1.5;
+
+        overflow-wrap: anywhere;
+    }
+
+    .atelier-admin-dashboard .atelier-table .notes-cell {
+        max-width: 230px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .atelier-admin-dashboard .atelier-table td {
+        vertical-align: middle;
+    }
+
+    .atelier-admin-dashboard .status-pill {
+        white-space: nowrap;
+    }
+
+    /* Security information */
+
+    .atelier-admin-dashboard .atelier-security-note {
+        margin-top: 20px;
+    }
+
+    @media (max-width: 760px) {
+        .atelier-admin-dashboard .atelier-dashboard-hero {
+            min-height: 180px;
+        }
+
+        .atelier-admin-dashboard .atelier-admin-actions {
+            gap: 9px;
+        }
+
+        .atelier-admin-dashboard .atelier-dash-action-link {
+            flex: 1 1 190px;
+        }
+
+        .atelier-admin-dashboard .atelier-admin-heading {
+            align-items: flex-start;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .atelier-admin-dashboard .heading-chip {
+            font-size: .59rem;
+        }
+
+        .atelier-admin-dashboard .atelier-admin-heading h2 {
+            font-size: 1.35rem;
+        }
+
+        .atelier-admin-dashboard .atelier-dash-action-link {
+            width: 100%;
+        }
+    }
+</style>
+
+
+<div class="atelier-dashboard atelier-admin-dashboard">
+
+
+    <!-- ==========================================
+         ADMINISTRATOR WELCOME HERO
+    =========================================== -->
+
+    <section
+        class="atelier-dashboard-hero"
+        aria-labelledby="admin-welcome-heading"
+    >
+
+        <div class="atelier-dash-hero-content">
+
+            <span class="atelier-dash-eyebrow">
+
+                <span
+                    class="atelier-dash-star"
+                    aria-hidden="true"
+                >
+                    ✦
+                </span>
+
+                ATELIER STUDIO ADMINISTRATION
+
+            </span>
+
+
+            <p
+                class="atelier-dash-greeting"
+                data-atelier-greeting
+            >
+                Welcome back
+            </p>
+
+
+            <h1 id="admin-welcome-heading">
+
+                Your Studio.
+                <em>Your Overview.</em>
+
+                <span
+                    class="atelier-dash-title-star"
+                    aria-hidden="true"
+                >
+                    ✦
+                </span>
+
+            </h1>
+
+
+            <p class="atelier-dash-lead">
+
+                Welcome, {{ current_user.full_name }}.
+
+                Manage your studio with confidence.
+                Review appointments, monitor booking
+                activity, and keep your Atelier
+                experience beautifully organized.
+
+            </p>
+
+        </div>
+
+
+        <!-- DECORATIVE ADMIN CALENDAR -->
+
+        <div
+            class="atelier-dash-hero-art"
+            aria-hidden="true"
+        >
+
+            <span class="atelier-dash-art-star">
+                ✦
+            </span>
+
+            <svg
+                viewBox="0 0 100 100"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+
+                <circle
+                    cx="50"
+                    cy="50"
+                    r="40"
+                />
+
+                <rect
+                    x="26"
+                    y="29"
+                    width="48"
+                    height="44"
+                    rx="5"
+                />
+
+                <path d="M26 41H74"/>
+
+                <path d="M38 23V35"/>
+
+                <path d="M62 23V35"/>
+
+                <path d="M37 53H44"/>
+
+                <path d="M53 53H63"/>
+
+                <path d="M37 63H44"/>
+
+                <path d="M53 63H63"/>
+
+            </svg>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         ADMINISTRATOR SECURITY TOOLS
+    =========================================== -->
+
+    <nav
+        class="atelier-admin-actions"
+        aria-label="Administrator account tools"
+    >
+
+
+        <!-- SECURITY ACTIVITY -->
+
+        <a
+            class="atelier-dash-action-link"
+            href="{{ url_for('admin_security_logs') }}"
+            aria-label="View Security Activity Logs"
+        >
+
+            <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+            >
+
+                <path
+                    d="M12 2L20 5V11C20 16 16.5 19.5 12 22C7.5 19.5 4 16 4 11V5L12 2Z"
+                />
+
+                <path d="M9 12L11 14L15 10"/>
+
+            </svg>
+
+            Security Activity
+
+            <span aria-hidden="true">
+                ↗
+            </span>
+
+        </a>
+
+
+        <!-- SECURITY QUESTIONS -->
+
+        <a
+            class="atelier-dash-action-link outline"
+            href="{{ url_for('security_questions_setup') }}"
+        >
+
+            <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+            >
+
+                <circle
+                    cx="8"
+                    cy="15"
+                    r="4"
+                />
+
+                <path d="M12 15H21"/>
+
+                <path d="M18 15V18"/>
+
+                <path d="M21 15V18"/>
+
+            </svg>
+
+            Security Questions
+
+            <span aria-hidden="true">
+                ↗
+            </span>
+
+        </a>
+
+    </nav>
+
+
+    <!-- ==========================================
+         STATISTICS SECTION
+    =========================================== -->
+
+    <div class="atelier-admin-heading">
+
+        <div>
+
+            <span class="atelier-section-kicker">
+                STUDIO PERFORMANCE
+            </span>
+
+            <h2>
+                At a Glance
+            </h2>
+
+        </div>
+
+        <span class="heading-chip">
+            ADMIN DASHBOARD
+        </span>
+
+    </div>
+
+
+    <section
+        class="stats-grid"
+        aria-label="Studio statistics"
+    >
+
+
+        <!-- ======================================
+             TOTAL BOOKINGS
+        ======================================= -->
+
+        <div class="stat-card">
+
+            <div class="atelier-stat-head">
+
+                <span>
+                    Total Bookings
+                </span>
+
+                <span
+                    class="atelier-stat-icon"
+                    aria-hidden="true"
+                >
+
+                    <svg viewBox="0 0 24 24">
+
+                        <rect
+                            x="3"
+                            y="5"
+                            width="18"
+                            height="16"
+                            rx="2"
+                        />
+
+                        <path d="M7 3V7"/>
+
+                        <path d="M17 3V7"/>
+
+                        <path d="M3 10H21"/>
+
+                    </svg>
+
+                </span>
+
+            </div>
+
+
+            <strong data-atelier-count>
+                {{ stats.total }}
+            </strong>
+
+            <small>
+                All recorded appointments
+            </small>
+
+        </div>
+
+
+        <!-- ======================================
+             UPCOMING BOOKINGS
+        ======================================= -->
+
+        <div class="stat-card">
+
+            <div class="atelier-stat-head">
+
+                <span>
+                    Upcoming Bookings
+                </span>
+
+                <span
+                    class="atelier-stat-icon"
+                    aria-hidden="true"
+                >
+
+                    <svg viewBox="0 0 24 24">
+
+                        <circle
+                            cx="12"
+                            cy="12"
+                            r="9"
+                        />
+
+                        <path d="M12 7V12L15 14"/>
+
+                    </svg>
+
+                </span>
+
+            </div>
+
+
+            <strong data-atelier-count>
+                {{ stats.upcoming }}
+            </strong>
+
+            <small>
+                Future confirmed sessions
+            </small>
+
+        </div>
+
+
+        <!-- ======================================
+             TODAY'S BOOKINGS
+        ======================================= -->
+
+        <div class="stat-card">
+
+            <div class="atelier-stat-head">
+
+                <span>
+                    Today's Bookings
+                </span>
+
+                <span
+                    class="atelier-stat-icon sage"
+                    aria-hidden="true"
+                >
+
+                    <svg viewBox="0 0 24 24">
+
+                        <circle
+                            cx="12"
+                            cy="12"
+                            r="9"
+                        />
+
+                        <path d="M8 12L11 15L16 9"/>
+
+                    </svg>
+
+                </span>
+
+            </div>
+
+
+            <strong data-atelier-count>
+                {{ stats.today }}
+            </strong>
+
+            <small>
+                Confirmed sessions today
+            </small>
+
+        </div>
+
+
+        <!-- ======================================
+             REGISTERED CLIENTS
+        ======================================= -->
+
+        <div class="stat-card">
+
+            <div class="atelier-stat-head">
+
+                <span>
+                    Registered Clients
+                </span>
+
+                <span
+                    class="atelier-stat-icon"
+                    aria-hidden="true"
+                >
+
+                    <svg viewBox="0 0 24 24">
+
+                        <circle
+                            cx="9"
+                            cy="8"
+                            r="3"
+                        />
+
+                        <path
+                            d="M3 20V18C3 14.7 5.7 12 9 12C12.3 12 15 14.7 15 18V20"
+                        />
+
+                        <path
+                            d="M17 5C19 5 20.5 6.5 20.5 8.5C20.5 10.5 19 12 17 12"
+                        />
+
+                        <path
+                            d="M17.5 14C20.2 14.5 22 16.6 22 19.5V20"
+                        />
+
+                    </svg>
+
+                </span>
+
+            </div>
+
+
+            <strong data-atelier-count>
+                {{ stats.clients }}
+            </strong>
+
+            <small>
+                Client accounts in the system
+            </small>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         MASTER APPOINTMENT SCHEDULE
+    =========================================== -->
+
+    <section
+        class="studio-card admin-table-card"
+        aria-labelledby="schedule-heading"
+    >
+
+        <div class="atelier-section-head">
+
+            <div>
+
+                <span class="atelier-section-kicker">
+                    STUDIO BOOKINGS
+                </span>
+
+                <h2 id="schedule-heading">
+                    Master Appointment Schedule
+                </h2>
+
+                <p>
+                    Review all client reservations
+                    recorded in PostgreSQL.
+                </p>
+
+            </div>
+
+
+            <span
+                class="count-bubble"
+                aria-label="{{ appointments|length }} listed appointments"
+            >
+                {{ appointments|length }}
+            </span>
+
+        </div>
+
+
+        {% if appointments %}
+
+
+            <!-- APPOINTMENT TABLE -->
+
+            <div class="table-responsive">
+
+                <table class="atelier-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th scope="col">
+                                Client
+                            </th>
+
+                            <th scope="col">
+                                Service
+                            </th>
+
+                            <th scope="col">
+                                Date
+                            </th>
+
+                            <th scope="col">
+                                Time
+                            </th>
+
+                            <th scope="col">
+                                Notes
+                            </th>
+
+                            <th scope="col">
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for appt in appointments %}
+
+                            <tr>
+
+
+                                <!-- CLIENT INFORMATION -->
+
+                                <td>
+
+                                    <strong>
+                                        {{ appt.client.full_name }}
+                                    </strong>
+
+                                    <span class="sub-cell">
+                                        {{ appt.client.email }}
+                                    </span>
+
+                                </td>
+
+
+                                <!-- TAILORING SERVICE -->
+
+                                <td>
+                                    {{ appt.service }}
+                                </td>
+
+
+                                <!-- APPOINTMENT DATE -->
+
+                                <td>
+                                    {{ appt.date }}
+                                </td>
+
+
+                                <!-- APPOINTMENT TIME -->
+
+                                <td>
+                                    {{ appt.time }}
+                                </td>
+
+
+                                <!-- CLIENT NOTES -->
+
+                                <td class="notes-cell">
+                                    {{ appt.notes or '—' }}
+                                </td>
+
+
+                                <!-- APPOINTMENT STATUS -->
+
+                                <td>
+
+                                    <span class="status-pill{% if appt.status == 'Cancelled' %} is-cancelled{% endif %}">
+                                        {{ appt.status }}
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+        {% else %}
+
+
+            <!-- EMPTY STATE -->
+
+            <div class="empty-state">
+
+                <div
+                    class="empty-icon"
+                    aria-hidden="true"
+                >
+                    ✧
+                </div>
+
+                <h3>
+                    No bookings recorded
+                </h3>
+
+                <p>
+                    Appointments will appear here
+                    when clients make reservations.
+                </p>
+
+            </div>
+
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- ==========================================
+         SECURITY MONITORING INFORMATION
+    =========================================== -->
+
+    <div class="atelier-security-note">
+
+        <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+        >
+
+            <path
+                d="M12 2L20 5V11C20 16 16.5 19.5 12 22C7.5 19.5 4 16 4 11V5L12 2Z"
+            />
+
+            <path d="M9 12L11 14L15 10"/>
+
+        </svg>
+
+
+        <span>
+
+            <strong>
+                Security monitoring is available separately.
+            </strong>
+
+            Open Security Activity to review login events,
+            OTP activity, account lockouts, and other
+            recorded security information.
+
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- EXISTING DASHBOARD ANIMATIONS -->
+
+<script
+    defer
+    src="{{ url_for('static', filename='atelier_dashboard.js') }}"
+></script>
+
+{% endblock %}

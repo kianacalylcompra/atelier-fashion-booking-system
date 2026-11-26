@@ -1,0 +1,964 @@
+
+/* ============================================================
+   ATELIER STUDIO
+   UNIFIED OTP & ACCOUNT RECOVERY DESIGN
+
+   Midnight Burgundy × Champagne Gold × Soft Ivory
+
+   Used by:
+   - verify_email.html
+   - verify_login.html
+   - verify_reset_otp.html
+   - forgot_password.html
+   - reset_password.html
+
+   Visual styling only.
+   Existing OTP, resend, and recovery logic remains unchanged.
+============================================================ */
+
+
+/* ============================================================
+   01. PAGE AND ATMOSPHERE
+============================================================ */
+
+.otp-layout {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 70vh;
+    padding: 32px 14px 42px;
+}
+
+.otp-layout::before,
+.otp-layout::after {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.otp-layout::before {
+    width: 450px;
+    height: 450px;
+
+    top: 0;
+    left: max(-160px, 5%);
+
+    background: radial-gradient(
+        circle,
+        rgba(220, 169, 104, .24),
+        transparent 70%
+    );
+
+    filter: blur(14px);
+
+    animation:
+        atelier-otp-atmosphere
+        12s ease-in-out infinite;
+}
+
+.otp-layout::after {
+    width: 420px;
+    height: 420px;
+
+    right: max(-160px, 3%);
+    bottom: -40px;
+
+    background: radial-gradient(
+        circle,
+        rgba(174, 69, 105, .25),
+        transparent 70%
+    );
+
+    filter: blur(17px);
+
+    animation:
+        atelier-otp-atmosphere
+        14s ease-in-out infinite reverse;
+}
+
+
+/* ============================================================
+   02. MAIN VERIFICATION CARD
+============================================================ */
+
+.otp-card {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    max-width: 555px;
+
+    padding: clamp(25px, 5vw, 43px);
+
+    border: 1px solid #e7b576;
+    border-radius: 22px;
+
+    background:
+        radial-gradient(
+            ellipse at 90% 0%,
+            rgba(248, 215, 167, .2),
+            transparent 45%
+        ),
+        linear-gradient(
+            145deg,
+            #fffdf9,
+            #fff7ef
+        );
+
+    box-shadow:
+        0 25px 72px rgba(26, 7, 20, .26),
+        0 0 0 1px rgba(255, 224, 170, .12),
+        0 0 27px rgba(236, 180, 110, .11);
+
+    text-align: center;
+    overflow: hidden;
+
+    animation:
+        atelier-otp-enter
+        .65s cubic-bezier(.2, .75, .3, 1) both;
+}
+
+/* Golden top border */
+
+.otp-card::before {
+    content: "";
+
+    position: absolute;
+    inset: 0 0 auto;
+
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        #70243e,
+        #dca968,
+        #ffe7b9,
+        #dca968,
+        #70243e
+    );
+
+    background-size: 200% 100%;
+
+    animation:
+        atelier-otp-gradient
+        12s ease-in-out infinite;
+}
+
+/* Decorative golden orbit */
+
+.otp-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    top: -155px;
+    right: -145px;
+
+    border: 1px solid rgba(220, 169, 104, .25);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 20px rgba(220, 169, 104, .1);
+
+    pointer-events: none;
+}
+
+.otp-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ============================================================
+   03. CARD HEADER
+============================================================ */
+
+.otp-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.otp-mini-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    color: #762b45;
+
+    font-size: .71rem;
+    font-weight: 800;
+    letter-spacing: .11em;
+}
+
+.otp-mini-brand span {
+    color: #c18b52;
+
+    font-size: 1rem;
+
+    text-shadow:
+        0 0 10px rgba(220, 169, 104, .3);
+}
+
+.otp-security-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 7px 11px;
+
+    border: 1px solid #e8d0b7;
+    border-radius: 99px;
+
+    background: #fbf0e3;
+
+    color: #854663;
+
+    font-size: .67rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.otp-security-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #3d7653;
+
+    box-shadow:
+        0 0 0 3px rgba(61, 118, 83, .12);
+}
+
+
+/* ============================================================
+   04. FLOATING SECURITY EMBLEM
+============================================================ */
+
+.otp-brand-mark {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: 77px;
+    height: 77px;
+
+    margin: 0 auto 23px;
+
+    border: 1px solid #ddb47c;
+    border-radius: 23px;
+
+    background: linear-gradient(
+        145deg,
+        #f9e9d5,
+        #fffaf2
+    );
+
+    color: #762b45;
+
+    box-shadow:
+        0 0 0 9px rgba(220, 169, 104, .08),
+        0 12px 28px rgba(111, 34, 59, .11);
+
+    animation:
+        atelier-otp-float
+        5.5s ease-in-out infinite;
+}
+
+/* Animated golden halo */
+
+.otp-brand-mark::after {
+    content: "";
+
+    position: absolute;
+    inset: -12px;
+
+    border: 1px solid rgba(220, 169, 104, .38);
+    border-radius: 32px;
+
+    animation:
+        atelier-otp-halo
+        4.2s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+.otp-brand-mark svg {
+    display: block;
+
+    width: 41px;
+    height: 41px;
+
+    stroke: #762b45;
+
+    filter:
+        drop-shadow(
+            0 0 4px rgba(220, 169, 104, .18)
+        );
+}
+
+
+/* ============================================================
+   05. TYPOGRAPHY
+============================================================ */
+
+.otp-eyebrow {
+    margin: 0 0 7px;
+
+    color: #a16b40;
+
+    font-size: .67rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.otp-card h1 {
+    margin: 9px 0 12px;
+
+    color: #60273e;
+
+    font-family:
+        'Playfair Display',
+        Georgia,
+        serif;
+
+    font-size: clamp(
+        2rem,
+        4.5vw,
+        2.65rem
+    );
+
+    font-weight: 600;
+    line-height: 1.22;
+}
+
+.otp-card h1 em {
+    color: #ad784c;
+}
+
+.otp-lead,
+.otp-resend-label {
+    color: #806c72;
+
+    font-size: .84rem;
+    line-height: 1.65;
+}
+
+.otp-lead {
+    max-width: 430px;
+    margin: 0 auto 15px;
+}
+
+
+/* ============================================================
+   06. SERVER NOTIFICATIONS
+============================================================ */
+
+.otp-card .flash-stack {
+    display: grid;
+    gap: 8px;
+
+    margin-top: 18px;
+    margin-bottom: 15px;
+
+    text-align: left;
+}
+
+.otp-card .flash-message {
+    padding: 11px 13px;
+
+    border-radius: 10px;
+
+    font-size: .79rem;
+    line-height: 1.55;
+}
+
+.otp-card .flash-error {
+    border: 1px solid #e7bdc5;
+    border-left: 4px solid #bb354e;
+
+    background: #fff0f2;
+    color: #a7324b;
+}
+
+.otp-card .flash-error > span:first-child {
+    background: #bb354e;
+    color: #fff;
+}
+
+.otp-card .flash-success {
+    border: 1px solid #c8dfcf;
+    border-left: 4px solid #3d7653;
+
+    background: #eff8f0;
+    color: #356e4d;
+}
+
+.otp-card .flash-success > span:first-child {
+    background: #3d7653;
+    color: #fff;
+}
+
+
+/* ============================================================
+   07. SECURITY AND EXPIRATION NOTICE
+============================================================ */
+
+.otp-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    margin-top: 21px;
+    padding: 13px 15px;
+
+    border: 1px solid #e8d0b7;
+    border-left: 4px solid #d6a35f;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        120deg,
+        #fcf0e2,
+        #fff9f2
+    );
+
+    color: #795564;
+
+    text-align: left;
+
+    font-size: .79rem;
+    line-height: 1.65;
+}
+
+.otp-note > span:first-child {
+    flex-shrink: 0;
+
+    color: #b58149;
+
+    font-size: 1.15rem;
+    line-height: 1.3;
+}
+
+.otp-note strong {
+    color: #652c42;
+}
+
+
+/* ============================================================
+   08. OTP FORM
+============================================================ */
+
+.otp-form {
+    margin-top: 23px;
+    text-align: left;
+}
+
+.otp-form label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #633a4c;
+
+    font-size: .79rem;
+    font-weight: 700;
+}
+
+.otp-required {
+    color: #bb354e;
+}
+
+.otp-input {
+    display: block;
+
+    width: 100%;
+    min-height: 62px;
+
+    padding: 12px 15px;
+
+    border: 1px solid #dec9ba;
+    border-radius: 12px;
+
+    outline: none;
+
+    background: #fffdfa;
+    color: #70243e;
+
+    font-family:
+        'DM Sans',
+        Arial,
+        sans-serif;
+
+    font-size: clamp(
+        1.25rem,
+        4vw,
+        1.6rem
+    );
+
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+
+    text-align: center;
+    letter-spacing: .34em;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease,
+        background-color .25s ease;
+}
+
+.otp-input::placeholder {
+    color: #c5b1ad;
+}
+
+.otp-input:hover:not(:disabled) {
+    border-color: #c8a787;
+}
+
+.otp-input:focus {
+    background: #fff;
+
+    border-color: #bc8d56;
+
+    box-shadow:
+        0 0 0 4px rgba(220, 169, 104, .17),
+        0 8px 22px rgba(111, 34, 59, .08);
+}
+
+.otp-input:invalid:not(:placeholder-shown) {
+    border-color: #bb354e;
+}
+
+.otp-help {
+    margin-top: 9px;
+
+    color: #958183;
+
+    font-size: .73rem;
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   09. PRIMARY VERIFICATION BUTTON
+============================================================ */
+
+.otp-card .otp-primary {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 46px;
+
+    margin-top: 20px;
+    padding: 12px 18px;
+
+    border: 1px solid #dca968;
+    border-radius: 11px;
+
+    background: linear-gradient(
+        115deg,
+        #922f50,
+        #622039 60%,
+        #852d49
+    );
+
+    color: #fff9ef;
+
+    font-size: .85rem;
+    font-weight: 700;
+
+    box-shadow:
+        0 7px 20px rgba(111, 34, 59, .2);
+
+    cursor: pointer;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background-color .25s ease;
+}
+
+.otp-card .otp-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+
+    background: linear-gradient(
+        115deg,
+        #a53c5c,
+        #742943
+    );
+
+    color: #fff;
+
+    box-shadow:
+        0 11px 25px rgba(111, 34, 59, .27);
+}
+
+.otp-card .otp-primary:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.otp-button-arrow {
+    margin-left: auto;
+
+    color: #f6d9a6;
+    font-size: 1.13rem;
+}
+
+
+/* ============================================================
+   10. RESEND VERIFICATION SECTION
+============================================================ */
+
+.otp-divider {
+    height: 1px;
+
+    margin: 24px 0 18px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #dcb68a,
+        transparent
+    );
+}
+
+.otp-resend-label {
+    margin: 0 0 11px;
+}
+
+.otp-resend-form {
+    display: flex;
+    justify-content: center;
+}
+
+.otp-resend-button {
+    padding: 11px 18px;
+
+    border: 1px solid #cda47a;
+    border-radius: 10px;
+
+    background: #fff9f2;
+    color: #762b45;
+
+    font-size: .81rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease,
+        transform .25s ease,
+        opacity .25s ease;
+}
+
+.otp-resend-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+
+    background: #f8eadc;
+    border-color: #b88752;
+
+    color: #5d233a;
+
+    box-shadow:
+        0 7px 18px rgba(111, 34, 59, .1);
+}
+
+.otp-resend-button:disabled {
+    opacity: .63;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* ============================================================
+   11. RESEND COOLDOWN PROGRESS BAR
+============================================================ */
+
+.otp-resend-meter {
+    width: min(100%, 245px);
+    height: 4px;
+
+    margin: 13px auto 0;
+
+    overflow: hidden;
+
+    border-radius: 50px;
+    background: #eadacd;
+
+    transition: opacity .25s ease;
+}
+
+.otp-resend-meter.is-ready {
+    opacity: 0;
+}
+
+.otp-resend-meter-fill {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+        90deg,
+        #70243e,
+        #a74a64,
+        #dca968
+    );
+
+    transform-origin: left center;
+
+    transition: transform .25s linear;
+}
+
+
+/* ============================================================
+   12. RETURN LINK AND FOOTNOTE
+============================================================ */
+
+.otp-back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 21px;
+
+    color: #843e57;
+
+    font-size: .79rem;
+    font-weight: 700;
+
+    text-decoration: none;
+    text-underline-offset: 4px;
+
+    transition:
+        color .25s ease,
+        transform .25s ease;
+}
+
+.otp-back-link:hover {
+    color: #a36d45;
+
+    text-decoration: underline;
+    transform: translateX(-2px);
+}
+
+.otp-footnote {
+    margin-top: 24px;
+    padding-top: 17px;
+
+    border-top: 1px solid #ead8c8;
+
+    color: #958183;
+
+    font-size: .71rem;
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   13. KEYFRAME ANIMATIONS
+============================================================ */
+
+@keyframes atelier-otp-enter {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes atelier-otp-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes atelier-otp-halo {
+    0%,
+    100% {
+        opacity: .28;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: .8;
+        transform: scale(1.06);
+    }
+}
+
+@keyframes atelier-otp-atmosphere {
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(25px, -15px);
+    }
+}
+
+@keyframes atelier-otp-gradient {
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+
+/* ============================================================
+   14. TABLET RESPONSIVENESS
+============================================================ */
+
+@media (max-width: 768px) {
+    .otp-layout {
+        padding: 25px 12px 35px;
+    }
+
+    .otp-card {
+        max-width: 540px;
+    }
+}
+
+
+/* ============================================================
+   15. MOBILE RESPONSIVENESS
+============================================================ */
+
+@media (max-width: 480px) {
+    .otp-layout {
+        min-height: auto;
+        padding: 18px 0 30px;
+    }
+
+    .otp-card {
+        padding: 27px 20px;
+        border-radius: 18px;
+    }
+
+    .otp-card-top {
+        gap: 7px;
+        margin-bottom: 23px;
+    }
+
+    .otp-mini-brand {
+        font-size: .61rem;
+        letter-spacing: .07em;
+    }
+
+    .otp-security-pill {
+        padding: 6px 8px;
+        font-size: .6rem;
+    }
+
+    .otp-brand-mark {
+        width: 65px;
+        height: 65px;
+
+        margin-bottom: 20px;
+        border-radius: 19px;
+    }
+
+    .otp-brand-mark svg {
+        width: 35px;
+        height: 35px;
+    }
+
+    .otp-card h1 {
+        font-size: clamp(1.85rem, 6vw, 2.25rem);
+    }
+
+    .otp-lead {
+        font-size: .8rem;
+    }
+
+    .otp-input {
+        min-height: 59px;
+
+        font-size: 1.2rem;
+        letter-spacing: .22em;
+    }
+
+    .otp-note {
+        padding: 12px 13px;
+    }
+
+    .otp-card .otp-primary {
+        min-height: 44px;
+    }
+
+    .otp-resend-button {
+        max-width: 100%;
+    }
+}
+
+
+/* ============================================================
+   16. ACCESSIBILITY
+============================================================ */
+
+.otp-input:focus-visible,
+.otp-resend-button:focus-visible,
+.otp-back-link:focus-visible,
+.otp-primary:focus-visible {
+    outline: 3px solid #dca968;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .otp-layout::before,
+    .otp-layout::after,
+    .otp-card,
+    .otp-card::before,
+    .otp-brand-mark,
+    .otp-brand-mark::after {
+        animation: none !important;
+    }
+
+    .otp-resend-meter-fill,
+    .otp-resend-button,
+    .otp-back-link {
+        transition: none !important;
+    }
+}

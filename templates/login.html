@@ -1,0 +1,1339 @@
+
+{% extends 'base.html' %}
+
+{% set active_tab = 'register' if request.args.get('mode') == 'register' else 'login' %}
+
+{% block title %}Welcome | Atelier Studio{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+{% block main_class %}auth-main{% endblock %}
+{% block flash_messages %}{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='atelier_login.css') }}">
+
+<div class="auth-layout">
+
+    <!-- ==========================================
+         LEFT PANEL — ATELIER STUDIO BRANDING
+    =========================================== -->
+
+    <aside class="auth-hero" aria-label="Atelier Studio introduction">
+
+        <div class="atelier-brand-lockup">
+            <span class="atelier-hanger" aria-hidden="true">
+                <svg viewBox="0 0 45 34"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.75"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <path d="M20 9a4 4 0 1 1 6 3l-2 2v3"/>
+                    <path d="M23 17 4 27c-2 1-1 4 2 4h34c3 0 4-3 1-4L23 17Z"/>
+                </svg>
+            </span>
+            <span>ATELIER STUDIO</span>
+        </div>
+
+        <p class="atelier-brand-subtitle">
+            FASHION BOOKING SYSTEM
+        </p>
+
+        <div class="atelier-brand-divider" aria-hidden="true">
+            <span>✦</span>
+        </div>
+
+        <div class="atelier-hero-content">
+
+            <h1>
+                Your Style.<br>
+                Your Appointment.<br>
+                <em>Our Atelier.</em>
+            </h1>
+
+            <p class="atelier-hero-lead">
+                A secure and elegant way to book fittings,
+                manage appointments, and enjoy a more
+                personalized fashion experience.
+            </p>
+
+            <div class="atelier-hero-features">
+
+                <div>
+                    <span aria-hidden="true">
+                        <svg class="atelier-feature-svg" viewBox="0 0 24 24">
+                            <rect x="3" y="5" width="18" height="16" rx="2"/>
+                            <path d="M7 3v4M17 3v4M3 10h18m6 6 2 2 4-4"/>
+                        </svg>
+                    </span>
+                    <div class="atelier-feature-copy">
+                        <strong>Easy Booking</strong>
+                        <small>Arrange your fitting in just a few steps.</small>
+                    </div>
+                </div>
+
+                <div>
+                    <span aria-hidden="true">
+                        <svg class="atelier-feature-svg" viewBox="0 0 24 24">
+                            <path d="M12 2 20 6v6c0 5-3 8-8 10-5-2-8-5-8-10V6l8-4Z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                    </span>
+                    <div class="atelier-feature-copy">
+                        <strong>Protected &amp; Private</strong>
+                        <small>Secure authentication for your Atelier account.</small>
+                    </div>
+                </div>
+
+                <div>
+                    <span aria-hidden="true">
+                        <svg class="atelier-feature-svg" viewBox="0 0 24 24">
+                            <path d="m12 2 2.6 6.8L21 12l-6.4 3.2L12 22l-2.6-6.8L3 12l6.4-3.2L12 2Z"/>
+                        </svg>
+                    </span>
+                    <div class="atelier-feature-copy">
+                        <strong>Personalized Experience</strong>
+                        <small>A studio experience tailored to your style.</small>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </aside>
+
+
+    <!-- ==========================================
+         RIGHT PANEL — AUTHENTICATION
+    =========================================== -->
+
+    <section class="auth-panel">
+
+        <div class="auth-form-inner">
+
+            <!-- ======================================
+                 GOLDEN LAUREL SECURITY EMBLEM
+                 NO IMAGE FILES REQUIRED
+            ======================================= -->
+
+            <div class="atelier-security-emblem" aria-hidden="true">
+
+                <!-- LEFT LAUREL -->
+
+                <svg class="atelier-laurel atelier-laurel-left"
+                     viewBox="0 0 65 90"
+                     fill="none">
+                    <path d="M57 82C27 66 10 42 16 9"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"/>
+
+                    <g fill="currentColor">
+                        <ellipse cx="19" cy="13" rx="5" ry="10"
+                                 transform="rotate(-25 19 13)"/>
+                        <ellipse cx="34" cy="27" rx="5" ry="10"
+                                 transform="rotate(38 34 27)"/>
+                        <ellipse cx="11" cy="32" rx="5" ry="10"
+                                 transform="rotate(-32 11 32)"/>
+                        <ellipse cx="36" cy="47" rx="5" ry="10"
+                                 transform="rotate(45 36 47)"/>
+                        <ellipse cx="19" cy="55" rx="5" ry="10"
+                                 transform="rotate(-38 19 55)"/>
+                        <ellipse cx="47" cy="67" rx="5" ry="10"
+                                 transform="rotate(55 47 67)"/>
+                    </g>
+                </svg>
+
+                <!-- SHIELD AND LOCK -->
+
+                <div class="atelier-auth-shield">
+                    <svg viewBox="0 0 64 72"
+                         fill="none"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="M32 3 58 14v21c0 17-11 27-26 34C17 62 6 52 6 35V14L32 3Z"
+                              fill="url(#atelierShieldGradient)"
+                              stroke="#F4CB87"
+                              stroke-width="2.5"/>
+
+                        <path d="M32 9 52 18v17c0 13-8 22-20 28C20 57 12 48 12 35V18L32 9Z"
+                              stroke="#DCA35D"
+                              stroke-width="1.3"/>
+
+                        <path d="M25 33v-7a7 7 0 0 1 14 0v7"
+                              stroke="#FFE4AA"
+                              stroke-width="4"/>
+
+                        <rect x="20"
+                              y="32"
+                              width="24"
+                              height="22"
+                              rx="4"
+                              fill="url(#atelierLockGradient)"
+                              stroke="#FFF1C7"
+                              stroke-width="1.3"/>
+
+                        <circle cx="32" cy="41" r="2.7"
+                                fill="#853044"/>
+
+                        <path d="M32 43v5"
+                              stroke="#853044"
+                              stroke-width="2.5"/>
+
+                        <defs>
+                            <linearGradient id="atelierShieldGradient"
+                                            x1="8" y1="4"
+                                            x2="54" y2="66">
+                                <stop stop-color="#BA4563"/>
+                                <stop offset=".5" stop-color="#84243F"/>
+                                <stop offset="1" stop-color="#4A132A"/>
+                            </linearGradient>
+
+                            <linearGradient id="atelierLockGradient"
+                                            x1="20" y1="32"
+                                            x2="44" y2="54">
+                                <stop stop-color="#FFF0C4"/>
+                                <stop offset=".5" stop-color="#EFC37A"/>
+                                <stop offset="1" stop-color="#C88C3E"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+
+                <!-- RIGHT LAUREL -->
+
+                <svg class="atelier-laurel atelier-laurel-right"
+                     viewBox="0 0 65 90"
+                     fill="none">
+                    <path d="M57 82C27 66 10 42 16 9"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"/>
+
+                    <g fill="currentColor">
+                        <ellipse cx="19" cy="13" rx="5" ry="10"
+                                 transform="rotate(-25 19 13)"/>
+                        <ellipse cx="34" cy="27" rx="5" ry="10"
+                                 transform="rotate(38 34 27)"/>
+                        <ellipse cx="11" cy="32" rx="5" ry="10"
+                                 transform="rotate(-32 11 32)"/>
+                        <ellipse cx="36" cy="47" rx="5" ry="10"
+                                 transform="rotate(45 36 47)"/>
+                        <ellipse cx="19" cy="55" rx="5" ry="10"
+                                 transform="rotate(-38 19 55)"/>
+                        <ellipse cx="47" cy="67" rx="5" ry="10"
+                                 transform="rotate(55 47 67)"/>
+                    </g>
+                </svg>
+
+            </div>
+
+            <!-- MAIN TITLE -->
+
+            <h2 class="atelier-auth-heading">
+                Welcome Back
+            </h2>
+
+            <p class="auth-intro">
+                Sign in to your Atelier account and
+                continue your fashion journey.
+            </p>
+
+            <!-- AUTH TABS -->
+
+            <div class="auth-tabs"
+                 role="tablist"
+                 aria-label="Account options">
+
+                <button type="button"
+                        id="tab-login"
+                        role="tab"
+                        data-tab="login"
+                        aria-controls="panel-login"
+                        aria-selected="{{ 'true' if active_tab == 'login' else 'false' }}"
+                        class="auth-tab {{ 'active' if active_tab == 'login' else '' }}">
+                    Sign In
+                </button>
+
+                <button type="button"
+                        id="tab-register"
+                        role="tab"
+                        data-tab="register"
+                        aria-controls="panel-register"
+                        aria-selected="{{ 'true' if active_tab == 'register' else 'false' }}"
+                        class="auth-tab {{ 'active' if active_tab == 'register' else '' }}">
+                    Create Account
+                </button>
+            </div>
+
+           
+<!-- ======================================
+     FLASH MESSAGES
+     DUPLICATE LOCKOUT FIX
+======================================= -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+    {% if messages %}
+
+        {% set lockout_active = lock_seconds|default(0)|int > 0 %}
+
+        <div class="flash-stack" aria-live="polite">
+
+            {% for category, message in messages %}
+
+                {% set is_lockout_message =
+                    'Too many failed attempts' in message
+                %}
+
+                {% if not (lockout_active and is_lockout_message) %}
+
+                    <div
+                        class="flash-message flash-{{ 'error' if category in ['danger', 'error'] else 'success' }}"
+                        role="alert"
+                    >
+
+                        <span aria-hidden="true">
+                            {{ '!' if category in ['danger', 'error'] else '✓' }}
+                        </span>
+
+                        <span>
+                            {{ message }}
+                        </span>
+
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+{% endwith %}
+
+
+
+            <!-- ======================================
+                 LOGIN PANEL
+            ======================================= -->
+
+            <div id="panel-login"
+                 role="tabpanel"
+                 aria-labelledby="tab-login"
+                 data-panel="login"
+                 {% if active_tab != 'login' %}hidden{% endif %}>
+
+                <h3>Welcome back</h3>
+                <p class="form-subtitle">
+                    Your next Atelier experience is one secure sign-in away.
+                </p>
+
+                <div id="login-lock-banner"
+                     class="login-lock-banner"
+                     role="status"
+                     aria-live="off"
+                     data-locked-email="{{ locked_email|default('', true) }}"
+                     data-lock-seconds="{{ lock_seconds|default(0)|int }}"
+                     {% if not lock_seconds %}hidden{% endif %}>
+
+                    Too many failed attempts. Try again in
+
+                    <span id="login-lock-count">
+                        {{ lock_seconds|default(0)|int }}
+                    </span>s.
+                </div>
+
+                <form id="login-form"
+                      method="POST"
+                      action="{{ url_for('login') }}"
+                      autocomplete="off"
+                      novalidate>
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <label for="login-email">
+                        Username or email address
+                    </label>
+
+                    <input id="login-email"
+                           class="atelier-input"
+                           type="text"
+                           name="email"
+                           placeholder="Enter your username or email"
+                           maxlength="120"
+                           autocomplete="off"
+                           spellcheck="false"
+                           autocapitalize="none"
+                           required>
+
+                    <label for="login-password">
+                        Password
+                    </label>
+
+                    <div class="password-field">
+
+                        <input id="login-password"
+                               class="atelier-input"
+                               type="password"
+                               name="password"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               required>
+
+                        <button class="password-toggle"
+                                type="button"
+                                data-target="login-password"
+                                aria-label="Show password"
+                                aria-pressed="false">
+                            Show
+                        </button>
+
+                    </div>
+
+                    <div class="login-tools">
+
+                        {% if show_forgot_password %}
+                            <a class="forgot-link"
+                               href="{{ url_for('forgot_password') }}">
+                                Forgot Password? Reset Here
+                            </a>
+                        {% endif %}
+
+                    </div>
+
+                    <!-- REAL CAPTCHA — PRESERVED -->
+
+                    {% include '_recaptcha_widget.html' %}
+
+                    <button id="sign-in-button"
+                            class="btn-primary-atelier"
+                            type="submit"
+                            {% if lock_seconds %}disabled{% endif %}>
+
+                        Sign In
+                        <span aria-hidden="true">↗</span>
+
+                    </button>
+
+                </form>
+
+                <p class="switch-prompt">
+                    New to Atelier?
+
+                    <button type="button"
+                            data-switch="register">
+                        Create an account
+                    </button>
+                </p>
+
+            </div>
+
+
+            <!-- ======================================
+                 REGISTRATION PANEL
+            ======================================= -->
+
+            <div id="panel-register"
+                 role="tabpanel"
+                 aria-labelledby="tab-register"
+                 data-panel="register"
+                 {% if active_tab != 'register' %}hidden{% endif %}>
+
+                <h3>Join the studio</h3>
+                <p class="form-subtitle">
+                    Create a client account for your next fitting.
+                </p>
+
+                <form id="registration-form"
+                      method="POST"
+                      action="{{ url_for('register') }}"
+                      data-max-name-length="{{ max_name_length }}"
+                      data-server-error='{{ session.pop("atelier_registration_field_error", none) | tojson | forceescape }}'
+                      novalidate>
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <!-- HONEYPOT -->
+
+                    <div class="atelier-honeypot" aria-hidden="true">
+                        <label for="atelier-website">Website</label>
+                        <input type="text"
+                               id="atelier-website"
+                               name="website"
+                               value=""
+                               tabindex="-1"
+                               autocomplete="off">
+                    </div>
+
+                    <!-- FOUR-STEP REGISTRATION PROGRESS -->
+                    <nav class="registration-progress" aria-label="Registration progress">
+                        <span class="registration-progress-item active" data-progress="0" aria-current="step">1 <span>Personal</span></span>
+                        <span class="registration-progress-item" data-progress="1">2 <span>Address</span></span>
+                        <span class="registration-progress-item" data-progress="2">3 <span>Security</span></span>
+                        <span class="registration-progress-item" data-progress="3">4 <span>Verify</span></span>
+                    </nav>
+                    <p id="registration-step-status" class="registration-step-status" aria-live="polite">
+                        Step 1 of 4 — Personal information
+                    </p>
+                    <div id="registration-step-error" class="registration-step-error" role="alert" hidden></div>
+
+                    <section class="registration-step" data-step="0" aria-label="Personal information">
+                        <label for="client-id-number">ID Number <small>xxxx-xxxx</small></label>
+                        <input id="client-id-number" class="atelier-input" type="text" name="client_id_number"
+                               placeholder="2026-0001" inputmode="numeric" maxlength="9"
+                               pattern="[0-9]{4}-[0-9]{4}" required>
+
+                        <label for="first-name">First name</label>
+                        <input id="first-name" class="atelier-input" type="text" name="first_name"
+                               placeholder="Juan" minlength="2" maxlength="{{ max_name_length }}"
+                               pattern="[A-Za-z]+( [A-Za-z]+)*" autocomplete="given-name" required>
+
+                        <label for="middle-name">Middle name <small>Optional</small></label>
+                        <input id="middle-name" class="atelier-input" type="text" name="middle_name"
+                               placeholder="Santos" minlength="2" maxlength="{{ max_name_length }}"
+                               pattern="[A-Za-z]+( [A-Za-z]+)*">
+
+                        <label for="family-name">Family name</label>
+                        <input id="family-name" class="atelier-input" type="text" name="family_name"
+                               placeholder="Dela Cruz" minlength="2" maxlength="{{ max_name_length }}"
+                               pattern="[A-Za-z]+( [A-Za-z]+)*" autocomplete="family-name" required>
+
+                        <label for="name-extension">Name extension <small>Optional</small></label>
+                        <select id="name-extension" class="atelier-input" name="name_extension">
+                            <option value="">None</option>
+                            <option value="Jr.">Jr.</option>
+                            <option value="Sr.">Sr.</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <div id="name-extension-other-wrap" hidden>
+                            <label for="name-extension-other">Specify name extension</label>
+                            <input id="name-extension-other" class="atelier-input" name="name_extension_other"
+                                   type="text" maxlength="3" placeholder="III" pattern="I|II|III|IV|IX|X" disabled>
+                        </div>
+
+                        <label for="birthdate">Birthdate</label>
+                        <input id="birthdate" class="atelier-input" type="date" name="birthdate" required>
+                        <label for="calculated-age">Age <small>Calculated automatically</small></label>
+                        <input id="calculated-age" class="atelier-input" type="number" placeholder="Your age" readonly aria-readonly="true">
+
+                        <label for="register-username">Username <small>6–20 characters</small></label>
+                        <input id="register-username" class="atelier-input" type="text" name="username"
+                               placeholder="Choose a username" minlength="6" maxlength="20"
+                               pattern="[A-Za-z][A-Za-z0-9]{5,19}" autocomplete="username"
+                               data-check-url="{{ url_for('check_username') }}" spellcheck="false" autocapitalize="none" required>
+                        <p id="username-availability" aria-live="polite"></p>
+
+                        <label for="register-email">Email address</label>
+                        <input id="register-email" class="atelier-input" type="email" name="email"
+                               placeholder="you@example.com" maxlength="120" autocomplete="email" required>
+                    </section>
+
+                    <!-- ADDRESS IS KEPT SEPARATE FOR A SHORTER REGISTRATION FORM -->
+                    <section class="registration-step" data-step="1" aria-label="Residential address" hidden>
+                        <label for="street">Purok / Street</label>
+                        <input id="street" class="atelier-input" name="street" type="text" minlength="3" maxlength="50"
+                               placeholder="Purok 1" pattern="[A-Za-z0-9]+( [A-Za-z0-9]+)*" required>
+                        <label for="barangay">Barangay</label>
+                        <input id="barangay" class="atelier-input" name="barangay" type="text" minlength="2" maxlength="50"
+                               placeholder="San Pedro" pattern="[A-Za-z]+( [A-Za-z]+)*" required>
+                        <label for="city">Municipality / City</label>
+                        <input id="city" class="atelier-input" name="city" type="text" minlength="2" maxlength="50"
+                               placeholder="Pagadian City" pattern="[A-Za-z]+( [A-Za-z]+)*" required>
+                        <label for="province">Province</label>
+                        <input id="province" class="atelier-input" name="province" type="text" minlength="2" maxlength="50"
+                               placeholder="Zamboanga Del Sur" pattern="[A-Za-z]+( [A-Za-z]+)*" required>
+                        <label for="country">Country</label>
+                        <input id="country" class="atelier-input" name="country" type="text" minlength="2" maxlength="50"
+                               value="Philippines" pattern="[A-Za-z]+( [A-Za-z]+)*" required>
+                        <label for="zip-code">ZIP Code</label>
+                        <input id="zip-code" class="atelier-input" name="zip_code" type="text"
+                               inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="7016" required>
+                    </section>
+
+                    <!-- ==================================
+                         STEP 3 — ACCOUNT SECURITY
+                    =================================== -->
+
+                    <section class="registration-step"
+                             data-step="2"
+                             aria-label="Account security"
+                             hidden>
+
+                        <label for="register-password">
+                            Password
+                            <small>8–64 characters</small>
+                        </label>
+
+                        <div class="password-field">
+
+                            <input id="register-password"
+                                   class="atelier-input"
+                                   type="password"
+                                   name="password"
+                                   minlength="8"
+                                   maxlength="64"
+                                   placeholder="Create a password"
+                                   autocomplete="new-password"
+                                   aria-describedby="strength-hint"
+                                   required>
+
+                            <button class="password-toggle"
+                                    type="button"
+                                    data-target="register-password"
+                                    aria-label="Show password"
+                                    aria-pressed="false">
+                                Show
+                            </button>
+
+                        </div>
+
+                        <!-- PASSWORD STRENGTH -->
+
+                        <div class="strength-container">
+
+                            <div class="strength-indicator">
+
+                                <div class="strength-bars"
+                                     id="strength-progress"
+                                     role="progressbar"
+                                     aria-label="Password strength"
+                                     aria-valuemin="0"
+                                     aria-valuemax="3"
+                                     aria-valuenow="0">
+
+                                    <span class="strength-bar"></span>
+                                    <span class="strength-bar"></span>
+                                    <span class="strength-bar"></span>
+                                    <span class="strength-bar"></span>
+
+                                </div>
+
+                                <span class="strength-text"
+                                      id="strength-text"
+                                      role="status"
+                                      aria-live="polite">
+                                    —
+                                </span>
+
+                            </div>
+
+                            <p class="strength-hint"
+                               id="strength-hint">
+
+                                Use 8–64 characters with uppercase
+                                and lowercase letters, a number,
+                                and a symbol. Weak passwords
+                                are not accepted.
+
+                            </p>
+
+                        </div>
+
+                        <label for="confirm-password">
+                            Confirm password
+                        </label>
+
+                        <div class="password-field">
+
+                            <input id="confirm-password"
+                                   class="atelier-input"
+                                   type="password"
+                                   name="confirm_password"
+                                   minlength="8"
+                                   maxlength="64"
+                                   placeholder="Re-enter your password"
+                                   autocomplete="new-password"
+                                   required>
+
+                            <button class="password-toggle"
+                                    type="button"
+                                    data-target="confirm-password"
+                                    aria-label="Show password"
+                                    aria-pressed="false">
+                                Show
+                            </button>
+
+                        </div>
+
+                        <!-- THREE SECURITY QUESTIONS -->
+
+                        <div class="security-question-section">
+
+                            <h3>Security Questions</h3>
+
+                            <p class="form-subtitle">
+                                Choose three <strong>different</strong>
+                                questions from the eight available.
+                                Each answer must contain 2–50 letters
+                                with single spaces only.
+                                Answers are not case-sensitive.
+                            </p>
+
+                            {% for slot in range(1, 4) %}
+
+                                <label for="register-security-question-{{ slot }}">
+                                    Security question {{ slot }}
+                                </label>
+
+                                <select id="register-security-question-{{ slot }}"
+                                        class="atelier-input"
+                                        name="security_question_{{ slot }}"
+                                        required>
+
+                                    <option value="" selected disabled>
+                                        Choose a question
+                                    </option>
+
+                                    {% for number, question in question_bank.items() %}
+                                        <option value="{{ number }}">
+                                            Q{{ number }} — {{ question }}
+                                        </option>
+                                    {% endfor %}
+
+                                </select>
+
+                                <label for="register-security-answer-{{ slot }}">
+                                    Answer {{ slot }}
+                                </label>
+
+                                <input id="register-security-answer-{{ slot }}"
+                                       class="atelier-input"
+                                       type="password"
+                                       name="security_answer_{{ slot }}"
+                                       minlength="2"
+                                       maxlength="50"
+                                       pattern="[A-Za-z]+( [A-Za-z]+)*"
+                                       autocomplete="off"
+                                       required>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ==================================
+                         STEP 4 — VERIFICATION
+                    =================================== -->
+
+                    <section class="registration-step"
+                             data-step="3"
+                             aria-label="Verification and agreement"
+                             hidden>
+
+                        <div class="policy-section">
+
+                            <details class="policy-details">
+                                <summary>Read Terms of Use</summary>
+
+                                <div class="policy-content">
+                                    <p>
+                                        Atelier accounts are intended for
+                                        legitimate tailoring appointments.
+                                        Please provide accurate registration
+                                        and booking information.
+                                    </p>
+                                    <p>
+                                        New bookings are automatically
+                                        marked Confirmed. The current system
+                                        does not check staff availability
+                                        or prevent overlapping bookings.
+                                    </p>
+                                    <p>
+                                        Please contact the studio directly
+                                        about booking changes or cancellations.
+                                    </p>
+                                </div>
+                            </details>
+
+                            <details class="policy-details">
+                                <summary>Read Privacy Notice</summary>
+
+                                <div class="policy-content">
+                                    <p>
+                                        Atelier collects your name, ID number,
+                                        birthdate, home address, email address,
+                                        appointment details, and security-question answers
+                                        to manage accounts, bookings,
+                                        and account recovery.
+                                    </p>
+                                    <p>
+                                        Passwords and security answers
+                                        are stored as hashes.
+                                        Authorized administrators may view
+                                        client booking information.
+                                    </p>
+                                    <p>
+                                        The application uses session
+                                        cookies and security tokens.
+                                        Avoid entering sensitive details
+                                        in booking notes.
+                                    </p>
+                                </div>
+                            </details>
+
+                            <div class="consent-row">
+
+                                <input type="checkbox"
+                                       id="accept-terms"
+                                       name="accept_terms"
+                                       value="yes"
+                                       class="consent-checkbox"
+                                       required>
+
+                                <label for="accept-terms"
+                                       class="consent-label">
+                                    I agree to the Terms of Use
+                                    and acknowledge the Privacy Notice.
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ORIGINAL CAPTCHA -->
+
+                        {% include '_recaptcha_widget.html' %}
+
+                    </section>
+
+
+                    <!-- REGISTRATION NAVIGATION -->
+
+                    <div class="registration-navigation">
+
+                        <button type="button"
+                                id="registration-back"
+                                class="registration-back"
+                                hidden>
+                            ← Back
+                        </button>
+
+                        <button type="button"
+                                id="registration-next"
+                                class="btn-primary-atelier">
+                            Next →
+                        </button>
+
+                    </div>
+
+                    <button id="registration-submit"
+                            class="btn-primary-atelier"
+                            type="submit"
+                            hidden>
+                        Create My Account
+                        <span aria-hidden="true">↗</span>
+                    </button>
+
+                </form>
+
+                <p class="switch-prompt">
+                    Already a member?
+
+                    <button type="button"
+                            data-switch="login">
+                        Sign in
+                    </button>
+                </p>
+
+            </div>
+
+
+            <!-- SECURITY FOOTNOTE -->
+
+            <p class="form-footnote atelier-security-footnote">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M12 2 20 6v6c0 5-3 8-8 10-5-2-8-5-8-10V6l8-4Z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+
+                Thoughtfully tailored. Carefully protected.
+
+            </p>
+
+        </div>
+    </section>
+</div>
+
+
+<!-- CAPTCHA SUPPORT -->
+
+{% include '_recaptcha_scripts.html' %}
+
+<!-- EXISTING AUTHENTICATION SCRIPT -->
+
+<script defer
+        src="{{ url_for('static', filename='atelier_login.js') }}">
+</script>
+
+
+<!-- ==========================================
+     FOUR-STEP REGISTRATION CONTROLLER
+=========================================== -->
+
+<script>
+(function () {
+    "use strict";
+
+    const form = document.getElementById("registration-form");
+    if (!form) return;
+
+    const steps = Array.from(
+        form.querySelectorAll(".registration-step")
+    );
+
+    const badges = Array.from(
+        document.querySelectorAll("#panel-register [data-progress]")
+    );
+
+    const status = document.getElementById("registration-step-status");
+    const error = document.getElementById("registration-step-error");
+    const next = document.getElementById("registration-next");
+    const back = document.getElementById("registration-back");
+    const submit = document.getElementById("registration-submit");
+
+    let currentStep = 0;
+    let serverError = null;
+
+    const stepLabels = [
+        "Personal information",
+        "Residential address",
+        "Account security",
+        "Verification and agreement"
+    ];
+
+    const maxNameLength = Number(
+        form.dataset.maxNameLength || 50
+    );
+
+    try {
+        serverError = JSON.parse(
+            form.dataset.serverError || "null"
+        );
+    } catch (err) {
+        console.warn("Registration validation data could not be parsed.");
+    }
+
+    function clearError() {
+        error.hidden = true;
+        error.textContent = "";
+
+        form.querySelectorAll(".registration-field-error")
+            .forEach(node => node.remove());
+
+        form.querySelectorAll('[aria-invalid="true"]')
+            .forEach(field => field.removeAttribute("aria-invalid"));
+    }
+
+    function showError(message, field) {
+        clearError();
+
+        if (!field) {
+            error.textContent = message;
+            error.hidden = false;
+            return false;
+        }
+
+        if (field.name === "username") {
+            const availability =
+                document.getElementById("username-availability");
+
+            if (availability) {
+                availability.textContent = message;
+                availability.style.color = "#a3384e";
+            } else {
+                error.textContent = message;
+                error.hidden = false;
+            }
+        } else {
+            const line = document.createElement("p");
+
+            line.className = "registration-field-error";
+            line.setAttribute("role", "alert");
+            line.textContent = message;
+
+            const anchor =
+                field.closest(".password-field") || field;
+
+            anchor.insertAdjacentElement("afterend", line);
+        }
+
+        field.setAttribute("aria-invalid", "true");
+        field.focus({ preventScroll: true });
+
+        return false;
+    }
+
+    function fullNameError(value) {
+        if (!value) return "Full Name is required.";
+
+        if (value.length < 2 || value.length > maxNameLength) {
+            return "Full Name must be 2-" +
+                maxNameLength + " characters.";
+        }
+
+        if (value.includes("  ")) {
+            return "Double spaces are not allowed in Full Name.";
+        }
+
+        if (/[0-9]/.test(value)) {
+            return "Numbers are not allowed in Full Name.";
+        }
+
+        if (/[^A-Za-z ]/.test(value)) {
+            return "Special characters are not allowed in Full Name.";
+        }
+
+        if (/([A-Za-z])\1\1/i.test(value)) {
+            return "Three consecutive identical letters are not allowed.";
+        }
+
+        if (value === value.toUpperCase()) {
+            return "Do not use all capital letters in Full Name.";
+        }
+
+        if (!/^[A-Za-z]+(?: [A-Za-z]+)*$/.test(value)) {
+            return "Use letters and single spaces only.";
+        }
+
+        const correctCase = value.split(" ").map(word =>
+            word[0].toUpperCase() + word.slice(1).toLowerCase()
+        ).join(" ");
+
+        if (value !== correctCase) {
+            return "Capitalize the first letter of each name.";
+        }
+
+        return null;
+    }
+
+    function fieldMessage(field) {
+        const name = field.name;
+
+        if (["first_name", "middle_name", "family_name"].includes(name)) {
+            const label = name.replace("_", " ");
+            return (fullNameError(field.value) || "Invalid name").replace(/Full Name/g, label);
+        }
+        const messages = {
+            client_id_number: "ID Number must follow xxxx-xxxx.",
+            birthdate: "Enter your birthdate (age 18 or above).",
+            street: "Purok / Street must contain 3–50 letters, digits and single spaces.",
+            barangay: "Enter Barangay in Title Case with letters only.",
+            city: "Enter Municipality / City in Title Case with letters only.",
+            province: "Enter Province in Title Case with letters only.",
+            country: "Enter Country in Title Case with letters only.",
+            zip_code: "ZIP Code must be exactly four digits."
+        };
+        if (messages[name]) return messages[name];
+
+        if (name === "username") {
+            return "Username must begin with a letter and " +
+                "contain 6–20 letters or digits.";
+        }
+
+        if (name === "email") {
+            return "Please enter a valid email address.";
+        }
+
+        if (name === "password") {
+            return "Password must contain 8–64 characters.";
+        }
+
+        if (name === "confirm_password") {
+            return "Please confirm your password.";
+        }
+
+        if (name.startsWith("security_question_")) {
+            return "Choose a security question.";
+        }
+
+        if (name.startsWith("security_answer_")) {
+            return "Answer must be 2–50 letters " +
+                "with single spaces only.";
+        }
+
+        if (name === "accept_terms") {
+            return "You must accept the Terms of Use " +
+                "and acknowledge the Privacy Notice.";
+        }
+
+        return "Please correct this field.";
+    }
+
+    function showStep(index) {
+        currentStep = Math.max(
+            0,
+            Math.min(index, steps.length - 1)
+        );
+
+        steps.forEach((step, i) => {
+            step.hidden = i !== currentStep;
+        });
+
+        badges.forEach((badge, i) => {
+            badge.classList.toggle("active", i === currentStep);
+            badge.classList.toggle("complete", i < currentStep);
+
+            if (i === currentStep) {
+                badge.setAttribute("aria-current", "step");
+            } else {
+                badge.removeAttribute("aria-current");
+            }
+        });
+
+        status.textContent =
+            "Step " + (currentStep + 1) +
+            " of " + steps.length + " — " + stepLabels[currentStep];
+
+        back.hidden = currentStep === 0;
+        next.hidden = currentStep === steps.length - 1;
+        submit.hidden = currentStep !== steps.length - 1;
+
+        clearError();
+    }
+
+    function validateStep(index) {
+        const section = steps[index];
+
+        const fields = Array.from(
+            section.querySelectorAll("input, select, textarea")
+        ).filter(field =>
+            !field.disabled && field.type !== "hidden"
+        );
+
+        for (const field of fields) {
+            if (["first_name", "middle_name", "family_name"].includes(field.name) && field.value) {
+                const problem = fullNameError(field.value);
+                if (problem) return showError(
+                    problem.replace(/Full Name/g, field.name.replace("_", " ")),
+                    field
+                );
+            }
+            if (["barangay", "city", "province", "country"].includes(field.name) && field.value) {
+                const titleCase = field.value.split(" ").map(word =>
+                    word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+                ).join(" ");
+                if (field.value !== titleCase) return showError(
+                    "Use Title Case with single spaces.", field
+                );
+            }
+            if (field.name === "birthdate" && field.value) {
+                const birth = new Date(field.value + "T12:00:00");
+                const today = new Date();
+                let age = today.getFullYear() - birth.getFullYear();
+                if (today.getMonth() < birth.getMonth() ||
+                    (today.getMonth() === birth.getMonth() && today.getDate() < birth.getDate())) age--;
+                if (birth > today || age < 18) return showError(
+                    birth > today ? "Birthdate cannot be in the future." : "You must be at least 18 years old to register.",
+                    field
+                );
+            }
+
+            if (!field.checkValidity()) {
+                return showError(fieldMessage(field), field);
+            }
+        }
+
+        if (index === 2) {
+            const password =
+                form.elements.namedItem("password");
+
+            const confirmation =
+                form.elements.namedItem("confirm_password");
+
+            const value = password.value;
+
+            const strongEnough =
+                /[a-z]/.test(value) &&
+                /[A-Z]/.test(value) &&
+                /[0-9]/.test(value) &&
+                /[^A-Za-z0-9]/.test(value);
+
+            if (!strongEnough) {
+                return showError(
+                    "Password needs uppercase and lowercase letters, " +
+                    "a number, and a symbol.",
+                    password
+                );
+            }
+
+            if (value !== confirmation.value) {
+                return showError(
+                    "Passwords do not match.",
+                    confirmation
+                );
+            }
+
+            const questions = [1, 2, 3].map(n =>
+                form.elements.namedItem("security_question_" + n)
+            );
+
+            const values = questions.map(field => field.value);
+
+            if (new Set(values).size !== 3) {
+                return showError(
+                    "Choose three different security questions.",
+                    questions[1]
+                );
+            }
+        }
+
+        clearError();
+        return true;
+    }
+
+    next.addEventListener("click", function () {
+        if (validateStep(currentStep)) {
+            showStep(currentStep + 1);
+        }
+    });
+
+    back.addEventListener("click", function () {
+        showStep(currentStep - 1);
+    });
+
+    form.addEventListener("submit", function (event) {
+        if (currentStep < steps.length - 1) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+
+            if (validateStep(currentStep)) {
+                showStep(currentStep + 1);
+            }
+            return;
+        }
+
+        for (let i = 0; i < steps.length; i++) {
+            if (!validateStep(i)) {
+                event.preventDefault();
+                showStep(i);
+                validateStep(i);
+                return;
+            }
+        }
+
+        showStep(steps.length - 1);
+
+        // Actual CAPTCHA and server security checks
+        // remain handled by the existing application.
+    }, true);
+
+    // Other name extensions must use one of the permitted Roman numerals.
+    const extensionSelect = form.elements.namedItem("name_extension");
+    const otherExtensionWrap = document.getElementById("name-extension-other-wrap");
+    const otherExtension = form.elements.namedItem("name_extension_other");
+    function toggleOtherExtension() {
+        const showOther = extensionSelect.value === "Other";
+        otherExtensionWrap.hidden = !showOther;
+        otherExtension.disabled = !showOther;
+        otherExtension.required = showOther;
+        if (!showOther) otherExtension.value = "";
+    }
+    extensionSelect.addEventListener("change", toggleOtherExtension);
+    toggleOtherExtension();
+
+    // Age is for display; the server recalculates it from the birthdate.
+    const birthdateInput = form.elements.namedItem("birthdate");
+    const ageInput = document.getElementById("calculated-age");
+    function updateAge() {
+        ageInput.value = "";
+        if (!birthdateInput.value) return;
+        const birthday = new Date(birthdateInput.value + "T12:00:00");
+        const today = new Date();
+        if (Number.isNaN(birthday.getTime()) || birthday > today) return;
+        let age = today.getFullYear() - birthday.getFullYear();
+        if (today.getMonth() < birthday.getMonth() ||
+            (today.getMonth() === birthday.getMonth() && today.getDate() < birthday.getDate())) age--;
+        ageInput.value = Math.max(age, 0);
+    }
+    birthdateInput.addEventListener("change", updateAge);
+    updateAge();
+
+    showStep(0);
+
+    if (serverError && serverError.message) {
+        const field =
+            form.elements.namedItem(serverError.field);
+
+        const target =
+            field && field.nodeType === 1 ? field : null;
+
+        if (target) {
+            const step = target.closest(".registration-step");
+            const index = steps.indexOf(step);
+
+            if (index >= 0) {
+                showStep(index);
+            }
+        }
+
+        showError(serverError.message, target);
+    }
+})();
+</script>
+
+
+<!-- KEEP HEADING SYNCHRONIZED WITH ACTIVE TAB -->
+
+<script>
+(function () {
+    "use strict";
+
+    const heading = document.querySelector(
+        ".atelier-auth-heading"
+    );
+
+    const intro = document.querySelector(
+        ".auth-intro"
+    );
+
+    const tabs = document.querySelector(
+        ".auth-tabs"
+    );
+
+    if (!heading || !intro || !tabs) return;
+
+    function syncHeading() {
+        const isRegister =
+            document.getElementById("tab-register")
+                ?.getAttribute("aria-selected") === "true";
+
+        heading.textContent = isRegister
+            ? "Join the Studio"
+            : "Welcome Back";
+
+        intro.textContent = isRegister
+            ? "Create your personal Atelier account."
+            : "Sign in to your Atelier account and continue your fashion journey.";
+    }
+
+    tabs.addEventListener("click", () => {
+        requestAnimationFrame(syncHeading);
+    });
+
+    new MutationObserver(syncHeading).observe(tabs, {
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["aria-selected", "class"]
+    });
+
+    syncHeading();
+})();
+</script>
+
+{% endblock %}

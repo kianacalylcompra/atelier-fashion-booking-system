@@ -1,0 +1,60 @@
+
+# ==========================================
+# ATELIER STUDIO
+# GITIGNORE
+# ==========================================
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# VS Code settings
+.vscode/
+
+# Logs
+*.log
+logs/
+
+# Local application data
+instance/
+
+# Database files and backups
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.backup
+*.bak
+*.sql.gz
+
+# Development backup files
+app backup.py
+app_before_*.py
+app_step*_backup.py
+*_before_step*.py
+*_before_step*.html
+templates/*_before_*.html
+
+# Temporary development scripts
+fix_login_loading.py
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

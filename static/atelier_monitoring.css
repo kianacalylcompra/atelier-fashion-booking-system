@@ -1,0 +1,1199 @@
+
+/* ============================================================
+   ATELIER STUDIO
+   UNIFIED SECURITY MONITORING DASHBOARD
+
+   Midnight Burgundy × Champagne Gold × Soft Ivory
+
+   Presentation only.
+   Read-only monitoring behavior remains unchanged.
+============================================================ */
+
+
+/* ============================================================
+   01. MONITORING DESIGN TOKENS
+============================================================ */
+
+.monitor-wrap {
+    --monitor-burgundy: #70243e;
+    --monitor-dark: #46172d;
+    --monitor-rose: #a74a64;
+
+    --monitor-gold: #dca968;
+    --monitor-gold-light: #f6d9a6;
+
+    --monitor-cream: #f9efe8;
+    --monitor-paper: #fffdf9;
+
+    --monitor-green: #3d7653;
+    --monitor-red: #bb354e;
+    --monitor-amber: #a87328;
+
+    --monitor-border: #e8d4c4;
+    --monitor-muted: #806c72;
+
+    max-width: 1400px;
+
+    margin: 20px auto 48px;
+    padding: 0 12px;
+
+    color: #54283b;
+}
+
+.monitor-wrap *,
+.monitor-wrap *::before,
+.monitor-wrap *::after {
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   02. PREMIUM SECURITY HEADER
+============================================================ */
+
+.monitor-head {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 22px;
+
+    margin-bottom: 23px;
+    padding: 29px 33px;
+
+    border: 1px solid #dca968;
+    border-radius: 20px;
+
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(234, 186, 117, .15),
+            transparent 40%
+        ),
+        linear-gradient(
+            120deg,
+            #351225,
+            #501a32 55%,
+            #70243e
+        );
+
+    box-shadow:
+        0 15px 35px rgba(45, 11, 30, .17);
+
+    animation:
+        monitor-fade-up
+        .6s ease both;
+}
+
+/* Decorative golden orbit */
+
+.monitor-head::before {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    width: 330px;
+    height: 330px;
+
+    top: -170px;
+    right: -65px;
+
+    border: 1px solid rgba(241, 200, 135, .28);
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    animation:
+        monitor-orbit
+        13s ease-in-out infinite;
+}
+
+
+/* ============================================================
+   03. SECURITY HEADER TYPOGRAPHY
+============================================================ */
+
+.monitor-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #f1cf98;
+
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+}
+
+.monitor-kicker-icon {
+    color: #f6d9a6;
+    font-size: 1rem;
+}
+
+.monitor-head h1 {
+    margin: 12px 0 9px;
+
+    color: #fff8ef;
+
+    font-family:
+        'Playfair Display',
+        Georgia,
+        serif;
+
+    font-size: clamp(
+        2rem,
+        4vw,
+        3rem
+    );
+
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.monitor-head h1 em {
+    color: #f6d9a6;
+}
+
+.monitor-muted {
+    margin: 0;
+
+    color: var(--monitor-muted);
+
+    font-size: .8rem;
+    line-height: 1.7;
+}
+
+/* Light text inside dark header */
+
+.monitor-head .monitor-muted {
+    color: #edd2d9;
+}
+
+
+/* ============================================================
+   04. LAST UPDATED INDICATOR
+============================================================ */
+
+.monitor-updated {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-top: 12px;
+
+    color: #f1d8db;
+
+    font-size: .75rem;
+}
+
+.monitor-updated-dot {
+    flex-shrink: 0;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #76be8b;
+
+    box-shadow:
+        0 0 0 4px rgba(118, 190, 139, .14);
+}
+
+
+/* ============================================================
+   05. HEADER ACTIONS
+============================================================ */
+
+.monitor-head-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 16px;
+}
+
+.monitor-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    min-height: 42px;
+    padding: 10px 16px;
+
+    border: 1px solid #dca968;
+    border-radius: 10px;
+
+    background:
+        rgba(255, 235, 202, .1);
+
+    color: #ffe2b1;
+
+    font-size: .79rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition:
+        transform .25s ease,
+        background-color .25s ease,
+        box-shadow .25s ease,
+        color .25s ease;
+}
+
+.monitor-back:hover {
+    background:
+        rgba(255, 235, 202, .19);
+
+    color: #fff7e9;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 19px rgba(20, 5, 15, .15);
+}
+
+
+/* ============================================================
+   06. DECORATIVE SECURITY SHIELD
+============================================================ */
+
+.monitor-shield {
+    display: grid;
+    place-items: center;
+
+    width: 78px;
+    height: 78px;
+
+    border: 1px solid rgba(237, 191, 122, .68);
+    border-radius: 22px;
+
+    background:
+        rgba(255, 226, 178, .11);
+
+    box-shadow:
+        0 0 0 9px rgba(255, 215, 151, .06),
+        0 0 21px rgba(220, 169, 104, .1);
+
+    animation:
+        monitor-float
+        6s ease-in-out infinite;
+}
+
+.monitor-shield svg {
+    width: 42px;
+    height: 42px;
+
+    fill: none;
+    stroke: #f3ca90;
+
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* ============================================================
+   07. SECTION HEADINGS
+============================================================ */
+
+.monitor-section-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin: 0 0 13px;
+
+    color: #70243e;
+
+    font-size: .71rem;
+    font-weight: 800;
+    letter-spacing: .13em;
+}
+
+.monitor-section-title::before {
+    content: "";
+
+    width: 5px;
+    height: 17px;
+
+    border-radius: 4px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #dca968,
+            #a87342
+        );
+}
+
+
+/* ============================================================
+   08. SUMMARY STATISTICS GRID
+============================================================ */
+
+.monitor-stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(170px, 1fr));
+
+    gap: 14px;
+    margin-bottom: 23px;
+}
+
+.monitor-stat {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 145px;
+    padding: 19px;
+
+    border: 1px solid var(--monitor-border);
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #fffdf9,
+            #fff9f3
+        );
+
+    box-shadow:
+        0 7px 22px rgba(71, 25, 44, .055);
+
+    animation:
+        monitor-fade-up
+        .55s ease both;
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
+}
+
+.monitor-stat:nth-child(2) {
+    animation-delay: .06s;
+}
+
+.monitor-stat:nth-child(3) {
+    animation-delay: .12s;
+}
+
+.monitor-stat:nth-child(4) {
+    animation-delay: .18s;
+}
+
+.monitor-stat:nth-child(5) {
+    animation-delay: .24s;
+}
+
+.monitor-stat:nth-child(6) {
+    animation-delay: .30s;
+}
+
+.monitor-stat:nth-child(7) {
+    animation-delay: .36s;
+}
+
+
+/* Gold gradient accent */
+
+.monitor-stat::before {
+    content: "";
+
+    position: absolute;
+    inset: 0 0 auto;
+
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        #70243e,
+        #dca968,
+        #f6d9a6
+    );
+}
+
+.monitor-stat:hover {
+    transform: translateY(-4px);
+
+    border-color: #d8b68c;
+
+    box-shadow:
+        0 15px 30px rgba(111, 34, 59, .11);
+}
+
+
+/* ============================================================
+   09. STATISTIC VALUES
+============================================================ */
+
+.monitor-stat-label {
+    min-height: 37px;
+
+    color: #806c72;
+
+    font-size: .76rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.monitor-stat-value {
+    margin: 10px 0 5px;
+
+    color: #70243e;
+
+    font-size: clamp(
+        1.9rem,
+        3vw,
+        2.5rem
+    );
+
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.monitor-stat-bottom {
+    color: #9a8587;
+    font-size: .68rem;
+}
+
+
+/* ============================================================
+   10. SHARED MONITORING PANELS
+============================================================ */
+
+.monitor-panel {
+    min-width: 0;
+
+    margin-bottom: 19px;
+    padding: 23px;
+
+    border: 1px solid var(--monitor-border);
+    border-radius: 17px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #fffdf9,
+            #fffaf5
+        );
+
+    box-shadow:
+        0 8px 27px rgba(71, 25, 44, .055);
+
+    animation:
+        monitor-fade-up
+        .65s ease both;
+}
+
+.monitor-panel h2 {
+    margin: 0 0 6px;
+
+    color: #60273e;
+
+    font-family:
+        'Playfair Display',
+        Georgia,
+        serif;
+
+    font-size: 1.34rem;
+    font-weight: 600;
+}
+
+.monitor-panel-header {
+    margin-bottom: 15px;
+}
+
+.monitor-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.55fr)
+        minmax(0, 1fr);
+
+    gap: 19px;
+}
+
+
+/* ============================================================
+   11. HOURLY FAILED-LOGIN CHART
+============================================================ */
+
+.monitor-chart {
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+
+    height: 230px;
+    min-height: 230px;
+
+    padding: 13px 4px 0;
+    margin-top: 13px;
+
+    border-bottom: 1px solid #e8d4c4;
+}
+
+.monitor-hour {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+
+    min-width: 0;
+    gap: 5px;
+}
+
+.monitor-hour-count {
+    height: 15px;
+
+    color: #70243e;
+
+    font-size: .65rem;
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.monitor-hour-bar {
+    width: 100%;
+    max-width: 24px;
+    min-height: 4px;
+
+    border-radius: 6px 6px 0 0;
+
+    background: linear-gradient(
+        180deg,
+        #dca968,
+        #a74a64,
+        #70243e
+    );
+
+    transform-origin: bottom center;
+
+    animation:
+        monitor-bar-rise
+        .7s ease both;
+}
+
+.monitor-hour:hover .monitor-hour-bar {
+    background: linear-gradient(
+        180deg,
+        #f0c98b,
+        #bb5b74,
+        #7d304d
+    );
+}
+
+.monitor-hour-label {
+    height: 16px;
+
+    color: #917d83;
+
+    font-size: .6rem;
+    white-space: nowrap;
+}
+
+.monitor-chart-note {
+    margin-top: 15px;
+
+    color: #8e7a80;
+    font-size: .72rem;
+}
+
+
+/* ============================================================
+   12. TABLE CONTAINERS
+============================================================ */
+
+.monitor-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+
+    border: 1px solid #ead8c8;
+    border-radius: 12px;
+
+    background: #fffdf9;
+}
+
+.monitor-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    font-size: .78rem;
+}
+
+
+/* ============================================================
+   13. TABLE HEADERS
+============================================================ */
+
+.monitor-table th {
+    padding: 13px 12px;
+
+    background: #f8eade;
+    color: #683347;
+
+    text-align: left;
+
+    font-size: .71rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   14. TABLE ROWS
+============================================================ */
+
+.monitor-table td {
+    padding: 13px 12px;
+
+    border-top: 1px solid #eee1d7;
+
+    color: #604d56;
+
+    vertical-align: top;
+    line-height: 1.55;
+
+    overflow-wrap: anywhere;
+}
+
+.monitor-table tbody tr {
+    transition: background-color .25s ease;
+}
+
+.monitor-table tbody tr:hover {
+    background: #fff6eb;
+}
+
+
+/* ============================================================
+   15. TABLE DETAILS
+============================================================ */
+
+.monitor-table .monitor-ua {
+    max-width: 245px;
+
+    color: #806c72;
+    font-size: .73rem;
+}
+
+.monitor-table.events-table {
+    min-width: 960px;
+}
+
+.monitor-table .monitor-ip {
+    white-space: nowrap;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.monitor-empty {
+    padding: 22px 14px !important;
+
+    color: #8e7a80 !important;
+
+    font-size: .8rem;
+    line-height: 1.7;
+}
+
+
+/* ============================================================
+   16. STATUS INDICATORS
+============================================================ */
+
+/* Default: successful / safe */
+
+.monitor-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 5px 9px;
+
+    border: 1px solid #c8dfcf;
+    border-radius: 99px;
+
+    background: #eff8f0;
+    color: #356e4d;
+
+    font-size: .69rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* Failed / blocked / high severity */
+
+.monitor-pill.bad {
+    border-color: #e7bdc5;
+
+    background: #fff0f2;
+    color: #a7324b;
+}
+
+/* Medium severity */
+
+.monitor-pill.warning {
+    border-color: #ead3a4;
+
+    background: #fff6e4;
+    color: #91601e;
+}
+
+
+/* ============================================================
+   17. SECURITY FLAGS
+============================================================ */
+
+.monitor-flags {
+    display: grid;
+    gap: 12px;
+}
+
+.monitor-flag {
+    padding: 15px;
+
+    border: 1px solid #e8d4c4;
+    border-left: 4px solid #dca968;
+    border-radius: 12px;
+
+    background: #fff9f2;
+
+    color: #604d56;
+
+    font-size: .79rem;
+    line-height: 1.65;
+
+    animation:
+        monitor-fade-up
+        .35s ease both;
+}
+
+/* Highlight high-severity findings */
+
+.monitor-flag:has(.monitor-pill.bad) {
+    border-left-color: #bb354e;
+    background: #fff5f5;
+}
+
+.monitor-flag:has(.monitor-pill.warning) {
+    border-left-color: #d19a45;
+    background: #fffaf0;
+}
+
+.monitor-flag strong {
+    color: #60273e;
+}
+
+.monitor-flag small {
+    display: block;
+    margin-top: 7px;
+
+    color: #8b757d;
+}
+
+.monitor-inline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    margin-bottom: 7px;
+}
+
+
+/* ============================================================
+   18. EVENT FILTER GRID
+============================================================ */
+
+.monitor-filter {
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    gap: 12px;
+    margin: 20px 0 14px;
+}
+
+.monitor-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    color: #70465a;
+
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   19. FILTER INPUTS
+============================================================ */
+
+.monitor-field input,
+.monitor-field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+
+    padding: 10px 12px;
+
+    border: 1px solid #dec9ba;
+    border-radius: 10px;
+
+    background: #fffdfa;
+    color: #54283b;
+
+    font: inherit;
+    font-weight: 400;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease,
+        background-color .25s ease;
+}
+
+.monitor-field input:hover:not(:disabled),
+.monitor-field select:hover:not(:disabled) {
+    border-color: #c8a787;
+}
+
+.monitor-field input:focus,
+.monitor-field select:focus {
+    outline: none;
+
+    background: #fff;
+    border-color: #bc8d56;
+
+    box-shadow:
+        0 0 0 4px rgba(220, 169, 104, .16);
+}
+
+.monitor-field input::placeholder {
+    color: #a18d8d;
+}
+
+
+/* ============================================================
+   20. FILTER ACTIONS
+============================================================ */
+
+.monitor-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 13px;
+    margin-bottom: 21px;
+}
+
+.monitor-button {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 42px;
+    padding: 10px 20px;
+
+    border: 1px solid #dca968;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        115deg,
+        #922f50,
+        #622039 60%,
+        #852d49
+    );
+
+    color: #fff9ef;
+
+    font-size: .79rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 17px rgba(111, 34, 59, .15);
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background-color .25s ease;
+}
+
+.monitor-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+
+    background: linear-gradient(
+        115deg,
+        #a53c5c,
+        #742943
+    );
+
+    color: #fff;
+
+    box-shadow:
+        0 10px 21px rgba(111, 34, 59, .22);
+}
+
+.monitor-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.monitor-button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* ============================================================
+   21. CLEAR FILTERS
+============================================================ */
+
+.monitor-reset {
+    color: #843e57;
+
+    font-size: .79rem;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: color .25s ease;
+}
+
+.monitor-reset:hover {
+    color: #a36d45;
+    text-decoration: underline;
+}
+
+
+/* ============================================================
+   22. SECURITY FOOTNOTE
+============================================================ */
+
+.monitor-footer-note {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    margin-top: 20px;
+    padding: 14px 18px;
+
+    border: 1px solid #e8d0b7;
+    border-radius: 13px;
+
+    background:
+        linear-gradient(
+            120deg,
+            #fcf0e2,
+            #fff9f2
+        );
+
+    color: #795564;
+
+    font-size: .77rem;
+    line-height: 1.65;
+}
+
+.monitor-footer-note strong {
+    color: #652c42;
+}
+
+.monitor-footer-note svg {
+    flex-shrink: 0;
+
+    width: 23px;
+    height: 23px;
+
+    fill: none;
+    stroke: #3d7653;
+
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* ============================================================
+   23. ANIMATIONS
+============================================================ */
+
+@keyframes monitor-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes monitor-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes monitor-orbit {
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(-22px, 18px);
+    }
+}
+
+@keyframes monitor-bar-rise {
+    from {
+        transform: scaleY(.08);
+        opacity: .3;
+    }
+
+    to {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+}
+
+
+/* ============================================================
+   24. TABLET RESPONSIVENESS
+============================================================ */
+
+@media (max-width: 1100px) {
+    .monitor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .monitor-filter {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+}
+
+
+/* ============================================================
+   25. SMALL SCREEN RESPONSIVENESS
+============================================================ */
+
+@media (max-width: 720px) {
+    .monitor-head {
+        padding: 26px 23px;
+    }
+
+    .monitor-shield {
+        display: none;
+    }
+
+    .monitor-filter {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .monitor-stats {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* ============================================================
+   26. MOBILE RESPONSIVENESS
+============================================================ */
+
+@media (max-width: 480px) {
+    .monitor-wrap {
+        margin-top: 16px;
+        padding: 0;
+    }
+
+    .monitor-head {
+        padding: 23px 19px;
+        border-radius: 17px;
+    }
+
+    .monitor-head h1 {
+        font-size: 2rem;
+    }
+
+    .monitor-head-actions {
+        width: 100%;
+    }
+
+    .monitor-panel {
+        padding: 17px;
+    }
+
+    .monitor-stat {
+        padding: 15px;
+        min-height: 136px;
+    }
+
+    .monitor-stat-value {
+        font-size: 2rem;
+    }
+
+    .monitor-filter {
+        grid-template-columns: 1fr;
+    }
+
+    .monitor-chart {
+        gap: 2px;
+    }
+
+    .monitor-hour-label {
+        font-size: .51rem;
+    }
+
+    .monitor-footer-note {
+        align-items: flex-start;
+        padding: 13px 14px;
+    }
+}
+
+
+/* ============================================================
+   27. ACCESSIBILITY
+============================================================ */
+
+.monitor-wrap a:focus-visible,
+.monitor-wrap button:focus-visible,
+.monitor-wrap input:focus-visible,
+.monitor-wrap select:focus-visible {
+    outline: 3px solid #dca968;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .monitor-wrap *,
+    .monitor-wrap *::before,
+    .monitor-wrap *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

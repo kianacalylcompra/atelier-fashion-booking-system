@@ -1,0 +1,277 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Verify Reset Code | Atelier Studio{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+{% block main_class %}auth-main{% endblock %}
+{% block flash_messages %}{% endblock %}
+
+{% block content %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='verify_email.css') }}"
+>
+
+<div class="otp-layout">
+
+    <section
+        class="otp-card"
+        aria-labelledby="otp-heading"
+    >
+
+        <!-- SECURITY HEADER -->
+
+        <div class="otp-card-top">
+
+            <span class="otp-mini-brand">
+                <span aria-hidden="true">✦</span>
+                ATELIER STUDIO
+            </span>
+
+            <span class="otp-security-pill">
+                <span
+                    class="otp-security-dot"
+                    aria-hidden="true"
+                ></span>
+                ACCOUNT RECOVERY
+            </span>
+
+        </div>
+
+
+        <!-- ANIMATED SECURITY SHIELD -->
+
+        <div class="otp-brand-mark" aria-hidden="true">
+
+            <svg
+                viewBox="0 0 64 64"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <path
+                    d="M32 6L49 13V29C49 40 41 49 32 55C23 49 15 40 15 29V13L32 6Z"
+                    stroke-width="2.6"
+                    stroke-linejoin="round"
+                />
+
+                <path
+                    d="M24 31L30 37L41 25"
+                    stroke-width="2.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+
+            </svg>
+
+        </div>
+
+
+        <!-- PAGE INTRODUCTION -->
+
+        <p class="eyebrow otp-eyebrow">
+            ATELIER ACCOUNT SECURITY
+        </p>
+
+        <h1 id="otp-heading">
+            Verify your <em>reset code.</em>
+        </h1>
+
+        <p class="otp-lead">
+            Check your registered email for a
+            six-digit password reset code.
+        </p>
+
+
+        <!-- SERVER MESSAGES -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                <div class="flash-stack" aria-live="polite">
+
+                    {% for category, message in messages %}
+
+                        <div
+                            class="flash-message flash-{{ 'error' if category in ['danger', 'error'] else 'success' }}"
+                            role="alert"
+                        >
+
+                            <span aria-hidden="true">
+                                {{ '!' if category in ['danger', 'error'] else '✓' }}
+                            </span>
+
+                            <span>{{ message }}</span>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- EXPIRATION NOTICE -->
+
+        <div class="otp-note">
+
+            <span aria-hidden="true">◷</span>
+
+            <span>
+                Each code expires after
+                <strong>5 minutes</strong>.
+                Only three incorrect attempts
+                are allowed per code.
+            </span>
+
+        </div>
+
+
+        <!-- VERIFY RESET CODE FORM -->
+
+        <form
+            method="post"
+            action="{{ url_for('verify_reset_otp') }}"
+            class="otp-form"
+        >
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+            <label for="otp-code">
+                Password reset code
+                <span class="otp-required">*</span>
+            </label>
+
+            <input
+                id="otp-code"
+                name="otp"
+                type="text"
+                class="atelier-input otp-input"
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                minlength="6"
+                maxlength="6"
+                autocomplete="one-time-code"
+                placeholder="000000"
+                aria-describedby="otp-help"
+                required
+            >
+
+            <p id="otp-help" class="otp-help">
+                Enter the six-digit code from your email.
+            </p>
+
+            <button
+                type="submit"
+                class="btn-primary-atelier otp-primary"
+            >
+
+                <span>Verify Reset Code</span>
+
+                <span
+                    class="otp-button-arrow"
+                    aria-hidden="true"
+                >
+                    ↗
+                </span>
+
+            </button>
+
+        </form>
+
+
+        <!-- RESEND PASSWORD RESET CODE -->
+
+        <div class="otp-divider"></div>
+
+        <p class="otp-resend-label">
+            Didn't receive the code?
+            Check your spam folder.
+        </p>
+
+        <form
+            method="post"
+            action="{{ url_for('resend_reset_code') }}"
+            class="otp-resend-form"
+        >
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+            <button
+                id="resend-otp-button"
+                class="otp-resend-button"
+                type="submit"
+                data-ready-label="Resend reset code"
+                data-cooldown-seconds="{{ resend_cooldown }}"
+                {% if resend_cooldown > 0 %}disabled{% endif %}
+            >
+
+                <span id="resend-otp-label">
+
+                    {% if resend_cooldown > 0 %}
+
+                        Resend code in {{ resend_cooldown }}s
+
+                    {% else %}
+
+                        Resend reset code
+
+                    {% endif %}
+
+                </span>
+
+            </button>
+
+        </form>
+
+
+        <!-- ANIMATED COOLDOWN -->
+
+        <div
+            id="otp-resend-meter"
+            class="otp-resend-meter"
+            aria-hidden="true"
+        >
+            <span
+                id="otp-resend-meter-fill"
+                class="otp-resend-meter-fill"
+            ></span>
+        </div>
+
+
+        <!-- START OVER -->
+
+        <a
+            class="otp-back-link"
+            href="{{ url_for('forgot_password') }}"
+        >
+            ← Start Over
+        </a>
+
+        <p class="otp-footnote">
+            ✦ Thoughtfully tailored.
+            Carefully protected.
+        </p>
+
+    </section>
+
+</div>
+
+<script
+    defer
+    src="{{ url_for('static', filename='verify_email.js') }}"
+></script>
+
+{% endblock %}

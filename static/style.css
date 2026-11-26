@@ -1,0 +1,1501 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap');
+
+
+/* ============================================================
+   ATELIER STUDIO
+   UNIFIED GLOBAL STYLESHEET
+
+   Midnight Burgundy × Champagne Gold × Soft Ivory
+
+   Preserves existing HTML class names and functionality.
+   Page-specific CSS files remain responsible for their
+   specialized layouts and animations.
+============================================================ */
+
+
+/* ============================================================
+   01. DESIGN TOKENS
+============================================================ */
+
+:root {
+    --cream: #f9efe8;
+    --paper: #fffdf9;
+
+    --burgundy: #70243e;
+    --burgundy-dark: #46172d;
+    --burgundy-light: #963b58;
+
+    --gold: #dca968;
+    --gold-light: #f6d9a6;
+
+    --rose: #b67c64;
+    --blush: #f6e8df;
+
+    --text: #54283b;
+    --muted: #806c72;
+    --border: #e8d4c4;
+
+    --green: #3d7653;
+
+    /* Notifications */
+
+    --error-bg: #fff0f2;
+    --error-border: #e7bdc5;
+    --error-text: #a7324b;
+    --error-accent: #bb354e;
+
+    --lock-bg: #fff0ed;
+    --lock-border: #e4bbc0;
+    --lock-text: #9a344a;
+
+    --success-bg: #eff8f0;
+    --success-border: #c8dfcf;
+    --success-text: #356e4d;
+    --success-accent: #3d7653;
+
+    /* Shared visual details */
+
+    --atelier-radius-sm: 9px;
+    --atelier-radius-md: 12px;
+    --atelier-radius-lg: 18px;
+
+    --atelier-shadow:
+        0 8px 27px rgba(71, 25, 44, .07);
+}
+
+
+/* ============================================================
+   02. GLOBAL STYLING
+============================================================ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+
+    background: var(--cream);
+    color: var(--text);
+
+    font-family:
+        'DM Sans',
+        system-ui,
+        sans-serif;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+}
+
+a:hover {
+    color: var(--burgundy);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+::selection {
+    background: #e9c79b;
+    color: #42162b;
+}
+
+
+/* ============================================================
+   03. SHARED NAVIGATION BASE
+============================================================ */
+
+.site-header {
+    position: relative;
+    z-index: 30;
+
+    background: linear-gradient(
+        115deg,
+        #351225,
+        #4a182f 50%,
+        #63243e
+    );
+
+    border-bottom:
+        1px solid rgba(231, 186, 119, .6);
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    min-height: 75px;
+    gap: 15px;
+}
+
+.brand {
+    color: #f9e0b7;
+
+    font-family:
+        'Playfair Display',
+        Georgia,
+        serif;
+
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.brand:hover {
+    color: #ffe8bf;
+}
+
+.brand-symbol {
+    color: var(--gold);
+    margin-right: 7px;
+}
+
+.brand-light {
+    color: #f6d6a0;
+    font-weight: 500;
+}
+
+.header-caption {
+    color: var(--gold-light);
+
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.header-actions form {
+    margin: 0;
+}
+
+.header-user {
+    color: #f5e3d6;
+    font-size: .82rem;
+}
+
+
+/* ============================================================
+   04. SHARED OUTLINE BUTTON
+============================================================ */
+
+.btn-outline-atelier {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    min-height: 39px;
+    padding: 9px 16px;
+
+    border: 1px solid #dca968;
+    border-radius: 10px;
+
+    background: transparent;
+    color: var(--burgundy);
+
+    font-size: .8rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color .2s ease,
+        border-color .2s ease,
+        color .2s ease,
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+.btn-outline-atelier:hover {
+    background: #f8e8da;
+    border-color: #bf8c51;
+    color: var(--burgundy-dark);
+}
+
+
+/* ============================================================
+   05. MAIN CONTENT AND FOOTER
+============================================================ */
+
+.page-content {
+    padding-top: 27px;
+    padding-bottom: 37px;
+}
+
+.site-footer {
+    padding: 20px 12px;
+
+    background: #351225;
+    color: #ead4d5;
+
+    border-top:
+        1px solid rgba(232, 189, 127, .65);
+
+    text-align: center;
+    font-size: .72rem;
+}
+
+
+/* ============================================================
+   06. NOTIFICATION BASE
+============================================================ */
+
+.flash-stack {
+    display: grid;
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+.flash-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 12px 15px;
+
+    border-radius: 10px;
+
+    font-size: .81rem;
+    font-weight: 600;
+    line-height: 1.55;
+
+    box-shadow:
+        0 4px 13px rgba(85, 35, 53, .045);
+
+    animation:
+        atelier-notification-in .3s ease-out;
+}
+
+.flash-message > span:first-child {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 23px;
+    height: 23px;
+
+    border-radius: 50%;
+
+    color: #fff;
+
+    font-size: .75rem;
+    font-weight: 800;
+}
+
+
+/* ============================================================
+   07. ERROR NOTIFICATIONS
+============================================================ */
+
+.flash-error {
+    border: 1px solid var(--error-border);
+    border-left:
+        4px solid var(--error-accent);
+
+    background: var(--error-bg);
+    color: var(--error-text);
+}
+
+.flash-error > span:first-child {
+    background: var(--error-accent);
+    color: #fff;
+}
+
+
+/* ============================================================
+   08. SUCCESS NOTIFICATIONS
+============================================================ */
+
+.flash-success {
+    border: 1px solid var(--success-border);
+    border-left:
+        4px solid var(--success-accent);
+
+    background: var(--success-bg);
+    color: var(--success-text);
+}
+
+.flash-success > span:first-child {
+    background: var(--success-accent);
+    color: #fff;
+}
+
+
+/* ============================================================
+   09. LOGIN LOCKOUT NOTIFICATION
+============================================================ */
+
+body.auth-page .auth-layout
+.auth-panel .login-lock-banner {
+    padding: 12px 15px;
+    margin-bottom: 15px;
+
+    border: 1px solid var(--lock-border);
+    border-left: 4px solid #a43651;
+    border-radius: 10px;
+
+    background: var(--lock-bg);
+    color: var(--lock-text);
+
+    font-size: .8rem;
+    font-weight: 700;
+    line-height: 1.6;
+    text-align: center;
+
+    box-shadow:
+        0 4px 12px rgba(113, 35, 63, .06);
+}
+
+body.auth-page .auth-layout
+.auth-panel .login-lock-banner[hidden] {
+    display: none !important;
+}
+
+#login-lock-count {
+    color: #982b47;
+
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ============================================================
+   10. DISABLED SIGN-IN BUTTON
+============================================================ */
+
+.auth-page #sign-in-button:disabled {
+    background: #b9a3aa;
+    color: #fffaf8;
+
+    opacity: .75;
+    cursor: not-allowed;
+
+    box-shadow: none;
+    transform: none;
+}
+
+
+/* ============================================================
+   11. NOTIFICATION ANIMATION
+============================================================ */
+
+@keyframes atelier-notification-in {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ============================================================
+   12. AUTHENTICATION PAGE
+============================================================ */
+
+.auth-page {
+    background:
+        radial-gradient(
+            circle at 85% 18%,
+            rgba(218, 152, 143, .24),
+            transparent 35%
+        ),
+        var(--cream);
+}
+
+.auth-main {
+    max-width: 1180px;
+
+    padding: 34px 20px 38px;
+    margin: auto;
+}
+
+.auth-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    min-height: 690px;
+
+    overflow: hidden;
+
+    border: 1px solid #e7c6a1;
+    border-radius: 24px;
+
+    background: var(--paper);
+
+    box-shadow:
+        0 24px 65px rgba(56, 14, 34, .13);
+}
+
+
+/* ============================================================
+   13. AUTHENTICATION WELCOME PANEL
+============================================================ */
+
+.auth-hero {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 55px 52px 35px;
+    overflow: hidden;
+
+    background: linear-gradient(
+        145deg,
+        #351225,
+        #63243e 65%,
+        #8e3854
+    );
+
+    color: #fff4ee;
+}
+
+.auth-hero::before {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    width: 440px;
+    height: 440px;
+
+    right: -240px;
+    top: -170px;
+
+    border:
+        1px solid rgba(255, 215, 151, .3);
+    border-radius: 50%;
+}
+
+.auth-hero h1 {
+    margin: 27px 0 18px;
+
+    color: #fff8ef;
+
+    font-family:
+        'Playfair Display',
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(2.8rem, 4.4vw, 4.15rem);
+
+    font-weight: 500;
+    line-height: 1.13;
+    letter-spacing: -.04em;
+}
+
+.auth-hero h1 em {
+    color: #f6d9a6;
+}
+
+.auth-hero p {
+    max-width: 390px;
+
+    color: #f0dce0;
+    font-size: .96rem;
+    line-height: 1.8;
+}
+
+.eyebrow {
+    margin: 0;
+
+    color: #a36d45;
+
+    font-size: .67rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+}
+
+.light-eyebrow {
+    color: #f5d39c;
+}
+
+.gown-illustration {
+    display: grid;
+    place-items: center;
+
+    height: 265px;
+    margin: -7px 0;
+}
+
+.gown-illustration svg {
+    height: 100%;
+    max-width: 100%;
+
+    filter:
+        drop-shadow(
+            0 18px 18px rgba(47, 15, 29, .15)
+        );
+}
+
+.hero-bottom {
+    color: #efd5cd;
+
+    font-size: .63rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-align: center;
+}
+
+.hero-bottom span {
+    margin: 0 12px;
+}
+
+
+/* ============================================================
+   14. AUTHENTICATION FORM PANEL
+============================================================ */
+
+.auth-panel {
+    display: flex;
+    align-items: center;
+
+    padding: 46px 52px;
+
+    background: #fffaf4;
+}
+
+.auth-form-inner {
+    width: 100%;
+    max-width: 410px;
+
+    margin: auto;
+}
+
+.auth-panel h2 {
+    margin: 9px 0 5px;
+
+    color: #62273f;
+
+    font-family:
+        'Playfair Display',
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(2.2rem, 3vw, 2.9rem);
+}
+
+.auth-panel h2 em {
+    color: #a76f46;
+}
+
+.auth-intro {
+    margin-bottom: 24px;
+
+    color: var(--muted);
+    font-size: .86rem;
+    line-height: 1.65;
+}
+
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    margin-bottom: 26px;
+    padding: 5px;
+
+    border-radius: 12px;
+    background: #f8ece2;
+}
+
+.auth-tab {
+    padding: 11px;
+
+    border: 0;
+    border-radius: 9px;
+
+    background: transparent;
+    color: #876a71;
+
+    font-size: .85rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color .2s ease,
+        color .2s ease,
+        box-shadow .2s ease;
+}
+
+.auth-tab.active {
+    background: #fffdf9;
+    color: var(--burgundy);
+
+    box-shadow:
+        0 2px 8px rgba(77, 31, 47, .10);
+}
+
+.auth-panel h3 {
+    margin: 0 0 3px;
+
+    color: #603145;
+
+    font-family:
+        'Playfair Display',
+        Georgia,
+        serif;
+
+    font-size: 1.55rem;
+    font-weight: 600;
+}
+
+.form-subtitle {
+    margin-bottom: 18px;
+
+    color: var(--muted);
+    font-size: .82rem;
+}
+
+
+/* ============================================================
+   15. FORM LABELS
+============================================================ */
+
+.auth-panel label,
+.booking-card label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 15px;
+    margin-bottom: 7px;
+
+    color: #633a4c;
+
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.auth-panel label small,
+.booking-card label small {
+    color: #927e80;
+
+    font-size: .72rem;
+    font-weight: 500;
+}
+
+
+/* ============================================================
+   16. SHARED INPUTS
+============================================================ */
+
+.atelier-input {
+    display: block;
+
+    width: 100%;
+    min-height: 43px;
+
+    padding: 10px 13px;
+
+    border: 1px solid #dec9ba;
+    border-radius: 10px;
+
+    outline: none;
+
+    background: #fffdfa;
+    color: var(--text);
+
+    font-size: .84rem;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease,
+        background-color .2s ease;
+}
+
+.atelier-input::placeholder {
+    color: #a18d8d;
+}
+
+.atelier-input:hover:not(:disabled) {
+    border-color: #c8a787;
+}
+
+.atelier-input:focus {
+    border-color: #bc8d56;
+
+    background: #fff;
+
+    box-shadow:
+        0 0 0 3px rgba(220, 169, 104, .18);
+}
+
+.atelier-input[aria-invalid="true"],
+.atelier-input.is-invalid {
+    border-color: #bb354e;
+
+    box-shadow:
+        0 0 0 3px rgba(187, 53, 78, .10);
+}
+
+textarea.atelier-input {
+    resize: vertical;
+}
+
+
+/* ============================================================
+   17. PASSWORD VISIBILITY
+============================================================ */
+
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 66px;
+}
+
+.password-field input::-ms-reveal,
+.password-field input::-ms-clear {
+    display: none !important;
+}
+
+.password-toggle {
+    position: absolute;
+
+    right: 8px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    padding: 6px;
+
+    border: 0;
+    border-radius: 6px;
+
+    background: transparent;
+    color: var(--burgundy);
+
+    font-size: .75rem;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    color: #a36d45;
+}
+
+
+/* ============================================================
+   18. SHARED PRIMARY BUTTON
+============================================================ */
+
+.btn-primary-atelier {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 45px;
+
+    margin-top: 24px;
+    padding: 11px 17px;
+
+    border: 1px solid #dca968;
+    border-radius: 11px;
+
+    background: linear-gradient(
+        115deg,
+        #922f50,
+        #622039 60%,
+        #852d49
+    );
+
+    color: #fff9ef;
+
+    font-size: .85rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 18px rgba(111, 34, 59, .16);
+
+    transition:
+        background-color .2s ease,
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+.btn-primary-atelier:hover:not(:disabled) {
+    transform: translateY(-2px);
+
+    background: linear-gradient(
+        115deg,
+        #a53c5c,
+        #742943
+    );
+
+    color: #fff;
+
+    box-shadow:
+        0 10px 22px rgba(111, 34, 59, .23);
+}
+
+.btn-primary-atelier span {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+
+/* ============================================================
+   19. AUTHENTICATION FOOTER TEXT
+============================================================ */
+
+.switch-prompt {
+    margin: 20px 0;
+
+    color: var(--muted);
+
+    font-size: .78rem;
+    text-align: center;
+}
+
+.switch-prompt button {
+    border: 0;
+
+    background: transparent;
+    color: var(--burgundy);
+
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    cursor: pointer;
+}
+
+.switch-prompt button:hover {
+    color: #a36d45;
+}
+
+.form-footnote {
+    margin: 26px 0 0;
+    padding-top: 18px;
+
+    border-top: 1px solid var(--border);
+
+    color: #958183;
+
+    font-size: .71rem;
+    text-align: center;
+}
+
+
+/* ============================================================
+   20. DASHBOARD PAGE HEADING
+============================================================ */
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 28px;
+    padding-bottom: 25px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.page-heading h1 {
+    margin: 9px 0;
+
+    color: #5e2a42;
+
+    font-family:
+        'Playfair Display',
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(2.05rem, 4vw, 2.9rem);
+
+    font-weight: 600;
+}
+
+.page-heading h1 span {
+    color: #ad784c;
+    font-size: .65em;
+}
+
+.page-heading p {
+    margin: 0;
+
+    color: var(--muted);
+    font-size: .89rem;
+}
+
+.heading-chip {
+    padding: 8px 13px;
+
+    border: 1px solid #e6ccb3;
+    border-radius: 30px;
+
+    background: #fff8ee;
+    color: #86553e;
+
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   21. DASHBOARD CARDS
+============================================================ */
+
+.dashboard-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, .9fr)
+        minmax(0, 1.1fr);
+
+    gap: 22px;
+    align-items: start;
+}
+
+.studio-card {
+    padding: 26px;
+
+    border: 1px solid var(--border);
+    border-radius: 17px;
+
+    background: var(--paper);
+
+    box-shadow:
+        var(--atelier-shadow);
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+    margin-bottom: 21px;
+}
+
+.card-heading h2 {
+    margin: 0 0 5px;
+
+    color: #5e2a42;
+
+    font-family:
+        'Playfair Display',
+        Georgia,
+        serif;
+
+    font-size: 1.45rem;
+    font-weight: 600;
+}
+
+.card-heading p {
+    margin: 0;
+
+    color: var(--muted);
+    font-size: .8rem;
+}
+
+.round-icon {
+    display: grid;
+    place-items: center;
+
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+
+    border: 1px solid #e9ceb3;
+    border-radius: 13px;
+
+    background: #f7e8df;
+    color: var(--burgundy);
+
+    font-size: 1.35rem;
+}
+
+.two-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.booking-card .btn-primary-atelier {
+    margin-top: 21px;
+}
+
+.form-help {
+    margin: 12px 0 0;
+
+    color: var(--muted);
+
+    font-size: .73rem;
+    text-align: center;
+}
+
+.list-heading {
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.list-heading .eyebrow {
+    margin-bottom: 8px;
+}
+
+.count-bubble {
+    min-width: 37px;
+    height: 37px;
+    padding: 8px;
+
+    border: 1px solid #e8c7a5;
+    border-radius: 12px;
+
+    background: #f9ecdc;
+    color: var(--burgundy);
+
+    font-weight: 700;
+    text-align: center;
+}
+
+
+/* ============================================================
+   22. APPOINTMENT LIST
+============================================================ */
+
+.appointment-list {
+    display: grid;
+    gap: 13px;
+}
+
+.appointment-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+
+    padding: 15px;
+
+    border: 1px solid #eddfd4;
+    border-radius: 12px;
+
+    background: #fcf7f3;
+}
+
+.appointment-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 61px;
+    min-height: 67px;
+    flex-shrink: 0;
+
+    border: 1px solid #c7926c;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        145deg,
+        #943c55,
+        #5d2039
+    );
+
+    color: #fff8ef;
+}
+
+.appointment-date strong {
+    font-family:
+        'Playfair Display',
+        Georgia,
+        serif;
+
+    font-size: 1.6rem;
+    line-height: 1.1;
+}
+
+.appointment-date span {
+    font-size: .64rem;
+}
+
+.appointment-info h3 {
+    margin: 2px 0 6px;
+
+    color: #5b293e;
+
+    font-size: .95rem;
+    font-weight: 700;
+}
+
+.appointment-info p {
+    margin: 0 0 7px;
+
+    color: var(--muted);
+    font-size: .78rem;
+}
+
+.appointment-info .appointment-notes {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.status-pill {
+    display: inline-block;
+
+    padding: 5px 10px;
+
+    border: 1px solid #cfe2d1;
+    border-radius: 30px;
+
+    background: #edf6ef;
+    color: #3d7653;
+
+    font-size: .69rem;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.status-pill.is-cancelled {
+    border-color: #e3cbd1;
+
+    background: #f7eef1;
+    color: #915266;
+}
+
+
+/* ============================================================
+   23. EMPTY STATE
+============================================================ */
+
+.empty-state {
+    padding: 36px 15px;
+    text-align: center;
+}
+
+.empty-icon {
+    color: #a36d45;
+    font-size: 2.6rem;
+}
+
+.empty-state h3 {
+    margin: 5px 0 8px;
+
+    color: #5f3043;
+
+    font-family:
+        'Playfair Display',
+        Georgia,
+        serif;
+
+    font-size: 1.25rem;
+}
+
+.empty-state p {
+    max-width: 340px;
+    margin: 0 auto;
+
+    color: var(--muted);
+    font-size: .82rem;
+}
+
+
+/* ============================================================
+   24. ADMIN STATISTICS
+============================================================ */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+
+    padding: 21px;
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    background: var(--paper);
+
+    box-shadow:
+        0 6px 20px rgba(71, 25, 44, .055);
+}
+
+.stat-card > span {
+    color: var(--muted);
+    font-size: .77rem;
+    font-weight: 700;
+}
+
+.stat-card strong {
+    color: var(--burgundy);
+
+    font-family:
+        'Playfair Display',
+        Georgia,
+        serif;
+
+    font-size: 2.35rem;
+    line-height: 1.3;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-card small {
+    color: #948083;
+    font-size: .71rem;
+}
+
+
+/* ============================================================
+   25. ADMIN APPOINTMENT TABLE
+============================================================ */
+
+.admin-table-card {
+    padding: 26px 28px;
+}
+
+.table-responsive {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.atelier-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    font-size: .82rem;
+}
+
+.atelier-table th {
+    padding: 14px 12px;
+
+    border-bottom: 1px solid var(--border);
+
+    color: #75465a;
+
+    font-size: .69rem;
+    font-weight: 700;
+    letter-spacing: .07em;
+
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.atelier-table td {
+    padding: 16px 12px;
+
+    border-bottom: 1px solid #f1e8e2;
+
+    color: #65515a;
+
+    vertical-align: middle;
+}
+
+.atelier-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.atelier-table td strong {
+    color: #5a2d40;
+    font-weight: 700;
+}
+
+.sub-cell {
+    display: block;
+    margin-top: 3px;
+
+    color: var(--muted);
+    font-size: .73rem;
+}
+
+.notes-cell {
+    max-width: 200px;
+
+    color: var(--muted);
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+
+/* ============================================================
+   26. TABLET RESPONSIVENESS
+============================================================ */
+
+@media (max-width: 950px) {
+    .auth-hero {
+        padding: 40px 30px 28px;
+    }
+
+    .auth-panel {
+        padding: 38px 28px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* ============================================================
+   27. MOBILE RESPONSIVENESS
+============================================================ */
+
+@media (max-width: 680px) {
+    .header-inner {
+        min-height: 67px;
+    }
+
+    .header-caption,
+    .header-user {
+        display: none;
+    }
+
+    .brand {
+        font-size: .94rem;
+    }
+
+    .auth-main {
+        padding: 15px 12px 30px;
+    }
+
+    .auth-layout {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .auth-hero {
+        padding: 28px 25px 30px;
+    }
+
+    .auth-hero h1 {
+        margin: 15px 0 10px;
+        font-size: 2.55rem;
+    }
+
+    .auth-hero p {
+        font-size: .84rem;
+    }
+
+    .gown-illustration {
+        display: none;
+    }
+
+    .hero-bottom {
+        margin-top: 23px;
+        font-size: .56rem;
+    }
+
+    .hero-bottom span {
+        margin: 0 5px;
+    }
+
+    .auth-panel {
+        padding: 32px 24px;
+    }
+
+    .page-content {
+        padding-top: 26px;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .heading-chip {
+        align-self: flex-start;
+    }
+
+    .studio-card,
+    .admin-table-card {
+        padding: 20px;
+    }
+
+    .two-fields {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .stats-grid {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+    .stat-card strong {
+        font-size: 2rem;
+    }
+}
+
+
+/* ============================================================
+   28. ACCESSIBILITY
+============================================================ */
+
+.btn-primary-atelier:focus-visible,
+.btn-outline-atelier:focus-visible,
+.auth-tab:focus-visible,
+.switch-prompt button:focus-visible,
+.password-toggle:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}

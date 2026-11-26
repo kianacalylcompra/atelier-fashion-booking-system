@@ -1,0 +1,1664 @@
+
+/* ============================================================
+   ATELIER STUDIO
+   LUXURY DASHBOARD DESIGN SYSTEM
+
+   Midnight Burgundy × Champagne Gold × Soft Ivory
+
+   Shared by:
+   - Client Dashboard
+   - Admin Dashboard
+
+   Pure CSS | No photo or GIF
+   Existing features and backend routes unchanged
+============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap');
+
+
+/* ============================================================
+   01. DASHBOARD THEME
+============================================================ */
+
+.atelier-dashboard {
+    --dash-night: #341426;
+    --dash-wine-dark: #46172d;
+    --dash-wine: #742a45;
+    --dash-wine-light: #a3425d;
+
+    --dash-gold: #dca968;
+    --dash-gold-light: #f7dda9;
+
+    --dash-ivory: #fffaf4;
+    --dash-paper: #fffdf9;
+    --dash-cream: #f9eee5;
+    --dash-blush: #f3e5e0;
+
+    --dash-text: #512a3b;
+    --dash-muted: #806d71;
+    --dash-border: #ead8cc;
+
+    --dash-green: #3f7657;
+    --dash-red: #ae3c51;
+
+    position: relative;
+
+    width: 100%;
+    margin: 0 auto;
+    padding-bottom: 30px;
+
+    color: var(--dash-text);
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+.atelier-dashboard,
+.atelier-dashboard *,
+.atelier-dashboard *::before,
+.atelier-dashboard *::after {
+    box-sizing: border-box;
+}
+
+.atelier-dashboard * {
+    min-width: 0;
+}
+
+.atelier-dashboard a {
+    text-decoration: none;
+}
+
+.atelier-dashboard button,
+.atelier-dashboard input,
+.atelier-dashboard select,
+.atelier-dashboard textarea {
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+
+/* ============================================================
+   02. LUXURY WELCOME HERO
+============================================================ */
+
+.atelier-dashboard .atelier-dashboard-hero {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 28px;
+
+    min-height: 210px;
+    margin-bottom: 18px;
+    padding: 30px 36px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(245, 204, 143, .85);
+    border-radius: 21px;
+
+    color: #fff6ed;
+
+    background:
+        radial-gradient(
+            ellipse at 88% 25%,
+            rgba(175, 70, 105, .40),
+            transparent 52%
+        ),
+        radial-gradient(
+            ellipse at 8% 90%,
+            rgba(210, 121, 94, .15),
+            transparent 50%
+        ),
+        linear-gradient(
+            120deg,
+            #361226 0%,
+            #5c1c35 53%,
+            #752943 100%
+        );
+
+    box-shadow:
+        0 13px 32px rgba(71, 22, 43, .14),
+        inset 0 1px 0 rgba(255, 229, 185, .2);
+
+    animation: atelier-dash-enter .6s ease both;
+}
+
+/* Gold orbit in the upper right */
+
+.atelier-dashboard .atelier-dashboard-hero::before {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    width: 390px;
+    height: 390px;
+
+    right: -120px;
+    top: -260px;
+
+    border: 1px solid rgba(255, 211, 139, .68);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 17px rgba(252, 197, 119, .32),
+        inset 0 0 17px rgba(252, 197, 119, .08);
+
+    pointer-events: none;
+
+    animation: atelier-dash-orbit 9s ease-in-out infinite;
+}
+
+/* Gold curve at the bottom */
+
+.atelier-dashboard .atelier-dashboard-hero::after {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    width: 540px;
+    height: 170px;
+
+    right: -110px;
+    bottom: -135px;
+
+    border: 1px solid rgba(255, 204, 126, .55);
+    border-radius: 50%;
+
+    transform: rotate(-10deg);
+
+    box-shadow:
+        0 0 16px rgba(248, 185, 102, .25);
+
+    pointer-events: none;
+}
+
+.atelier-dash-hero-content {
+    position: relative;
+    z-index: 2;
+
+    flex: 1;
+    max-width: 750px;
+}
+
+.atelier-dash-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--dash-gold-light);
+
+    font-size: .67rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.atelier-dash-eyebrow .atelier-dash-star {
+    color: #ffe0a7;
+    font-size: 1rem;
+
+    text-shadow: 0 0 11px rgba(255, 207, 130, .55);
+
+    animation: atelier-dash-star 5s ease-in-out infinite;
+}
+
+.atelier-dash-greeting {
+    margin: 18px 0 2px;
+
+    color: #e9cbd1;
+    font-size: .82rem;
+    font-weight: 600;
+}
+
+.atelier-dashboard .atelier-dashboard-hero h1 {
+    margin: 0 0 9px;
+
+    color: #fff8ec;
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(2rem, 3.3vw, 2.8rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -.025em;
+
+    overflow-wrap: anywhere;
+}
+
+.atelier-dashboard .atelier-dashboard-hero h1 em {
+    color: var(--dash-gold-light);
+    font-weight: 500;
+}
+
+.atelier-dash-title-star {
+    display: inline-block;
+
+    color: var(--dash-gold-light);
+    font-size: .45em;
+    vertical-align: middle;
+
+    text-shadow: 0 0 15px rgba(255, 218, 152, .48);
+}
+
+.atelier-dash-lead {
+    max-width: 560px;
+    margin: 0;
+
+    color: #f3e1df;
+    font-size: .82rem;
+    line-height: 1.7;
+}
+
+
+/* ============================================================
+   03. ANIMATED FASHION ILLUSTRATION
+============================================================ */
+
+.atelier-dash-hero-art {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+    place-items: center;
+
+    width: 145px;
+    height: 145px;
+    flex: 0 0 145px;
+
+    border: 1px solid rgba(251, 211, 145, .56);
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(239, 195, 138, .18),
+            rgba(233, 154, 120, .03) 70%
+        );
+
+    box-shadow:
+        0 0 0 10px rgba(251, 208, 146, .06),
+        0 0 28px rgba(255, 211, 155, .11);
+
+    animation: atelier-dash-float 7s ease-in-out infinite;
+}
+
+.atelier-dash-hero-art svg {
+    width: 81px;
+    height: 81px;
+
+    fill: none;
+    stroke: #f9d9a0;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    filter:
+        drop-shadow(0 0 9px rgba(252, 207, 133, .22));
+}
+
+.atelier-dash-art-star {
+    position: absolute;
+    top: 11px;
+    right: 17px;
+
+    color: #ffdfa5;
+    font-size: 1.1rem;
+
+    animation: atelier-dash-star 4s ease-in-out infinite;
+}
+
+
+/* ============================================================
+   04. QUICK ACTIONS
+============================================================ */
+
+.atelier-dashboard-actions {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr))
+        minmax(0, .75fr);
+
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.atelier-quick-link,
+.atelier-quick-count {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-height: 75px;
+    padding: 14px 16px;
+
+    border: 1px solid var(--dash-border);
+    border-radius: 14px;
+
+    background: var(--dash-paper);
+
+    box-shadow:
+        0 5px 17px rgba(83, 36, 51, .055);
+}
+
+.atelier-quick-link {
+    position: relative;
+    overflow: hidden;
+
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        background .25s ease,
+        box-shadow .25s ease;
+}
+
+.atelier-quick-link::after {
+    content: "";
+
+    position: absolute;
+    inset: auto 14px 0;
+
+    height: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--dash-gold),
+            transparent
+        );
+
+    opacity: 0;
+    transition: opacity .25s ease;
+}
+
+.atelier-quick-link:hover {
+    transform: translateY(-3px);
+
+    border-color: #d9b997;
+    background: #fffbf6;
+
+    box-shadow:
+        0 11px 24px rgba(94, 40, 55, .11);
+}
+
+.atelier-quick-link:hover::after {
+    opacity: 1;
+}
+
+.atelier-quick-icon {
+    display: grid;
+    place-items: center;
+
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+
+    border: 1px solid rgba(213, 169, 110, .3);
+    border-radius: 12px;
+
+    background: #f7e8de;
+    color: #813a51;
+}
+
+.atelier-quick-icon svg {
+    width: 22px;
+    height: 22px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.atelier-quick-icon.sage {
+    background: #edf4ef;
+    border-color: #d0dfd4;
+    color: #497258;
+}
+
+.atelier-quick-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.atelier-quick-copy strong {
+    color: #5b2d40;
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.atelier-quick-copy small {
+    color: #89757a;
+    font-size: .7rem;
+    line-height: 1.45;
+}
+
+.atelier-quick-arrow {
+    margin-left: auto;
+
+    color: #a77a59;
+    font-size: 1.08rem;
+
+    transition: transform .25s ease;
+}
+
+.atelier-quick-link:hover .atelier-quick-arrow {
+    transform: translate(3px, -3px);
+}
+
+.atelier-quick-count {
+    justify-content: space-between;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fcf4eb,
+            #f6e7df
+        );
+
+    border-color: #e6cbbb;
+}
+
+.atelier-quick-count span {
+    color: #714b59;
+    font-size: .77rem;
+    font-weight: 700;
+}
+
+.atelier-quick-count strong {
+    color: #7c2947;
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 2.15rem;
+    font-weight: 600;
+    line-height: 1;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ============================================================
+   05. SHARED SECTION HEADINGS
+============================================================ */
+
+.atelier-section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    margin-bottom: 7px;
+
+    color: #a36d45;
+    font-size: .65rem;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.atelier-section-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 14px;
+    margin-bottom: 19px;
+}
+
+.atelier-section-head h2 {
+    margin: 0 0 5px;
+
+    color: #602c43;
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(1.28rem, 2vw, 1.6rem);
+    font-weight: 600;
+}
+
+.atelier-section-head p {
+    margin: 0;
+
+    color: var(--dash-muted);
+    font-size: .78rem;
+    line-height: 1.55;
+}
+
+
+/* ============================================================
+   06. SHARED DASHBOARD CARDS
+============================================================ */
+
+.atelier-dashboard .studio-card {
+    border: 1px solid var(--dash-border);
+    border-radius: 17px;
+
+    background: var(--dash-paper);
+
+    box-shadow:
+        0 7px 26px rgba(85, 37, 55, .065);
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.atelier-dashboard .studio-card:hover {
+    border-color: #dec7b7;
+    box-shadow:
+        0 9px 29px rgba(85, 37, 55, .085);
+}
+
+.atelier-dashboard .dashboard-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, .95fr)
+        minmax(0, 1.05fr);
+
+    gap: 18px;
+    align-items: start;
+}
+
+.atelier-dashboard .dashboard-grid > .studio-card {
+    padding: clamp(21px, 2.5vw, 28px);
+}
+
+.atelier-dashboard .round-icon {
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+
+    border: 1px solid #eed4bf;
+    border-radius: 12px;
+
+    background: #f9e9df;
+    color: #85344e;
+}
+
+.atelier-dashboard .round-icon svg {
+    width: 22px;
+    height: 22px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.85;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.atelier-dashboard .card-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    margin-bottom: 19px;
+}
+
+.atelier-dashboard .card-heading h2 {
+    margin: 0 0 4px;
+
+    color: #5e2a42;
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(1.3rem, 2vw, 1.55rem);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.atelier-dashboard .card-heading p {
+    margin: 0;
+
+    color: var(--dash-muted);
+    font-size: .76rem;
+    line-height: 1.5;
+}
+
+.atelier-dashboard .list-heading {
+    justify-content: space-between;
+}
+
+
+/* ============================================================
+   07. BOOKING FORM
+============================================================ */
+
+.atelier-dashboard .booking-card label {
+    display: block;
+
+    margin: 13px 0 6px;
+
+    color: #613849;
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.atelier-dashboard .booking-card label > span {
+    color: #bc485c;
+}
+
+.atelier-dashboard .booking-card label small {
+    color: #977f82;
+    font-size: .72rem;
+    font-weight: 500;
+}
+
+.atelier-dashboard .atelier-input {
+    display: block;
+
+    width: 100%;
+    min-height: 43px;
+
+    padding: 10px 12px;
+
+    border: 1px solid #e3cec1;
+    border-radius: 10px;
+
+    outline: none;
+
+    background: #fffdfa;
+    color: #4f3040;
+
+    font-size: .81rem;
+    line-height: 1.5;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+}
+
+.atelier-dashboard .atelier-input:hover {
+    border-color: #c9aa94;
+}
+
+.atelier-dashboard .atelier-input:focus {
+    background: #fff;
+    border-color: #bb8b55;
+
+    box-shadow:
+        0 0 0 3px rgba(223, 177, 110, .18);
+}
+
+.atelier-dashboard .atelier-input::placeholder {
+    color: #9e8d8a;
+}
+
+.atelier-dashboard .two-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.atelier-dashboard textarea.atelier-input {
+    min-height: 92px;
+    resize: vertical;
+}
+
+.atelier-dashboard .booking-card .btn-primary-atelier {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 45px;
+
+    margin-top: 17px;
+    padding: 10px 16px;
+
+    overflow: hidden;
+
+    border: 1px solid #e7b576;
+    border-radius: 11px;
+
+    background:
+        linear-gradient(
+            115deg,
+            #922f50,
+            #622039 55%,
+            #852d49
+        );
+
+    color: #fffaf2;
+
+    font-size: .85rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 18px rgba(111, 34, 59, .18);
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.atelier-dashboard .booking-card .btn-primary-atelier::before {
+    content: "";
+
+    position: absolute;
+    top: -90%;
+    bottom: -90%;
+    left: -60%;
+    width: 25%;
+
+    transform: rotate(25deg);
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 240, 204, .47),
+            transparent
+        );
+
+    animation: atelier-dash-button-shine 6s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+.atelier-dashboard .booking-card .btn-primary-atelier:hover {
+    transform: translateY(-2px);
+
+    background:
+        linear-gradient(
+            115deg,
+            #a33b59,
+            #742943
+        );
+
+    box-shadow:
+        0 10px 23px rgba(111, 34, 59, .27),
+        0 0 16px rgba(231, 181, 118, .22);
+}
+
+.atelier-dashboard .booking-card .btn-primary-atelier > span {
+    font-size: 1.1rem;
+}
+
+.atelier-dashboard .form-help {
+    margin: 11px 0 0;
+
+    color: #89777b;
+    font-size: .73rem;
+    line-height: 1.55;
+}
+
+
+/* ============================================================
+   08. APPOINTMENT HISTORY
+============================================================ */
+
+.atelier-dashboard .appointments-card {
+    min-height: 330px;
+}
+
+.atelier-dashboard .count-bubble {
+    display: grid;
+    place-items: center;
+
+    min-width: 39px;
+    height: 39px;
+    padding: 0 9px;
+
+    border: 1px solid #e7c7a3;
+    border-radius: 12px;
+
+    background: #f9ecdc;
+    color: #7c354d;
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.atelier-dashboard .appointment-list {
+    display: grid;
+    gap: 12px;
+}
+
+.atelier-dashboard .appointment-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+
+    padding: 15px;
+
+    border: 1px solid #eddfd4;
+    border-radius: 13px;
+
+    background:
+        linear-gradient(
+            130deg,
+            #fffaf4,
+            #fcf4ef
+        );
+
+    transition:
+        border-color .2s ease,
+        transform .2s ease;
+}
+
+.atelier-dashboard .appointment-item:hover {
+    border-color: #dfc1a4;
+    transform: translateY(-1px);
+}
+
+.atelier-dashboard .appointment-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 62px;
+    min-height: 69px;
+    flex: 0 0 62px;
+
+    padding: 8px 5px;
+
+    border: 1px solid #c7926c;
+    border-radius: 11px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #943c55,
+            #5d2039
+        );
+
+    color: #fff3e7;
+
+    box-shadow:
+        0 5px 13px rgba(112, 38, 61, .19);
+}
+
+.atelier-dashboard .appointment-date strong {
+    color: #fff8ec;
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.65rem;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.atelier-dashboard .appointment-date span {
+    color: #f4d5cc;
+    font-size: .66rem;
+    font-weight: 600;
+}
+
+.atelier-dashboard .appointment-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.atelier-dashboard .appointment-info h3 {
+    margin: 0 0 4px;
+
+    color: #5b293e;
+    font-family: "DM Sans", Arial, sans-serif;
+
+    font-size: .89rem;
+    font-weight: 750;
+
+    overflow-wrap: anywhere;
+}
+
+.atelier-dashboard .appointment-info p {
+    margin: 0 0 8px;
+
+    color: #806a6e;
+    font-size: .77rem;
+    line-height: 1.55;
+}
+
+.atelier-dashboard .appointment-notes {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.atelier-dashboard .status-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 10px;
+
+    border: 1px solid #c8ddce;
+    border-radius: 99px;
+
+    background: #edf6ef;
+    color: #3d7751;
+
+    font-size: .69rem;
+    font-weight: 700;
+}
+
+.atelier-dashboard .status-pill.is-cancelled {
+    border-color: #e3cbd1;
+    background: #f7eef1;
+    color: #915266;
+}
+
+
+/* ============================================================
+   09. CANCEL APPOINTMENT BUTTON
+============================================================ */
+
+.atelier-client-dashboard .atelier-cancel-form {
+    margin: 11px 0 0;
+}
+
+.atelier-client-dashboard .atelier-cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 34px;
+    padding: 7px 12px;
+
+    border: 1px solid #b34b61;
+    border-radius: 8px;
+
+    background: #fffaf9;
+    color: #9c334c;
+
+    font-size: .73rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        color .2s ease,
+        box-shadow .2s ease;
+}
+
+.atelier-client-dashboard .atelier-cancel-button:hover {
+    background: #a43d54;
+    color: #fff;
+
+    box-shadow:
+        0 4px 11px rgba(164, 61, 84, .17);
+}
+
+
+/* ============================================================
+   10. EMPTY APPOINTMENT STATE
+============================================================ */
+
+.atelier-dashboard .empty-state {
+    padding: 35px 17px;
+    text-align: center;
+}
+
+.atelier-dashboard .empty-icon {
+    display: grid;
+    place-items: center;
+
+    width: 60px;
+    height: 60px;
+
+    margin: 0 auto 14px;
+
+    border: 1px solid #e9d0b8;
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #f9e9de,
+            #f5e0d8
+        );
+
+    color: #a26e4d;
+    font-size: 1.85rem;
+}
+
+.atelier-dashboard .empty-state h3 {
+    color: #5f3043;
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.25rem;
+}
+
+.atelier-dashboard .empty-state p {
+    max-width: 350px;
+    margin: 10px auto 0;
+
+    color: #847177;
+    font-size: .79rem;
+    line-height: 1.65;
+}
+
+
+/* ============================================================
+   11. ADMIN STATISTICS
+============================================================ */
+
+.atelier-dashboard .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 14px;
+    margin: 0 0 21px;
+}
+
+.atelier-dashboard .stat-card {
+    position: relative;
+
+    min-height: 145px;
+    padding: 19px;
+
+    overflow: hidden;
+
+    border: 1px solid var(--dash-border);
+    border-radius: 15px;
+
+    background: var(--dash-paper);
+
+    box-shadow:
+        0 6px 21px rgba(89, 41, 57, .055);
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.atelier-dashboard .stat-card::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #70263f,
+            #d9a365,
+            #f0d09c
+        );
+}
+
+.atelier-dashboard .stat-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 28px rgba(89, 41, 57, .11);
+}
+
+.atelier-stat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.atelier-stat-head > span {
+    color: #765f68;
+    font-size: .74rem;
+    font-weight: 700;
+}
+
+.atelier-stat-icon {
+    display: grid;
+    place-items: center;
+
+    width: 39px;
+    height: 39px;
+    flex: 0 0 39px;
+
+    border-radius: 11px;
+
+    background: #f7e8df;
+    color: #84364f;
+}
+
+.atelier-stat-icon.sage {
+    background: #edf4ee;
+    color: #497658;
+}
+
+.atelier-stat-icon svg {
+    width: 21px;
+    height: 21px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.atelier-dashboard .stat-card strong {
+    display: block;
+
+    margin: 9px 0 2px;
+
+    color: #762b45;
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(1.9rem, 3.2vw, 2.45rem);
+    font-weight: 600;
+    line-height: 1.15;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.atelier-dashboard .stat-card small {
+    color: #948083;
+    font-size: .73rem;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   12. ADMIN SCHEDULE TABLE
+============================================================ */
+
+.atelier-dashboard .admin-table-card {
+    padding: clamp(20px, 2.7vw, 29px);
+}
+
+.atelier-dashboard .table-responsive {
+    border: 1px solid #eee0d5;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+.atelier-dashboard .atelier-table {
+    width: 100%;
+    min-width: 760px;
+
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+
+    background: #fffefa;
+}
+
+.atelier-dashboard .atelier-table th {
+    padding: 13px 14px;
+
+    background: #f8eee7;
+    color: #75465a;
+
+    font-size: .69rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+}
+
+.atelier-dashboard .atelier-table td {
+    padding: 15px 14px;
+
+    border-bottom: 1px solid #f0e5dc;
+
+    color: #65515a;
+    font-size: .78rem;
+    line-height: 1.55;
+
+    vertical-align: middle;
+}
+
+.atelier-dashboard .atelier-table td strong {
+    color: #5a2d40;
+    font-weight: 750;
+}
+
+.atelier-dashboard .atelier-table tbody tr {
+    transition: background .2s ease;
+}
+
+.atelier-dashboard .atelier-table tbody tr:hover {
+    background: #fff7ef;
+}
+
+.atelier-dashboard .notes-cell {
+    max-width: 240px;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   13. ADMIN ACTION LINKS
+============================================================ */
+
+.atelier-dash-action-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-height: 41px;
+    padding: 10px 15px;
+
+    border: 1px solid #762b45;
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            115deg,
+            #8c3150,
+            #622039
+        );
+
+    color: #fff9f0;
+
+    font-size: .79rem;
+    font-weight: 700;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+}
+
+.atelier-dash-action-link:hover {
+    transform: translateY(-2px);
+
+    background: #64203b;
+    color: #fff;
+
+    box-shadow:
+        0 8px 19px rgba(111, 34, 59, .2);
+}
+
+.atelier-dash-action-link svg {
+    width: 19px;
+    height: 19px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.atelier-dash-action-link.outline {
+    border: 1px solid #c59c77;
+    background: #fff9f1;
+    color: #77384c;
+}
+
+.atelier-dash-action-link.outline:hover {
+    background: #f8e8da;
+    color: #5c273b;
+}
+
+.atelier-admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.atelier-admin-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+
+    margin-bottom: 16px;
+}
+
+.atelier-admin-heading h2 {
+    margin: 0;
+
+    color: #602e43;
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.55rem;
+    font-weight: 600;
+}
+
+
+/* ============================================================
+   14. SECURITY INFORMATION CALLOUT
+============================================================ */
+
+.atelier-security-note {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    margin-top: 19px;
+    padding: 14px 17px;
+
+    border: 1px solid #e7d1b9;
+    border-left: 3px solid #d9a363;
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            110deg,
+            #fff8ed,
+            #fbf0e5
+        );
+
+    color: #745c63;
+
+    font-size: .77rem;
+    line-height: 1.65;
+}
+
+.atelier-security-note svg {
+    width: 23px;
+    height: 23px;
+    flex: 0 0 23px;
+
+    fill: none;
+    stroke: #9d6c3e;
+    stroke-width: 1.85;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.atelier-security-note strong {
+    color: #623248;
+}
+
+
+/* ============================================================
+   15. ACCESSIBILITY
+============================================================ */
+
+.atelier-dashboard a:focus-visible,
+.atelier-dashboard button:focus-visible,
+.atelier-dashboard input:focus-visible,
+.atelier-dashboard select:focus-visible,
+.atelier-dashboard textarea:focus-visible {
+    outline: 3px solid #d6a35f;
+    outline-offset: 3px;
+}
+
+
+/* ============================================================
+   16. ANIMATIONS
+============================================================ */
+
+@keyframes atelier-dash-enter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes atelier-dash-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes atelier-dash-orbit {
+    0%, 100% {
+        opacity: .55;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+@keyframes atelier-dash-glow {
+    0%, 100% {
+        opacity: .6;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+@keyframes atelier-dash-star {
+    0%, 100% {
+        opacity: .55;
+        transform: scale(.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+@keyframes atelier-dash-button-shine {
+    0%, 60% {
+        left: -60%;
+    }
+
+    85%, 100% {
+        left: 145%;
+    }
+}
+
+
+/* ============================================================
+   17. RESPONSIVE — SMALL DESKTOP
+============================================================ */
+
+@media (max-width: 1100px) {
+    .atelier-dashboard-actions {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .atelier-quick-count {
+        grid-column: 1 / -1;
+    }
+
+    .atelier-dashboard .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .atelier-dashboard .stats-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* ============================================================
+   18. RESPONSIVE — TABLET
+============================================================ */
+
+@media (max-width: 760px) {
+    .atelier-dashboard .atelier-dashboard-hero {
+        min-height: 185px;
+        padding: 24px;
+    }
+
+    .atelier-dashboard .atelier-dashboard-hero h1 {
+        font-size: 2.1rem;
+    }
+
+    .atelier-dash-greeting {
+        margin-top: 12px;
+    }
+
+    .atelier-dash-hero-art {
+        display: none;
+    }
+
+    .atelier-dashboard-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .atelier-quick-count {
+        grid-column: auto;
+    }
+
+    .atelier-dashboard .stats-grid {
+        gap: 11px;
+    }
+
+    .atelier-dashboard .stat-card {
+        min-height: 135px;
+        padding: 16px;
+    }
+
+    .atelier-admin-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .atelier-dashboard .dashboard-grid > .studio-card {
+        padding: 22px;
+    }
+}
+
+
+/* ============================================================
+   19. RESPONSIVE — MOBILE
+============================================================ */
+
+@media (max-width: 480px) {
+    .atelier-dashboard .atelier-dashboard-hero {
+        padding: 21px 19px;
+        border-radius: 17px;
+    }
+
+    .atelier-dashboard .atelier-dashboard-hero h1 {
+        font-size: 1.9rem;
+    }
+
+    .atelier-dash-greeting {
+        margin-top: 9px;
+    }
+
+    .atelier-dash-lead {
+        font-size: .76rem;
+    }
+
+    .atelier-quick-link,
+    .atelier-quick-count {
+        min-height: 70px;
+        padding: 12px;
+    }
+
+    .atelier-dashboard .dashboard-grid {
+        gap: 14px;
+    }
+
+    .atelier-dashboard .dashboard-grid > .studio-card {
+        padding: 17px;
+    }
+
+    .atelier-dashboard .card-heading {
+        gap: 10px;
+    }
+
+    .atelier-dashboard .card-heading h2 {
+        font-size: 1.3rem;
+    }
+
+    .atelier-dashboard .round-icon {
+        width: 39px;
+        height: 39px;
+        flex-basis: 39px;
+    }
+
+    .atelier-dashboard .two-fields {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .atelier-dashboard .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .atelier-dashboard .stat-card {
+        min-height: 132px;
+        padding: 14px;
+    }
+
+    .atelier-stat-head {
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .atelier-stat-icon {
+        width: 32px;
+        height: 32px;
+        flex-basis: 32px;
+    }
+
+    .atelier-stat-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .atelier-dashboard .stat-card strong {
+        font-size: 1.85rem;
+    }
+
+    .atelier-dashboard .appointment-item {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .atelier-dashboard .appointment-date {
+        width: 55px;
+        min-height: 62px;
+        flex-basis: 55px;
+    }
+
+    .atelier-dashboard .appointment-date strong {
+        font-size: 1.4rem;
+    }
+
+    .atelier-security-note {
+        align-items: flex-start;
+        padding: 12px;
+    }
+}
+
+
+/* ============================================================
+   20. REDUCED MOTION
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .atelier-dashboard *,
+    .atelier-dashboard *::before,
+    .atelier-dashboard *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

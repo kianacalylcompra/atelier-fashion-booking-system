@@ -1,0 +1,611 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Appointments | Atelier Studio{% endblock %}
+
+{% block content %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='atelier_dashboard.css') }}"
+>
+
+<div class="atelier-dashboard atelier-client-dashboard">
+
+
+    <!-- ======================================
+         ANIMATED WELCOME HERO
+    ======================================= -->
+
+    <section class="atelier-dashboard-hero">
+
+        <div class="atelier-dash-hero-content">
+
+            <span class="atelier-dash-eyebrow">
+
+                <span
+                    class="atelier-dash-star"
+                    aria-hidden="true"
+                >
+                    ✦
+                </span>
+
+                YOUR PERSONAL STUDIO
+
+            </span>
+
+
+            <p
+                class="atelier-dash-greeting"
+                data-atelier-greeting
+            >
+                Welcome back
+            </p>
+
+
+            <h1>
+                {{ current_user.full_name }}
+                <span
+                    class="atelier-dash-title-star"
+                    aria-hidden="true"
+                >
+                    ✦
+                </span>
+            </h1>
+
+
+            <p class="atelier-dash-lead">
+                Make time for what fits you perfectly.
+                Your next Atelier visit begins here.
+                Explore your appointments and enjoy
+                a thoughtfully tailored experience.
+            </p>
+
+        </div>
+
+
+        <!-- DECORATIVE FASHION ILLUSTRATION -->
+
+        <div
+            class="atelier-dash-hero-art"
+            aria-hidden="true"
+        >
+
+            <span class="atelier-dash-art-star">✦</span>
+
+            <svg
+                viewBox="0 0 100 100"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+
+                <circle cx="50" cy="50" r="40" />
+
+                <path
+                    d="M35 20L65 20L75 39L66 46L62 39L62 75L38 75L38 39L34 46L25 39Z"
+                />
+
+                <path d="M35 20L50 35L65 20" />
+
+                <path d="M50 35V75" />
+
+                <path d="M39 52H61" />
+
+                <path d="M40 58H60" />
+
+                <path
+                    d="M31 81H69"
+                    stroke-dasharray="3 5"
+                />
+
+            </svg>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         CLIENT QUICK ACTIONS
+    ======================================= -->
+
+    <nav
+        class="atelier-dashboard-actions"
+        aria-label="Client account tools"
+    >
+
+
+        <!-- SECURITY QUESTIONS -->
+
+        <a
+            class="atelier-quick-link"
+            href="{{ url_for('security_questions_setup') }}"
+        >
+
+            <span
+                class="atelier-quick-icon"
+                aria-hidden="true"
+            >
+
+                <svg viewBox="0 0 24 24">
+
+                    <path
+                        d="M12 2L20 5V11C20 16 16.5 19.5 12 22C7.5 19.5 4 16 4 11V5L12 2Z"
+                    />
+
+                    <path d="M9 12L11 14L15 10" />
+
+                </svg>
+
+            </span>
+
+
+            <span class="atelier-quick-copy">
+
+                <strong>Security Questions</strong>
+
+                <small>
+                    Manage your recovery questions
+                </small>
+
+            </span>
+
+
+            <span
+                class="atelier-quick-arrow"
+                aria-hidden="true"
+            >
+                ↗
+            </span>
+
+        </a>
+
+
+        <!-- PRIVATE FITTING NOTE -->
+
+        <a
+            class="atelier-quick-link"
+            href="{{ url_for('private_note') }}"
+        >
+
+            <span
+                class="atelier-quick-icon sage"
+                aria-hidden="true"
+            >
+
+                <svg viewBox="0 0 24 24">
+
+                    <rect
+                        x="5"
+                        y="10"
+                        width="14"
+                        height="11"
+                        rx="2"
+                    />
+
+                    <path
+                        d="M8 10V7C8 4.8 9.8 3 12 3C14.2 3 16 4.8 16 7V10"
+                    />
+
+                    <path d="M12 15V17" />
+
+                </svg>
+
+            </span>
+
+
+            <span class="atelier-quick-copy">
+
+                <strong>My Private Fitting Note</strong>
+
+                <small>
+                    Open your private studio note
+                </small>
+
+            </span>
+
+
+            <span
+                class="atelier-quick-arrow"
+                aria-hidden="true"
+            >
+                ↗
+            </span>
+
+        </a>
+
+
+        <!-- TOTAL APPOINTMENTS -->
+
+        <div class="atelier-quick-count">
+
+            <span>
+                My appointments
+            </span>
+
+            <strong data-atelier-count>
+                {{ appointments|length }}
+            </strong>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ======================================
+         BOOKING + APPOINTMENT HISTORY
+    ======================================= -->
+
+    <div class="dashboard-grid">
+
+
+        <!-- BOOK AN APPOINTMENT -->
+
+        <section
+            class="studio-card booking-card"
+            aria-labelledby="booking-heading"
+        >
+
+            <div class="card-heading">
+
+                <div
+                    class="round-icon"
+                    aria-hidden="true"
+                >
+
+                    <svg viewBox="0 0 24 24">
+
+                        <circle cx="6" cy="6" r="3" />
+                        <circle cx="6" cy="18" r="3" />
+
+                        <path d="M8.5 8.5L20 20" />
+                        <path d="M8.5 15.5L20 4" />
+
+                    </svg>
+
+                </div>
+
+
+                <div>
+
+                    <span class="atelier-section-kicker">
+                        MAKE A RESERVATION
+                    </span>
+
+                    <h2 id="booking-heading">
+                        Book an Appointment
+                    </h2>
+
+                    <p>
+                        Tell us when you'd like to visit.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form
+                method="POST"
+                action="{{ url_for('book_appointment') }}"
+            >
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+
+                <!-- SERVICE -->
+
+                <label for="service">
+                    Tailoring service
+                    <span aria-hidden="true">*</span>
+                </label>
+
+                <select
+                    id="service"
+                    name="service"
+                    class="atelier-input"
+                    required
+                >
+
+                    <option value="" selected disabled>
+                        Select a service
+                    </option>
+
+                    {% for service in services %}
+
+                        <option value="{{ service }}">
+                            {{ service }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+
+                <!-- DATE AND TIME -->
+
+                <div class="two-fields">
+
+                    <div>
+
+                        <label for="date">
+                            Preferred date
+                            <span aria-hidden="true">*</span>
+                        </label>
+
+                        <input
+                            id="date"
+                            name="date"
+                            type="date"
+                            class="atelier-input"
+                            min="{{ today }}"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div>
+
+                        <label for="time">
+                            Preferred time
+                            <span aria-hidden="true">*</span>
+                        </label>
+
+                        <input
+                            id="time"
+                            name="time"
+                            type="time"
+                            class="atelier-input"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- OPTIONAL NOTES -->
+
+                <label for="notes">
+
+                    Notes
+
+                    <small>(optional)</small>
+
+                </label>
+
+                <textarea
+                    id="notes"
+                    name="notes"
+                    class="atelier-input"
+                    rows="4"
+                    maxlength="2000"
+                    placeholder="Any details or requests for your fitting?"
+                ></textarea>
+
+
+                <!-- BOOKING SUBMIT -->
+
+                <button
+                    type="submit"
+                    class="btn-primary-atelier"
+                >
+
+                    Confirm Booking
+
+                    <span aria-hidden="true">
+                        ↗
+                    </span>
+
+                </button>
+
+
+                <p class="form-help">
+                    New appointments are automatically
+                    marked as confirmed.
+                </p>
+
+            </form>
+
+        </section>
+
+
+        <!-- ==================================
+             APPOINTMENT HISTORY
+        =================================== -->
+
+        <section
+            class="studio-card appointments-card"
+            aria-labelledby="appointments-heading"
+        >
+
+            <div class="card-heading list-heading">
+
+                <div>
+
+                    <span class="atelier-section-kicker">
+                        YOUR SCHEDULE
+                    </span>
+
+                    <h2 id="appointments-heading">
+                        My Appointments
+                    </h2>
+
+                    <p>
+                        Your reserved tailoring sessions
+                        in one place.
+                    </p>
+
+                </div>
+
+
+                <span
+                    class="count-bubble"
+                    aria-label="{{ appointments|length }} appointments"
+                >
+                    {{ appointments|length }}
+                </span>
+
+            </div>
+
+
+            {% if appointments %}
+
+
+                <div class="appointment-list">
+
+                    {% for appt in appointments %}
+
+                        <article class="appointment-item">
+
+
+                            <!-- DATE -->
+
+                            <div class="appointment-date">
+
+                                <strong>
+                                    {{ appt.date[8:10] }}
+                                </strong>
+
+                                <span>
+                                    {{ appt.date[5:7] }}/{{ appt.date[0:4] }}
+                                </span>
+
+                            </div>
+
+
+                            <!-- APPOINTMENT DETAILS -->
+
+                            <div class="appointment-info">
+
+                                <h3>
+                                    {{ appt.service }}
+                                </h3>
+
+                                <p>
+                                    {{ appt.date }}
+                                    at
+                                    {{ appt.time }}
+                                </p>
+
+
+                                {% if appt.notes %}
+
+                                    <p class="appointment-notes">
+                                        {{ appt.notes }}
+                                    </p>
+
+                                {% endif %}
+
+
+                                <span class="status-pill{% if appt.status == 'Cancelled' %} is-cancelled{% endif %}">
+                                    {{ appt.status }}
+                                </span>
+
+                                {% if appt.status == 'Confirmed' and (appt.date ~ ' ' ~ appt.time) > now_ph_key %}
+                                    <form
+                                        method="POST"
+                                        action="{{ url_for('cancel_appointment', appointment_id=appt.id) }}"
+                                        class="atelier-cancel-form"
+                                        onsubmit="return confirm('Cancel this appointment? This action cannot be undone.');"
+                                    >
+                                        <input
+                                            type="hidden"
+                                            name="csrf_token"
+                                            value="{{ csrf_token() }}"
+                                        >
+
+                                        <button
+                                            type="submit"
+                                            class="atelier-cancel-button"
+                                        >
+                                            Cancel Booking
+                                        </button>
+                                    </form>
+                                {% endif %}
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+
+            {% else %}
+
+
+                <!-- EMPTY APPOINTMENT STATE -->
+
+                <div class="empty-state">
+
+                    <div
+                        class="empty-icon"
+                        aria-hidden="true"
+                    >
+                        ✧
+                    </div>
+
+                    <h3>No appointments yet</h3>
+
+                    <p>
+                        Choose your service and preferred
+                        date using the booking form
+                        to get started.
+                    </p>
+
+                </div>
+
+
+            {% endif %}
+
+        </section>
+
+    </div>
+
+
+    <!-- ======================================
+         SECURITY INFORMATION
+    ======================================= -->
+
+    <div class="atelier-security-note">
+
+        <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+        >
+
+            <path
+                d="M12 2L20 5V11C20 16 16.5 19.5 12 22C7.5 19.5 4 16 4 11V5L12 2Z"
+            />
+
+            <path d="M9 12L11 14L15 10" />
+
+        </svg>
+
+
+        <span>
+
+            <strong>Your account tools are close at hand.</strong>
+
+            Use Security Questions for account-recovery settings
+            and My Private Fitting Note for your private information.
+
+        </span>
+
+    </div>
+
+</div>
+
+
+<script
+    defer
+    src="{{ url_for('static', filename='atelier_dashboard.js') }}"
+></script>
+
+{% endblock %}

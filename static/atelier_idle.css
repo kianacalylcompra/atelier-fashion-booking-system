@@ -1,0 +1,716 @@
+
+/* ============================================================
+   ATELIER STUDIO
+   UNIFIED SESSION TIMEOUT WARNING
+
+   Midnight Burgundy × Champagne Gold × Soft Ivory
+
+   Visual styling only.
+   Existing JavaScript and Flask session logic are unchanged.
+============================================================ */
+
+
+/* ============================================================
+   01. MODAL BACKDROP
+============================================================ */
+
+.atelier-idle-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(34, 10, 25, .79);
+
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+
+    animation:
+        atelier-idle-backdrop-in
+        .3s ease both;
+}
+
+.atelier-idle-backdrop[hidden] {
+    display: none !important;
+}
+
+body.atelier-idle-dialog-open {
+    overflow: hidden;
+}
+
+
+/* ============================================================
+   02. MAIN SECURITY DIALOG
+============================================================ */
+
+.atelier-idle-dialog {
+    position: relative;
+    isolation: isolate;
+
+    width: min(100%, 465px);
+    max-height: calc(100dvh - 40px);
+
+    padding: 32px 32px 27px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    border: 1px solid #e7b576;
+    border-radius: 22px;
+
+    background:
+        radial-gradient(
+            ellipse at 90% 0%,
+            rgba(248, 215, 167, .3),
+            transparent 48%
+        ),
+        linear-gradient(
+            145deg,
+            #fffdf9,
+            #fff7ee
+        );
+
+    color: #54283b;
+    text-align: center;
+
+    box-shadow:
+        0 30px 85px rgba(15, 4, 13, .43),
+        0 0 0 1px rgba(255, 224, 166, .12),
+        0 0 34px rgba(227, 169, 100, .12);
+
+    animation:
+        atelier-idle-dialog-in
+        .45s cubic-bezier(.2, .75, .3, 1) both;
+}
+
+/* Champagne gold top accent */
+
+.atelier-idle-dialog::before {
+    content: "";
+
+    position: absolute;
+    inset: 0 0 auto;
+
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        #70243e,
+        #dca968,
+        #ffe7b9,
+        #dca968,
+        #70243e
+    );
+
+    background-size: 200% 100%;
+
+    animation:
+        atelier-idle-gradient
+        10s ease-in-out infinite;
+}
+
+/* Decorative golden circle */
+
+.atelier-idle-dialog::after {
+    content: "";
+
+    position: absolute;
+
+    top: -155px;
+    right: -165px;
+
+    width: 300px;
+    height: 300px;
+
+    border: 1px solid rgba(220, 169, 104, .28);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 19px rgba(220, 169, 104, .09);
+
+    pointer-events: none;
+}
+
+.atelier-idle-dialog > * {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ============================================================
+   03. BRAND LABEL
+============================================================ */
+
+.atelier-idle-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    color: #8e5b37;
+
+    font-family:
+        "DM Sans",
+        Arial,
+        sans-serif;
+
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.atelier-idle-brand-star {
+    color: #bb864c;
+    font-size: 1.2rem;
+
+    text-shadow:
+        0 0 12px rgba(220, 169, 104, .35);
+
+    animation:
+        atelier-idle-star
+        4s ease-in-out infinite;
+}
+
+
+/* ============================================================
+   04. ANIMATED SECURITY SHIELD
+============================================================ */
+
+.atelier-idle-shield {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: 80px;
+    height: 80px;
+
+    margin: 25px auto 23px;
+
+    border: 1px solid #d9a363;
+    border-radius: 23px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #f9ead6,
+            #fffaf1
+        );
+
+    box-shadow:
+        0 0 0 9px rgba(220, 169, 104, .08),
+        0 11px 24px rgba(111, 34, 59, .11),
+        inset 0 1px 0 rgba(255, 255, 255, .8);
+
+    animation:
+        atelier-idle-float
+        5s ease-in-out infinite;
+}
+
+/* Outer shield halo */
+
+.atelier-idle-shield::after {
+    content: "";
+
+    position: absolute;
+    inset: -12px;
+
+    border: 1px solid rgba(220, 169, 104, .4);
+    border-radius: 32px;
+
+    pointer-events: none;
+
+    animation:
+        atelier-idle-halo
+        3.3s ease-in-out infinite;
+}
+
+.atelier-idle-shield svg {
+    display: block;
+
+    width: 43px;
+    height: 43px;
+
+    fill: none;
+
+    stroke: #762b45;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    filter:
+        drop-shadow(
+            0 0 5px rgba(220, 169, 104, .2)
+        );
+}
+
+
+/* ============================================================
+   05. HEADING AND DESCRIPTION
+============================================================ */
+
+.atelier-idle-eyebrow {
+    margin-bottom: 8px;
+
+    color: #a16b40;
+
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+.atelier-idle-title {
+    margin: 0 0 12px;
+
+    color: #60273e;
+
+    font-family:
+        "Playfair Display",
+        Georgia,
+        serif;
+
+    font-size: clamp(1.8rem, 4vw, 2.2rem);
+    font-weight: 600;
+    line-height: 1.22;
+}
+
+.atelier-idle-title em {
+    color: #aa744a;
+}
+
+.atelier-idle-description {
+    max-width: 365px;
+    margin: 0 auto;
+
+    color: #806c72;
+
+    font-family:
+        "DM Sans",
+        Arial,
+        sans-serif;
+
+    font-size: .83rem;
+    line-height: 1.7;
+}
+
+
+/* ============================================================
+   06. COUNTDOWN DISPLAY
+============================================================ */
+
+.atelier-idle-countdown {
+    margin: 24px 0 19px;
+    padding: 18px 19px;
+
+    border: 1px solid #e8d0b7;
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            130deg,
+            #fcf0e2,
+            #fffaf4
+        );
+}
+
+.atelier-idle-countdown-label {
+    margin: 0 0 6px;
+
+    color: #865f65;
+
+    font-size: .71rem;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+
+.atelier-idle-time {
+    display: block;
+
+    color: #752943;
+
+    font-family:
+        "DM Sans",
+        Arial,
+        sans-serif;
+
+    font-size: clamp(2.7rem, 8vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: .07em;
+
+    font-variant-numeric: tabular-nums;
+
+    transition: color .25s ease;
+}
+
+/* Urgent countdown color */
+
+.atelier-idle-time.is-urgent {
+    color: #bb354e;
+}
+
+.atelier-idle-countdown-caption {
+    display: block;
+
+    margin-top: 6px;
+
+    color: #917c7b;
+    font-size: .72rem;
+}
+
+
+/* ============================================================
+   07. COUNTDOWN PROGRESS BAR
+============================================================ */
+
+.atelier-idle-meter {
+    width: 100%;
+    height: 7px;
+
+    margin-top: 17px;
+
+    overflow: hidden;
+
+    border-radius: 99px;
+    background: #e8d6cc;
+}
+
+.atelier-idle-meter-fill {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            90deg,
+            #70243e,
+            #a74a64,
+            #dca968
+        );
+
+    transform-origin: left center;
+    transform: scaleX(1);
+
+    transition:
+        transform .35s linear,
+        background-color .25s ease;
+}
+
+.atelier-idle-meter-fill.is-urgent {
+    background:
+        linear-gradient(
+            90deg,
+            #942942,
+            #d44a62
+        );
+}
+
+
+/* ============================================================
+   08. ACTION BUTTONS
+============================================================ */
+
+.atelier-idle-actions {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+
+    margin-top: 20px;
+}
+
+.atelier-idle-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 45px;
+    padding: 11px 13px;
+
+    border-radius: 11px;
+
+    font-family:
+        "DM Sans",
+        Arial,
+        sans-serif;
+
+    font-size: .79rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background-color .25s ease,
+        border-color .25s ease;
+}
+
+
+/* Stay Signed In */
+
+.atelier-idle-stay {
+    border: 1px solid #dca968;
+
+    color: #fff9ef;
+
+    background:
+        linear-gradient(
+            115deg,
+            #963652,
+            #622039
+        );
+
+    box-shadow:
+        0 7px 17px rgba(111, 34, 59, .18);
+}
+
+.atelier-idle-stay:hover:not(:disabled) {
+    transform: translateY(-2px);
+
+    background:
+        linear-gradient(
+            115deg,
+            #a6405d,
+            #742943
+        );
+
+    color: #fff;
+
+    box-shadow:
+        0 11px 22px rgba(111, 34, 59, .25);
+}
+
+
+/* Sign Out */
+
+.atelier-idle-logout {
+    border: 1px solid #cfa579;
+
+    color: #762b45;
+    background: #fffaf2;
+}
+
+.atelier-idle-logout:hover:not(:disabled) {
+    transform: translateY(-2px);
+
+    background: #f9eadb;
+    color: #5a2038;
+
+    box-shadow:
+        0 7px 17px rgba(111, 34, 59, .1);
+}
+
+
+/* Disabled states */
+
+.atelier-idle-button:disabled {
+    opacity: .65;
+    cursor: wait;
+    transform: none;
+}
+
+.atelier-idle-button:focus-visible {
+    outline: 3px solid #dca968;
+    outline-offset: 4px;
+}
+
+
+/* ============================================================
+   09. FEEDBACK AND FOOTNOTE
+============================================================ */
+
+.atelier-idle-feedback {
+    margin: 13px 0 0;
+
+    color: #b13b51;
+
+    font-size: .76rem;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.atelier-idle-feedback[hidden] {
+    display: none !important;
+}
+
+.atelier-idle-footnote {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+
+    margin-top: 21px;
+    padding-top: 16px;
+
+    border-top: 1px solid #ead8c8;
+
+    color: #937e80;
+
+    font-size: .7rem;
+}
+
+.atelier-idle-footnote span {
+    color: #a87849;
+}
+
+
+/* ============================================================
+   10. ANIMATIONS
+============================================================ */
+
+@keyframes atelier-idle-backdrop-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes atelier-idle-dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(17px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes atelier-idle-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes atelier-idle-halo {
+    0%,
+    100% {
+        opacity: .3;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: .85;
+        transform: scale(1.06);
+    }
+}
+
+@keyframes atelier-idle-gradient {
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes atelier-idle-star {
+    0%,
+    100% {
+        opacity: .55;
+        transform: scale(.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+
+/* ============================================================
+   11. MOBILE RESPONSIVENESS
+============================================================ */
+
+@media (max-width: 480px) {
+    .atelier-idle-backdrop {
+        padding: 13px;
+    }
+
+    .atelier-idle-dialog {
+        max-height: calc(100dvh - 26px);
+
+        padding: 27px 20px 23px;
+        border-radius: 18px;
+    }
+
+    .atelier-idle-shield {
+        width: 69px;
+        height: 69px;
+
+        margin-top: 23px;
+        margin-bottom: 21px;
+
+        border-radius: 20px;
+    }
+
+    .atelier-idle-shield svg {
+        width: 38px;
+        height: 38px;
+    }
+
+    .atelier-idle-title {
+        font-size: 1.8rem;
+    }
+
+    .atelier-idle-countdown {
+        padding: 16px 14px;
+    }
+
+    .atelier-idle-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .atelier-idle-button {
+        min-height: 44px;
+    }
+
+    .atelier-idle-footnote {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* ============================================================
+   12. REDUCED MOTION ACCESSIBILITY
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .atelier-idle-backdrop,
+    .atelier-idle-dialog,
+    .atelier-idle-dialog::before,
+    .atelier-idle-shield,
+    .atelier-idle-shield::after,
+    .atelier-idle-brand-star {
+        animation: none !important;
+    }
+
+    .atelier-idle-meter-fill,
+    .atelier-idle-button {
+        transition: none !important;
+    }
+}

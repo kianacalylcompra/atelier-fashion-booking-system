@@ -1,0 +1,1131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}
+            Atelier Studio | Fashion Booking
+        {% endblock %}
+    </title>
+
+    <!-- BOOTSTRAP -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- ORIGINAL ATELIER STYLES -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+    <!-- SHARED ANIMATION SYSTEM -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='atelier_motion.css') }}"
+    >
+
+    <!-- SESSION WARNING STYLES -->
+    {% if current_user.is_authenticated %}
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='atelier_idle.css') }}"
+        >
+    {% endif %}
+
+    <!--
+        UNIFIED ATELIER STUDIO THEME
+
+        This theme applies to every page.
+
+        It preserves:
+        - Existing page layouts
+        - Authentication and CSRF
+        - Role-based navigation
+        - Session timeout monitoring
+        - Existing JavaScript
+    -->
+
+    <style>
+        :root {
+            --atelier-unified-night: #351225;
+            --atelier-unified-wine: #70243e;
+            --atelier-unified-wine-light: #963b58;
+
+            --atelier-unified-gold: #dca968;
+            --atelier-unified-gold-light: #f6d9a6;
+
+            --atelier-unified-ivory: #fff8ef;
+            --atelier-unified-paper: #fffdf9;
+
+            --atelier-unified-text: #54283b;
+            --atelier-unified-muted: #806c72;
+
+            --atelier-unified-border: #e8d4c4;
+
+            --atelier-unified-error: #bb354e;
+            --atelier-unified-success: #3d7653;
+
+            /* Compatibility with existing styles */
+            --cream: #f9efe8;
+            --paper: #fffdf9;
+            --burgundy: #70243e;
+            --burgundy-dark: #46172d;
+            --rose: #b67c64;
+            --blush: #f6e8df;
+            --text: #54283b;
+            --muted: #806c72;
+            --border: #e8d4c4;
+            --green: #3d7653;
+
+            --error-bg: #fff0f2;
+            --error-border: #e7bdc5;
+            --error-text: #a7324b;
+            --error-accent: #bb354e;
+
+            --lock-bg: #fff0ed;
+            --lock-border: #e4bbc0;
+            --lock-text: #9a344a;
+
+            --success-bg: #eff8f0;
+            --success-border: #c8dfcf;
+            --success-text: #356e4d;
+            --success-accent: #3d7653;
+        }
+
+        html {
+            min-height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+
+            display: flex;
+            flex-direction: column;
+
+            color: var(--atelier-unified-text);
+
+            font-family:
+                "DM Sans",
+                Arial,
+                sans-serif;
+        }
+
+        /* Default background for internal pages.
+           Login keeps its dedicated animated background. */
+
+        body:not(.auth-page) {
+            background:
+                radial-gradient(
+                    ellipse at 12% 12%,
+                    rgba(235, 186, 155, .19),
+                    transparent 45%
+                ),
+                radial-gradient(
+                    ellipse at 90% 85%,
+                    rgba(164, 65, 98, .10),
+                    transparent 48%
+                ),
+                linear-gradient(
+                    135deg,
+                    #fffaf4,
+                    #f8eee7 65%,
+                    #f5e7df
+                );
+        }
+
+        /* ==================================================
+           GOLD TOP ACCENT
+        ================================================== */
+
+        body .atelier-topline {
+            position: relative;
+            z-index: 40;
+
+            display: block;
+
+            width: 100%;
+            height: 3px;
+            flex: 0 0 3px;
+
+            background: linear-gradient(
+                90deg,
+                #62243e,
+                #dca968 25%,
+                #ffe7b9 50%,
+                #dca968 75%,
+                #62243e
+            );
+
+            background-size: 200% 100%;
+
+            box-shadow:
+                0 0 12px rgba(255, 207, 139, .35);
+
+            animation:
+                atelier-gradient-drift
+                12s ease-in-out infinite;
+        }
+
+        /* ==================================================
+           UNIFIED BURGUNDY HEADER
+        ================================================== */
+
+        body .site-header {
+            position: relative;
+            z-index: 30;
+
+            width: 100%;
+            min-height: 75px;
+            margin: 0;
+
+            border: 0;
+            border-bottom:
+                1px solid rgba(231, 186, 119, .6);
+
+            border-radius: 0;
+
+            background: linear-gradient(
+                115deg,
+                #351225 0%,
+                #4a182f 50%,
+                #63243e 100%
+            ) !important;
+
+            color: #fff7eb;
+
+            box-shadow:
+                0 5px 21px rgba(37, 10, 25, .18);
+        }
+
+        body .site-header::after {
+            content: "";
+
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+
+            height: 1px;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 224, 165, .75),
+                transparent
+            );
+
+            pointer-events: none;
+        }
+
+        body .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 18px;
+
+            min-height: 75px;
+            padding-top: 10px;
+            padding-bottom: 10px;
+
+            background: transparent;
+        }
+
+        /* Brand */
+
+        body .site-header .atelier-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+
+            min-width: 0;
+
+            color: #f6d9a6;
+            text-decoration: none;
+
+            transition: transform .25s ease;
+        }
+
+        body .site-header .atelier-brand:hover {
+            color: #ffe8bf;
+            transform: translateY(-1px);
+        }
+
+        body .site-header .atelier-brand-mark {
+            display: grid;
+            place-items: center;
+
+            width: 42px;
+            height: 42px;
+            flex: 0 0 42px;
+
+            border:
+                1px solid rgba(238, 192, 122, .7);
+
+            border-radius: 12px;
+
+            background:
+                rgba(232, 185, 116, .13);
+
+            color: #f5d397;
+            font-size: 1.2rem;
+
+            box-shadow:
+                0 0 14px rgba(233, 179, 95, .13);
+
+            transition:
+                transform .25s ease,
+                box-shadow .25s ease;
+        }
+
+        body .site-header .atelier-brand:hover
+        .atelier-brand-mark {
+            transform: rotate(12deg);
+
+            box-shadow:
+                0 0 21px rgba(244, 199, 127, .28);
+        }
+
+        body .site-header .atelier-brand-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+
+        body .site-header .atelier-brand-name {
+            display: block;
+            margin: 0;
+
+            color: #f9e0b7;
+
+            font-family:
+                "Playfair Display",
+                Georgia,
+                serif;
+
+            font-size: 1.12rem;
+            font-weight: 650;
+            letter-spacing: .12em;
+            line-height: 1.2;
+
+            white-space: nowrap;
+        }
+
+        body .site-header .brand-light {
+            color: #f6d6a0;
+        }
+
+        body .site-header .atelier-brand-subtitle {
+            position: static;
+            display: block;
+
+            margin: 0;
+
+            color: #e2bcc8;
+
+            font-family:
+                "DM Sans",
+                Arial,
+                sans-serif;
+
+            font-size: .57rem;
+            font-weight: 600;
+            letter-spacing: .17em;
+            line-height: 1.4;
+
+            white-space: nowrap;
+        }
+
+        /* Public header caption */
+
+        body .site-header .atelier-header-caption {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+
+            margin: 0;
+
+            color: #efd0a0;
+
+            font-size: .67rem;
+            font-weight: 700;
+            letter-spacing: .15em;
+            line-height: 1.5;
+
+            text-align: right;
+        }
+
+        body .atelier-header-caption > span {
+            color: #ffe2a9;
+            font-size: 1.1rem;
+
+            animation:
+                atelier-unified-star
+                4s ease-in-out infinite;
+        }
+
+        /* ==================================================
+           AUTHENTICATED NAVIGATION
+        ================================================== */
+
+        body .atelier-header-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+
+            gap: 10px;
+        }
+
+        body .atelier-header-actions form {
+            margin: 0;
+        }
+
+        body .site-header .atelier-nav-link {
+            position: relative;
+
+            display: inline-flex;
+            align-items: center;
+
+            padding: 9px 8px;
+
+            color: #efd2d5;
+
+            font-size: .78rem;
+            font-weight: 700;
+
+            text-decoration: none;
+
+            transition: color .2s ease;
+        }
+
+        body .site-header .atelier-nav-link:hover,
+        body .site-header .atelier-nav-link:focus-visible {
+            color: #ffe0a8;
+        }
+
+        body .site-header .atelier-nav-link::after {
+            content: "";
+
+            position: absolute;
+
+            left: 8px;
+            bottom: 3px;
+
+            width: 0;
+            height: 2px;
+
+            border-radius: 3px;
+            background: #e8b574;
+
+            transition: width .25s ease;
+        }
+
+        body .site-header .atelier-nav-link:hover::after,
+        body .site-header .atelier-nav-link:focus-visible::after {
+            width: calc(100% - 16px);
+        }
+
+        /* Account chip */
+
+        body .site-header .atelier-user-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            max-width: 210px;
+            padding: 6px 10px;
+
+            border:
+                1px solid rgba(232, 188, 127, .5);
+
+            border-radius: 99px;
+
+            background:
+                rgba(255, 229, 185, .10);
+        }
+
+        body .site-header .atelier-user-symbol {
+            display: grid;
+            place-items: center;
+
+            width: 25px;
+            height: 25px;
+            flex: 0 0 25px;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    140deg,
+                    #d7a66b,
+                    #99623f
+                );
+
+            color: #fff8ea;
+            font-size: .75rem;
+        }
+
+        body .site-header .header-user {
+            color: #f5e3d6;
+
+            font-size: .75rem;
+            font-weight: 600;
+
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Logout */
+
+        body .site-header .atelier-logout {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            min-height: 37px;
+            padding: 8px 14px;
+
+            border:
+                1px solid #ddb074;
+
+            border-radius: 10px;
+
+            background:
+                rgba(229, 180, 113, .10);
+
+            color: #ffe0ad;
+
+            font-size: .77rem;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition:
+                background .25s ease,
+                transform .25s ease,
+                box-shadow .25s ease;
+        }
+
+        body .site-header .atelier-logout:hover {
+            transform: translateY(-1px);
+
+            background:
+                rgba(233, 190, 128, .23);
+
+            color: #fff0d0;
+
+            box-shadow:
+                0 5px 13px rgba(26, 7, 19, .15);
+        }
+
+        /* ==================================================
+           MAIN CONTENT
+        ================================================== */
+
+        body #atelier-main {
+            flex: 1 0 auto;
+        }
+
+        body .page-content {
+            padding-top: 27px;
+            padding-bottom: 37px;
+        }
+
+        /* ==================================================
+           SHARED FOOTER
+        ================================================== */
+
+        body .site-footer,
+        body .site-footer.atelier-footer {
+            position: relative;
+
+            width: 100%;
+            min-height: 72px;
+
+            margin: 0;
+            padding: 0;
+
+            border: 0;
+            border-top:
+                1px solid rgba(232, 189, 127, .65);
+
+            border-radius: 0;
+
+            background: linear-gradient(
+                115deg,
+                #351225 0%,
+                #49172e 50%,
+                #61233d 100%
+            ) !important;
+
+            color: #ead4d5;
+
+            box-shadow:
+                0 -6px 21px rgba(35, 10, 23, .13);
+        }
+
+        body .site-footer::before {
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+            right: 0;
+
+            height: 1px;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 220, 160, .85),
+                transparent
+            );
+
+            pointer-events: none;
+        }
+
+        body .atelier-footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+
+            gap: 12px 18px;
+
+            min-height: 72px;
+
+            padding-top: 15px;
+            padding-bottom: 15px;
+
+            background: transparent;
+        }
+
+        body .atelier-footer-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            color: #f2cd94;
+
+            font-size: .74rem;
+            font-weight: 700;
+            letter-spacing: .11em;
+        }
+
+        body .atelier-footer-brand > span {
+            color: #f5d7a2;
+            font-size: 1rem;
+        }
+
+        body .atelier-footer-copyright {
+            color: #dec4ca;
+            font-size: .72rem;
+            text-align: center;
+        }
+
+        body .atelier-footer-security {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            color: #edcf9f;
+
+            font-size: .72rem;
+            font-weight: 500;
+            text-align: right;
+        }
+
+        body .atelier-footer-security > span {
+            color: #f2c984;
+            font-size: 1rem;
+        }
+
+        /* ==================================================
+           SHARED NOTIFICATION COLORS
+        ================================================== */
+
+        body .flash-message {
+            border-radius: 10px;
+            font-size: .81rem;
+            line-height: 1.5;
+        }
+
+        body .flash-message.flash-error {
+            border:
+                1px solid #e7bdc5;
+            border-left:
+                4px solid #bb354e;
+
+            background: #fff0f2;
+            color: #a7324b;
+        }
+
+        body .flash-message.flash-error
+        > span:first-child {
+            background: #bb354e;
+            color: #fff;
+        }
+
+        body .flash-message.flash-success {
+            border:
+                1px solid #c8dfcf;
+            border-left:
+                4px solid #3d7653;
+
+            background: #eff8f0;
+            color: #356e4d;
+        }
+
+        body .flash-message.flash-success
+        > span:first-child {
+            background: #3d7653;
+            color: #fff;
+        }
+
+        /* ==================================================
+           GLOBAL FOCUS
+        ================================================== */
+
+        body :where(
+            a,
+            button,
+            input,
+            select,
+            textarea,
+            summary
+        ):focus-visible {
+            outline: 3px solid #dca968;
+            outline-offset: 3px;
+        }
+
+        /* ==================================================
+           RESPONSIVE NAVIGATION
+        ================================================== */
+
+        @media (max-width: 900px) {
+            body .header-inner {
+                gap: 12px;
+            }
+
+            body .atelier-header-actions {
+                gap: 5px;
+            }
+
+            body .site-header .atelier-user-chip {
+                max-width: 145px;
+            }
+        }
+
+        @media (max-width: 680px) {
+            body .site-header,
+            body .header-inner {
+                min-height: 67px;
+            }
+
+            body .header-inner {
+                gap: 9px;
+            }
+
+            body .site-header .atelier-brand-mark {
+                width: 36px;
+                height: 36px;
+                flex-basis: 36px;
+
+                border-radius: 10px;
+            }
+
+            body .site-header .atelier-brand-name {
+                font-size: .87rem;
+                letter-spacing: .08em;
+            }
+
+            body .site-header .atelier-brand-subtitle {
+                font-size: .46rem;
+                letter-spacing: .09em;
+            }
+
+            body .site-header .atelier-header-caption {
+                display: none;
+            }
+
+            /* Keep Sign Out accessible on mobile.
+               Existing mobile CSS hides the other
+               navigation items, as before. */
+
+            body .site-header .atelier-nav-link,
+            body .site-header .atelier-user-chip {
+                display: none;
+            }
+
+            body .site-header .atelier-logout {
+                min-height: 35px;
+                padding: 7px 10px;
+                font-size: .71rem;
+            }
+
+            body .atelier-footer-inner {
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+
+                gap: 8px;
+            }
+
+            body .atelier-footer-security {
+                text-align: center;
+            }
+
+            body .page-content {
+                padding-top: 21px;
+                padding-bottom: 29px;
+            }
+        }
+
+        /* ==================================================
+           ANIMATIONS
+        ================================================== */
+
+        @keyframes atelier-unified-star {
+            0%, 100% {
+                opacity: .6;
+                transform: scale(.93);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.12);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body .atelier-topline,
+            body .atelier-header-caption > span {
+                animation: none !important;
+            }
+
+            body .site-header .atelier-brand,
+            body .site-header .atelier-brand-mark,
+            body .site-header .atelier-nav-link,
+            body .site-header .atelier-logout {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="{% block body_class %}{% endblock %}">
+
+    <!-- ACCESSIBILITY -->
+
+    <a
+        class="atelier-skip-link"
+        href="#atelier-main"
+    >
+        Skip to content
+    </a>
+
+    <!-- DECORATIVE GOLD TOPLINE -->
+
+    <div
+        class="atelier-topline"
+        aria-hidden="true"
+    ></div>
+
+    <!-- ==========================================
+         UNIFIED SITE HEADER
+    =========================================== -->
+
+    <header class="site-header">
+
+        <div class="container header-inner">
+
+            {% if current_user.is_authenticated %}
+
+                <!-- AUTHENTICATED BRAND -->
+
+                <a
+                    class="brand atelier-brand"
+                    href="{{ url_for('admin_dashboard' if current_user.role == 'admin' else 'client_dashboard') }}"
+                    aria-label="Atelier Studio Dashboard"
+                >
+
+                    <span
+                        class="atelier-brand-mark"
+                        aria-hidden="true"
+                    >
+                        ✦
+                    </span>
+
+                    <span class="atelier-brand-copy">
+
+                        <span class="atelier-brand-name">
+                            ATELIER
+                            <span class="brand-light">
+                                STUDIO
+                            </span>
+                        </span>
+
+                        <span class="atelier-brand-subtitle">
+                            FASHION BOOKING SYSTEM
+                        </span>
+
+                    </span>
+
+                </a>
+
+                <!-- AUTHENTICATED NAVIGATION -->
+
+                <nav
+                    class="header-actions atelier-header-actions"
+                    aria-label="Account navigation"
+                >
+
+                    <!-- DASHBOARD -->
+
+                    <a
+                        class="atelier-nav-link"
+                        href="{{ url_for('admin_dashboard' if current_user.role == 'admin' else 'client_dashboard') }}"
+                    >
+                        Dashboard
+                    </a>
+
+                    <!-- ADMIN SECURITY ACTIVITY -->
+
+                    {% if current_user.role == 'admin' %}
+
+                        <a
+                            class="atelier-nav-link"
+                            href="{{ url_for('admin_security_logs') }}"
+                        >
+                            Security Activity
+                        </a>
+
+                    {% endif %}
+
+                    <!-- ACCOUNT CHIP -->
+
+                    <span
+                        class="atelier-user-chip"
+                        title="{{ current_user.full_name }}"
+                    >
+
+                        <span
+                            class="atelier-user-symbol"
+                            aria-hidden="true"
+                        >
+                            ✦
+                        </span>
+
+                        <span class="header-user">
+                            {{ current_user.full_name }}
+                        </span>
+
+                    </span>
+
+                    <!-- SECURE LOGOUT -->
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('logout') }}"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="{{ csrf_token() }}"
+                        >
+
+                        <button
+                            type="submit"
+                            class="btn-outline-atelier atelier-logout"
+                        >
+                            Sign Out
+
+                            <span aria-hidden="true">
+                                ↗
+                            </span>
+                        </button>
+
+                    </form>
+
+                </nav>
+
+            {% else %}
+
+                <!-- PUBLIC BRAND -->
+
+                <a
+                    class="brand atelier-brand"
+                    href="{{ url_for('login') }}"
+                    aria-label="Atelier Studio Sign In"
+                >
+
+                    <span
+                        class="atelier-brand-mark"
+                        aria-hidden="true"
+                    >
+                        ✦
+                    </span>
+
+                    <span class="atelier-brand-copy">
+
+                        <span class="atelier-brand-name">
+                            ATELIER
+
+                            <span class="brand-light">
+                                STUDIO
+                            </span>
+                        </span>
+
+                        <span class="atelier-brand-subtitle">
+                            FASHION BOOKING SYSTEM
+                        </span>
+
+                    </span>
+
+                </a>
+
+                <!-- PUBLIC CAPTION -->
+
+                <span
+                    class="header-caption atelier-header-caption"
+                >
+
+                    <span aria-hidden="true">
+                        ✧
+                    </span>
+
+                    TAILORED TO YOUR STORY
+
+                </span>
+
+            {% endif %}
+
+        </div>
+
+    </header>
+
+    <!-- ==========================================
+         PAGE CONTENT
+    =========================================== -->
+
+    <main
+        id="atelier-main"
+        class="{% block main_class %}container page-content{% endblock %}"
+    >
+
+        <!-- SHARED FLASH MESSAGES -->
+
+        {% block flash_messages %}
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    <div
+                        class="flash-stack"
+                        aria-live="polite"
+                    >
+
+                        {% for category, message in messages %}
+
+                            <div
+                                class="flash-message flash-{{ 'error' if category in ['danger', 'error'] else 'success' }}"
+                                role="alert"
+                            >
+
+                                <span aria-hidden="true">
+                                    {{ '!' if category in ['danger', 'error'] else '✓' }}
+                                </span>
+
+                                <span>
+                                    {{ message }}
+                                </span>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            {% endwith %}
+
+        {% endblock %}
+
+        <!-- PAGE-SPECIFIC CONTENT -->
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+    <!-- ==========================================
+         UNIFIED SITE FOOTER
+    =========================================== -->
+
+    <footer class="site-footer atelier-footer">
+
+        <div class="container atelier-footer-inner">
+
+            <span class="atelier-footer-brand">
+
+                <span aria-hidden="true">
+                    ✦
+                </span>
+
+                ATELIER STUDIO
+
+            </span>
+
+            <span class="atelier-footer-copyright">
+                © 2026 Atelier Studio.
+                Crafted with care.
+            </span>
+
+            <span class="atelier-footer-security">
+
+                <span aria-hidden="true">
+                    ◇
+                </span>
+
+                Thoughtfully tailored.
+                Carefully protected.
+
+            </span>
+
+        </div>
+
+    </footer>
+
+    <!-- ==========================================
+         AUTHENTICATED SESSION MONITORING
+    =========================================== -->
+
+    {% if current_user.is_authenticated %}
+
+        <script
+            defer
+            src="{{ url_for('static', filename='idle_timeout.js') }}"
+        ></script>
+
+    {% endif %}
+
+</body>
+</html>

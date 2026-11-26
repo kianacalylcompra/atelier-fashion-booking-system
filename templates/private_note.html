@@ -1,0 +1,664 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Private Fitting Note | Atelier Studio
+{% endblock %}
+
+{% block content %}
+
+<style>
+    /* ==========================================
+       ATELIER STUDIO
+       PRIVATE FITTING NOTE
+
+       Midnight Burgundy × Champagne Gold
+       × Soft Ivory
+
+       Scoped to this page only.
+    ========================================== */
+
+    .private-note-layout {
+        width: min(100%, 760px);
+        margin: 28px auto 55px;
+    }
+
+    .private-note-card {
+        position: relative;
+        isolation: isolate;
+
+        overflow: hidden;
+
+        padding: clamp(25px, 5vw, 43px);
+
+        border: 1px solid #e7b576;
+        border-radius: 22px;
+
+        background:
+            radial-gradient(
+                ellipse at 95% 0%,
+                rgba(248, 215, 167, .2),
+                transparent 46%
+            ),
+            linear-gradient(
+                145deg,
+                #fffdf9,
+                #fff7ef
+            );
+
+        box-shadow:
+            0 20px 55px rgba(71, 25, 44, .1),
+            0 0 0 1px rgba(220, 169, 104, .08);
+    }
+
+    /* Golden top accent */
+
+    .private-note-card::before {
+        content: "";
+
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+
+        height: 4px;
+
+        background: linear-gradient(
+            90deg,
+            #70243e,
+            #dca968,
+            #ffe7b9,
+            #dca968,
+            #70243e
+        );
+    }
+
+    /* ==========================================
+       PAGE HEADER
+    ========================================== */
+
+    .private-note-eyebrow {
+        display: inline-block;
+
+        margin: 0;
+
+        color: #a16b40;
+
+        font-size: .68rem;
+        font-weight: 800;
+        letter-spacing: .16em;
+    }
+
+    .private-note-card h1 {
+        margin: 13px 0 12px;
+
+        color: #60273e;
+
+        font-family:
+            'Playfair Display',
+            Georgia,
+            serif;
+
+        font-size: clamp(
+            2rem,
+            5vw,
+            2.8rem
+        );
+
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    .private-note-card h1 em {
+        color: #ad784c;
+
+        font-family:
+            'Playfair Display',
+            Georgia,
+            serif;
+
+        font-weight: 500;
+    }
+
+    .private-note-description {
+        max-width: 570px;
+
+        margin: 0 0 24px;
+
+        color: #806c72;
+
+        font-size: .85rem;
+        line-height: 1.75;
+    }
+
+    /* ==========================================
+       SECURITY NOTICE
+    ========================================== */
+
+    .private-note-security {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+
+        margin-bottom: 24px;
+        padding: 15px 17px;
+
+        border: 1px solid #e8d0b7;
+        border-left: 4px solid #dca968;
+        border-radius: 12px;
+
+        background: linear-gradient(
+            120deg,
+            #fcf0e2,
+            #fff9f2
+        );
+
+        color: #795564;
+
+        font-size: .81rem;
+        line-height: 1.7;
+    }
+
+    .private-note-security-icon {
+        flex-shrink: 0;
+
+        color: #a87342;
+        font-size: 1.15rem;
+        line-height: 1.4;
+    }
+
+    .private-note-security strong {
+        color: #652c42;
+    }
+
+    /* ==========================================
+       NOTIFICATIONS
+    ========================================== */
+
+    .private-note-flash-stack {
+        display: grid;
+        gap: 10px;
+
+        margin-bottom: 19px;
+    }
+
+    .private-note-flash {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+
+        padding: 12px 15px;
+
+        border-radius: 10px;
+
+        font-size: .81rem;
+        font-weight: 600;
+        line-height: 1.6;
+
+        overflow-wrap: anywhere;
+    }
+
+    /* Success: green */
+
+    .private-note-flash-success {
+        border: 1px solid #c8dfcf;
+        border-left: 4px solid #3d7653;
+
+        background: #eff8f0;
+        color: #356e4d;
+    }
+
+    /* Error: red */
+
+    .private-note-flash-error {
+        border: 1px solid #e7bdc5;
+        border-left: 4px solid #bb354e;
+
+        background: #fff0f2;
+        color: #a7324b;
+    }
+
+    .private-note-flash-icon {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+
+        width: 23px;
+        height: 23px;
+
+        border-radius: 50%;
+
+        color: white;
+        font-size: .73rem;
+        font-weight: 800;
+    }
+
+    .private-note-flash-success
+    .private-note-flash-icon {
+        background: #3d7653;
+    }
+
+    .private-note-flash-error
+    .private-note-flash-icon {
+        background: #bb354e;
+    }
+
+    /* ==========================================
+       FORM LABEL
+    ========================================== */
+
+    .private-note-label {
+        display: block;
+
+        margin-bottom: 9px;
+
+        color: #633a4c;
+
+        font-size: .82rem;
+        font-weight: 700;
+    }
+
+    /* ==========================================
+       TEXTAREA
+    ========================================== */
+
+    .private-note-textarea {
+        display: block;
+
+        width: 100%;
+        min-height: 190px;
+
+        padding: 15px 16px;
+
+        resize: vertical;
+
+        border: 1px solid #dec9ba;
+        border-radius: 12px;
+
+        outline: none;
+
+        background: #fffdfa;
+        color: #54283b;
+
+        font-family:
+            'DM Sans',
+            Arial,
+            sans-serif;
+
+        font-size: .84rem;
+        line-height: 1.75;
+
+        box-sizing: border-box;
+
+        transition:
+            border-color .25s ease,
+            background-color .25s ease,
+            box-shadow .25s ease;
+    }
+
+    .private-note-textarea::placeholder {
+        color: #a18d8d;
+    }
+
+    .private-note-textarea:hover {
+        border-color: #c8a787;
+    }
+
+    .private-note-textarea:focus {
+        background: #fff;
+
+        border-color: #bc8d56;
+
+        box-shadow:
+            0 0 0 4px rgba(220, 169, 104, .16),
+            0 5px 15px rgba(111, 34, 59, .045);
+    }
+
+    .private-note-textarea:focus-visible {
+        outline: 3px solid #dca968;
+        outline-offset: 3px;
+    }
+
+    /* ==========================================
+       HELPER TEXT
+    ========================================== */
+
+    .private-note-help {
+        margin: 10px 0 0;
+
+        color: #8e7a7e;
+
+        font-size: .75rem;
+        line-height: 1.65;
+    }
+
+    /* ==========================================
+       SAVE BUTTON
+    ========================================== */
+
+    .private-note-button {
+        position: relative;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+
+        min-height: 46px;
+
+        margin-top: 22px;
+        padding: 12px 23px;
+
+        border: 1px solid #dca968;
+        border-radius: 11px;
+
+        background: linear-gradient(
+            115deg,
+            #922f50,
+            #622039 60%,
+            #852d49
+        );
+
+        color: #fff9ef;
+
+        font-size: .84rem;
+        font-weight: 700;
+
+        cursor: pointer;
+
+        box-shadow:
+            0 7px 20px rgba(111, 34, 59, .19);
+
+        transition:
+            background-color .25s ease,
+            transform .25s ease,
+            box-shadow .25s ease;
+    }
+
+    .private-note-button:hover:not(:disabled) {
+        transform: translateY(-2px);
+
+        background: linear-gradient(
+            115deg,
+            #a53c5c,
+            #742943
+        );
+
+        color: #fff;
+
+        box-shadow:
+            0 11px 25px rgba(111, 34, 59, .26);
+    }
+
+    .private-note-button:active:not(:disabled) {
+        transform: translateY(0);
+    }
+
+    .private-note-button:disabled {
+        opacity: .65;
+        cursor: not-allowed;
+    }
+
+    .private-note-button-arrow {
+        color: #f6d9a6;
+        font-size: 1.08rem;
+    }
+
+    .private-note-button:focus-visible {
+        outline: 3px solid #dca968;
+        outline-offset: 3px;
+    }
+
+    /* ==========================================
+       FOOTER NAVIGATION
+    ========================================== */
+
+    .private-note-divider {
+        height: 1px;
+
+        margin: 26px 0 0;
+
+        background: linear-gradient(
+            90deg,
+            transparent,
+            #dcb68a,
+            transparent
+        );
+    }
+
+    .private-note-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+
+        margin-top: 22px;
+
+        color: #843e57;
+
+        font-size: .8rem;
+        font-weight: 700;
+
+        text-decoration: none;
+
+        transition:
+            color .25s ease,
+            transform .25s ease;
+    }
+
+    .private-note-back:hover {
+        color: #a36d45;
+
+        text-decoration: underline;
+        transform: translateX(-2px);
+    }
+
+    .private-note-back:focus-visible {
+        outline: 3px solid #dca968;
+        outline-offset: 3px;
+    }
+
+    /* ==========================================
+       MOBILE RESPONSIVENESS
+    ========================================== */
+
+    @media (max-width: 600px) {
+        .private-note-layout {
+            margin: 17px auto 35px;
+        }
+
+        .private-note-card {
+            padding: 25px 20px;
+
+            border-radius: 18px;
+        }
+
+        .private-note-description {
+            font-size: .81rem;
+        }
+
+        .private-note-security {
+            padding: 12px 13px;
+        }
+
+        .private-note-textarea {
+            min-height: 170px;
+        }
+
+        .private-note-button {
+            width: 100%;
+        }
+    }
+
+    /* ==========================================
+       REDUCED MOTION
+    ========================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+        .private-note-button,
+        .private-note-back,
+        .private-note-textarea {
+            transition: none !important;
+        }
+    }
+</style>
+
+
+<section class="private-note-layout">
+
+    <div class="private-note-card">
+
+        <!-- PAGE HEADING -->
+
+        <p class="private-note-eyebrow">
+            ✦ ATELIER ACCOUNT PRIVACY
+        </p>
+
+        <h1>
+            Your private <em>fitting note.</em>
+        </h1>
+
+        <p class="private-note-description">
+            Keep personal fitting preferences,
+            measurements, or instructions in
+            one secure place.
+        </p>
+
+
+        <!-- SECURITY INFORMATION -->
+
+        <div class="private-note-security">
+
+            <span
+                class="private-note-security-icon"
+                aria-hidden="true"
+            >
+                ✧
+            </span>
+
+            <span>
+                <strong>Your private note is protected.</strong>
+                It is protected with AES-256 encryption
+                before being stored in our database.
+                Only your authenticated client account
+                can view or update it.
+            </span>
+
+        </div>
+
+
+        <!-- SERVER NOTIFICATIONS -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                <div
+                    class="private-note-flash-stack"
+                    aria-live="polite"
+                >
+
+                    {% for category, message in messages %}
+
+                        {% set is_error = category in ['danger', 'error'] %}
+
+                        <div
+                            class="private-note-flash {{ 'private-note-flash-error' if is_error else 'private-note-flash-success' }}"
+                            role="alert"
+                        >
+
+                            <span
+                                class="private-note-flash-icon"
+                                aria-hidden="true"
+                            >
+                                {{ '!' if is_error else '✓' }}
+                            </span>
+
+                            <span>{{ message }}</span>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- PRIVATE NOTE FORM -->
+
+        <form
+            method="POST"
+            action="{{ url_for('private_note') }}"
+        >
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+
+            <!-- NOTE FIELD -->
+
+            <label
+                class="private-note-label"
+                for="private_note"
+            >
+                Your private fitting note
+            </label>
+
+            <textarea
+                id="private_note"
+                name="private_note"
+                class="private-note-textarea"
+                maxlength="1000"
+                placeholder="Example: Preferred sleeve length, fitting preferences, or personal measurements..."
+            >{{ private_note }}</textarea>
+
+
+            <p class="private-note-help">
+                Maximum 1,000 characters.
+                Leave the field empty and save
+                to remove your note.
+            </p>
+
+
+            <!-- SAVE BUTTON -->
+
+            <button
+                type="submit"
+                class="private-note-button"
+            >
+
+                Save Private Note
+
+                <span
+                    class="private-note-button-arrow"
+                    aria-hidden="true"
+                >
+                    ↗
+                </span>
+
+            </button>
+
+        </form>
+
+
+        <!-- RETURN TO DASHBOARD -->
+
+        <div class="private-note-divider"></div>
+
+        <a
+            href="{{ url_for('client_dashboard') }}"
+            class="private-note-back"
+        >
+            ← Back to My Dashboard
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

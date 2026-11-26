@@ -1,0 +1,746 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Security Monitoring | Atelier Studio
+{% endblock %}
+
+{% block content %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='atelier_monitoring.css') }}"
+>
+
+
+<!-- ======================================
+     SECURITY MONITORING ROOT
+======================================= -->
+
+<div
+    id="monitoring-root"
+    class="monitor-wrap"
+    data-endpoint="{{ url_for('admin_security_data') }}"
+>
+
+
+    <!-- ==================================
+         ANIMATED SECURITY HEADER
+    =================================== -->
+
+    <header class="monitor-head">
+
+        <div>
+
+            <div class="monitor-kicker">
+
+                <span
+                    class="monitor-kicker-icon"
+                    aria-hidden="true"
+                >
+                    ✦
+                </span>
+
+                ATELIER / SECURITY OPERATIONS
+
+            </div>
+
+
+            <h1>
+                Security <em>Monitoring.</em>
+            </h1>
+
+
+            <p class="monitor-muted">
+                Read-only security events ·
+                Times shown in Philippine time
+            </p>
+
+
+            <div class="monitor-updated">
+
+                <span
+                    id="monitor-updated-dot"
+                    class="monitor-updated-dot"
+                    aria-hidden="true"
+                ></span>
+
+                <span
+                    id="monitor-updated"
+                    role="status"
+                    aria-live="polite"
+                >
+                    Updated: {{ snapshot.generated_at }}
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="monitor-head-actions">
+
+            <a
+                class="monitor-back"
+                href="{{ url_for('admin_dashboard') }}"
+            >
+                ← Admin Dashboard
+            </a>
+
+
+            <!-- DECORATIVE SHIELD -->
+
+            <div
+                class="monitor-shield"
+                aria-hidden="true"
+            >
+
+                <svg
+                    viewBox="0 0 64 64"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+
+                    <path
+                        d="M32 6L49 13V29C49 40 41 49 32 55C23 49 15 40 15 29V13L32 6Z"
+                    />
+
+                    <path
+                        d="M24 31L30 37L41 25"
+                    />
+
+                </svg>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==================================
+         SECURITY SUMMARY
+    =================================== -->
+
+    <div class="monitor-section-title">
+        TODAY'S SECURITY OVERVIEW
+    </div>
+
+
+    <section
+        class="monitor-stats"
+        aria-label="Security statistics"
+    >
+
+        {% for key, label in [
+
+            ('logins_success', 'Successful logins today'),
+            ('logins_failed', 'Failed logins today'),
+            ('locked_now', 'Accounts locked now'),
+            ('ips_blocked_now', 'IP addresses blocked now'),
+            ('otps_sent', 'OTPs sent today'),
+            ('otps_failed', 'Failed OTPs today'),
+            ('alerts_sent', 'Alert emails sent today')
+
+        ] %}
+
+            <div class="monitor-stat">
+
+                <div class="monitor-stat-label">
+                    {{ label }}
+                </div>
+
+
+                <div
+                    class="monitor-stat-value"
+                    data-stat="{{ key }}"
+                >
+                    {{ snapshot.stats[key] }}
+                </div>
+
+
+                <div class="monitor-stat-bottom">
+                    Security activity
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+
+    <!-- ==================================
+         CHART AND IP MONITORING
+    =================================== -->
+
+    <div class="monitor-grid">
+
+
+        <!-- FAILED LOGIN CHART -->
+
+        <section
+            class="monitor-panel"
+            aria-labelledby="monitor-hourly-title"
+        >
+
+            <div class="monitor-panel-header">
+
+                <h2 id="monitor-hourly-title">
+                    Failed Logins by Hour
+                </h2>
+
+                <p class="monitor-muted">
+                    Last 24 hours, grouped in PHT
+                </p>
+
+            </div>
+
+
+            <div
+                id="monitor-hourly-chart"
+                class="monitor-chart"
+                role="img"
+                aria-label="Failed logins over the last 24 hours"
+            >
+
+                {% for hour in snapshot.hourly %}
+
+                    <div
+                        class="monitor-hour"
+                        title="{{ hour.label }}: {{ hour.count }} failures"
+                    >
+
+                        <span class="monitor-hour-count">
+
+                            {{ hour.count if hour.count else '' }}
+
+                        </span>
+
+
+                        <div
+                            class="monitor-hour-bar"
+                            data-height="{{ hour.height }}"
+                        ></div>
+
+
+                        <span class="monitor-hour-label">
+                            {{ hour.short }}
+                        </span>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <p class="monitor-chart-note">
+                Hourly counts are based on recorded
+                failed-login events.
+            </p>
+
+        </section>
+
+
+        <!-- TOP IP ADDRESSES -->
+
+        <section
+            class="monitor-panel"
+            aria-labelledby="monitor-top-title"
+        >
+
+            <div class="monitor-panel-header">
+
+                <h2 id="monitor-top-title">
+                    Top 5 IP Addresses
+                </h2>
+
+                <p class="monitor-muted">
+                    Most failed logins in the last 24 hours
+                </p>
+
+            </div>
+
+
+            <div class="monitor-table-wrap">
+
+                <table class="monitor-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th scope="col">IP Address</th>
+
+                            <th scope="col">Failures</th>
+
+                            <th scope="col">Status</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="monitor-ip-body">
+
+                        {% for item in snapshot.top_ips %}
+
+                            <tr>
+
+                                <td class="monitor-ip">
+                                    {{ item.ip }}
+                                </td>
+
+
+                                <td>
+                                    {{ item.attempts }}
+                                </td>
+
+
+                                <td>
+
+                                    <span
+                                        class="monitor-pill {{ 'bad' if item.blocked else '' }}"
+                                    >
+                                        {{ 'Blocked' if item.blocked else 'Not blocked' }}
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                        {% else %}
+
+                            <tr>
+
+                                <td
+                                    colspan="3"
+                                    class="monitor-empty"
+                                >
+                                    No failed logins recorded.
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- ==================================
+         MONITORING FLAGS
+    =================================== -->
+
+    <section
+        class="monitor-panel"
+        aria-labelledby="monitor-flags-title"
+    >
+
+        <div class="monitor-panel-header">
+
+            <h2 id="monitor-flags-title">
+                Security Flags
+            </h2>
+
+            <p class="monitor-muted">
+                Findings produced by the Step 15E
+                monitoring script
+            </p>
+
+        </div>
+
+
+        <div
+            id="monitor-flags"
+            class="monitor-flags"
+        >
+
+            {% for flag in snapshot.flags %}
+
+                <div class="monitor-flag">
+
+                    <div class="monitor-inline">
+
+                        <strong>
+
+                            {{ flag.pattern }}
+                            —
+                            {{ flag.target }}
+
+                        </strong>
+
+
+                        <span
+                            class="monitor-pill
+                            {{ 'bad' if flag.severity == 'HIGH' else 'warning' if flag.severity == 'MEDIUM' else '' }}"
+                        >
+                            {{ flag.severity }}
+                        </span>
+
+                    </div>
+
+
+                    <div>
+                        {{ flag.description }}
+                    </div>
+
+
+                    <small>
+                        {{ flag.day }}
+                    </small>
+
+                </div>
+
+
+            {% else %}
+
+                <p class="monitor-empty">
+                    No monitoring flags yet.
+                    Flags will appear after the
+                    monitoring script is run.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================
+         RECENT SECURITY EVENTS
+    =================================== -->
+
+    <section
+        class="monitor-panel"
+        aria-labelledby="monitor-events-title"
+    >
+
+        <div class="monitor-panel-header">
+
+            <h2 id="monitor-events-title">
+                Recent Security Events
+            </h2>
+
+            <p class="monitor-muted">
+                The latest 50 events matching
+                your selected filters
+            </p>
+
+        </div>
+
+
+        <!-- EVENT FILTER FORM -->
+
+        <form
+            id="monitor-filter-form"
+            class="monitor-filter"
+            method="GET"
+            action="{{ url_for('admin_security_logs') }}"
+        >
+
+
+            <!-- FROM DATE -->
+
+            <label class="monitor-field">
+
+                From date
+
+                <input
+                    type="date"
+                    name="start"
+                    value="{{ filters.start }}"
+                >
+
+            </label>
+
+
+            <!-- TO DATE -->
+
+            <label class="monitor-field">
+
+                To date
+
+                <input
+                    type="date"
+                    name="end"
+                    value="{{ filters.end }}"
+                >
+
+            </label>
+
+
+            <!-- EVENT TYPE -->
+
+            <label class="monitor-field">
+
+                Event type
+
+                <select name="event">
+
+                    <option value="">
+                        All events
+                    </option>
+
+
+                    {% for name in snapshot.event_types %}
+
+                        <option
+                            value="{{ name }}"
+                            {% if filters.event == name %}selected{% endif %}
+                        >
+                            {{ name }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </label>
+
+
+            <!-- USERNAME / EMAIL -->
+
+            <label class="monitor-field">
+
+                Username / email
+
+                <input
+                    type="search"
+                    name="username"
+                    maxlength="100"
+                    value="{{ filters.username }}"
+                    placeholder="Search username"
+                >
+
+            </label>
+
+
+            <!-- IP ADDRESS -->
+
+            <label class="monitor-field">
+
+                IP address
+
+                <input
+                    type="search"
+                    name="ip"
+                    maxlength="45"
+                    value="{{ filters.ip }}"
+                    placeholder="Search IP"
+                >
+
+            </label>
+
+        </form>
+
+
+        <!-- FILTER ACTIONS -->
+
+        <div class="monitor-actions">
+
+            <button
+                type="submit"
+                form="monitor-filter-form"
+                class="monitor-button"
+            >
+                Apply Filters
+            </button>
+
+
+            <a
+                class="monitor-reset"
+                href="{{ url_for('admin_security_logs') }}"
+            >
+                Clear Filters
+            </a>
+
+        </div>
+
+
+        <!-- EVENT HISTORY -->
+
+        <div class="monitor-table-wrap">
+
+            <table class="monitor-table events-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th scope="col">
+                            PHT Timestamp
+                        </th>
+
+                        <th scope="col">
+                            Event
+                        </th>
+
+                        <th scope="col">
+                            Username Entered
+                        </th>
+
+                        <th scope="col">
+                            IP
+                        </th>
+
+                        <th scope="col">
+                            Browser
+                        </th>
+
+                        <th scope="col">
+                            Result
+                        </th>
+
+                        <th scope="col">
+                            Details
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="monitor-event-body">
+
+                    {% for item in snapshot.events %}
+
+                        <tr>
+
+
+                            <!-- TIMESTAMP -->
+
+                            <td>
+                                {{ item.time }}
+                            </td>
+
+
+                            <!-- EVENT TYPE -->
+
+                            <td>
+                                {{ item.event }}
+                            </td>
+
+
+                            <!-- USERNAME -->
+
+                            <td>
+                                {{ item.username }}
+                            </td>
+
+
+                            <!-- IP ADDRESS -->
+
+                            <td class="monitor-ip">
+                                {{ item.ip }}
+                            </td>
+
+
+                            <!-- BROWSER -->
+
+                            <td class="monitor-ua">
+                                {{ item.browser }}
+                            </td>
+
+
+                            <!-- RESULT -->
+
+                            <td>
+
+                                <span
+                                    class="monitor-pill {{ '' if item.success else 'bad' }}"
+                                >
+                                    {{ 'Success' if item.success else 'Failed' }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- DETAILS -->
+
+                            <td>
+                                {{ item.details }}
+                            </td>
+
+                        </tr>
+
+
+                    {% else %}
+
+                        <tr>
+
+                            <td
+                                colspan="7"
+                                class="monitor-empty"
+                            >
+                                No matching security events.
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================
+         MONITORING INFORMATION
+    =================================== -->
+
+    <div class="monitor-footer-note">
+
+        <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+        >
+
+            <path
+                d="M12 2L20 5V11C20 16 16.5 19.5 12 22C7.5 19.5 4 16 4 11V5L12 2Z"
+            />
+
+            <path d="M9 12L11 14L15 10" />
+
+        </svg>
+
+
+        <span>
+
+            <strong>Read-only security monitoring.</strong>
+
+            This page displays recorded security
+            activity and monitoring findings.
+
+            Data refreshes automatically every
+            60 seconds while the page is visible.
+
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- ======================================
+     EXTERNAL MONITORING JAVASCRIPT
+======================================= -->
+
+<script
+    defer
+    src="{{ url_for('static', filename='atelier_monitoring.js') }}"
+></script>
+
+{% endblock %}

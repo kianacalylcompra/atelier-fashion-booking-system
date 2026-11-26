@@ -1,0 +1,1536 @@
+
+/* ======================================================
+   ATELIER STUDIO
+   COMPACT LUXURY AUTHENTICATION
+   Burgundy • Champagne Gold • Ivory
+   Medium-height login | Responsive registration
+====================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap');
+
+body.auth-page {
+    --wine: #762842;
+    --wine-dark: #42162b;
+    --gold: #dba65f;
+    --gold-light: #f6d69d;
+    --ivory: #fff9f2;
+    --text: #552b3d;
+    --muted: #806c72;
+
+    min-height: 100vh;
+    color: var(--text);
+    font-family: "DM Sans", Arial, sans-serif;
+
+    background:
+        radial-gradient(ellipse at 12% 15%,
+            rgba(246, 190, 164, .44), transparent 45%),
+        radial-gradient(ellipse at 88% 20%,
+            rgba(179, 71, 106, .55), transparent 48%),
+        radial-gradient(ellipse at 50% 90%,
+            rgba(235, 184, 118, .28), transparent 50%),
+        linear-gradient(135deg,
+            #3b1529, #71334d 45%, #9b5770 73%, #482035);
+
+    background-size: 140% 140%;
+    background-attachment: fixed;
+    animation: atelier-bg-flow 22s ease-in-out infinite alternate;
+}
+
+/* ======================================================
+   MAIN CARD
+====================================================== */
+
+.auth-main {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 15px 20px 22px;
+}
+
+.auth-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+    align-items: stretch;
+
+    width: 100%;
+    max-width: 980px;
+    min-height: 0;
+    margin: 0 auto;
+
+    border: 1.5px solid #edc18a;
+    border-radius: 23px;
+    background: var(--ivory);
+    overflow: hidden;
+
+    box-shadow:
+        0 0 0 1px rgba(255, 224, 170, .25),
+        0 23px 60px rgba(29, 7, 20, .3),
+        0 0 25px rgba(241, 185, 112, .18);
+
+    animation: atelier-card-enter .6s ease both;
+}
+
+/* ======================================================
+   LEFT BRAND PANEL
+====================================================== */
+
+.auth-hero {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 495px;
+    padding: 25px 35px;
+
+    color: #fff6ec;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at 90% 10%,
+            rgba(161, 65, 97, .36), transparent 55%),
+        linear-gradient(145deg,
+            #3f1228, #65213d 55%, #391229);
+}
+
+.auth-hero::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+
+    width: 450px;
+    height: 450px;
+    top: -360px;
+    right: -125px;
+
+    border: 1px solid rgba(255, 208, 139, .65);
+    border-radius: 50%;
+    box-shadow: 0 0 24px rgba(244, 184, 109, .25);
+    animation: atelier-arc-glow 7s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.auth-hero::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+
+    width: 550px;
+    height: 220px;
+    bottom: -169px;
+    left: -90px;
+
+    transform: rotate(-9deg);
+    border: 1px solid rgba(255, 201, 126, .65);
+    border-radius: 50%;
+    box-shadow: 0 0 19px rgba(240, 175, 99, .25);
+    pointer-events: none;
+}
+
+/* Old artwork remains unused */
+
+.auth-hero .gown-illustration,
+.auth-hero .atelier-floating-petals,
+.auth-hero .atelier-hero-sparkles,
+.auth-hero .atelier-hero-glow,
+.auth-hero .atelier-gold-arc,
+.auth-hero .atelier-hero-ornament {
+    display: none !important;
+}
+
+/* ======================================================
+   BRAND IDENTITY
+====================================================== */
+
+.auth-hero .atelier-brand-lockup {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #fbe0b1;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.09rem;
+    font-weight: 600;
+    letter-spacing: .11em;
+}
+
+.auth-hero .atelier-hanger {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+}
+
+.auth-hero .atelier-hanger svg {
+    width: 100%;
+    height: 100%;
+}
+
+.auth-hero .atelier-brand-subtitle {
+    position: relative;
+    z-index: 2;
+
+    margin: 5px 0 0;
+    color: #e8c8d0;
+
+    font-size: .59rem;
+    font-weight: 600;
+    letter-spacing: .21em;
+}
+
+.auth-hero .atelier-brand-divider {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 180px;
+    margin-top: 11px;
+    color: #f5ce8b;
+}
+
+.atelier-brand-divider::before,
+.atelier-brand-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #e8ba76);
+}
+
+.atelier-brand-divider::after {
+    transform: rotate(180deg);
+}
+
+.atelier-brand-divider span {
+    text-shadow: 0 0 12px #ffd99b;
+    animation: atelier-star-glow 4s ease-in-out infinite;
+}
+
+/* ======================================================
+   HERO MESSAGE
+====================================================== */
+
+.auth-hero .atelier-hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 385px;
+    margin-top: 18px;
+    padding: 0;
+}
+
+.auth-hero h1 {
+    margin: 0 0 11px;
+
+    color: #fff7ec;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(1.95rem, 2.55vw, 2.55rem);
+    font-weight: 500;
+    line-height: 1.14;
+    letter-spacing: -.025em;
+}
+
+.auth-hero h1 em {
+    color: #f5d39c;
+    font-style: italic;
+}
+
+.auth-hero .atelier-hero-lead {
+    max-width: 350px;
+    margin: 0;
+
+    color: #efd8db;
+    font-size: .79rem;
+    line-height: 1.58;
+}
+
+/* ======================================================
+   FEATURE HIGHLIGHTS
+====================================================== */
+
+.auth-hero .atelier-hero-features {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.atelier-hero-features > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.atelier-hero-features > div > span {
+    display: grid;
+    place-items: center;
+
+    width: 37px;
+    height: 37px;
+    flex: 0 0 37px;
+
+    border: 1px solid rgba(242, 191, 120, .61);
+    border-radius: 10px;
+    background: rgba(228, 164, 106, .12);
+    color: #f5d6a1;
+
+    transition: transform .25s, box-shadow .25s;
+}
+
+.atelier-hero-features > div:hover > span {
+    transform: translateY(-2px);
+    box-shadow: 0 0 17px rgba(245, 188, 114, .3);
+}
+
+.atelier-feature-svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.atelier-feature-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.atelier-feature-copy strong {
+    color: #fff8ed;
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.atelier-feature-copy small {
+    color: #efd9dc;
+    font-size: .7rem;
+    line-height: 1.45;
+}
+
+/* ======================================================
+   RIGHT PANEL
+====================================================== */
+
+.auth-panel {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    padding: 18px 34px;
+
+    background:
+        radial-gradient(ellipse at 50% 0%,
+            rgba(252, 216, 167, .35), transparent 55%),
+        linear-gradient(145deg,
+            #fffbf5, #fcf3e9 70%, #f9eade);
+}
+
+.auth-panel::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+
+    border: 1px solid rgba(224, 164, 96, .74);
+    border-radius: 18px;
+
+    box-shadow: inset 0 0 12px rgba(252, 218, 162, .12);
+    pointer-events: none;
+}
+
+.auth-form-inner {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 370px;
+    margin: 0 auto;
+}
+
+/* ======================================================
+   GOLDEN LAUREL SECURITY EMBLEM
+====================================================== */
+
+.atelier-security-emblem {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+
+    width: 100%;
+    height: 69px;
+    margin: 0 auto 3px;
+}
+
+.atelier-security-emblem .atelier-laurel {
+    width: 41px;
+    height: 63px;
+    flex: 0 0 41px;
+
+    color: #d99c4c;
+    filter: drop-shadow(0 0 4px rgba(241, 178, 88, .28));
+
+    animation: atelier-laurel-glow 5s ease-in-out infinite;
+}
+
+.atelier-security-emblem .atelier-laurel-right {
+    animation: atelier-laurel-right-glow 5s ease-in-out infinite;
+}
+
+.atelier-security-emblem .atelier-auth-shield {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: 57px;
+    height: 65px;
+    flex: 0 0 57px;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+
+    animation: atelier-emblem-float 6s ease-in-out infinite;
+}
+
+.atelier-security-emblem .atelier-auth-shield svg {
+    display: block;
+    width: 56px;
+    height: 64px;
+
+    filter:
+        drop-shadow(0 2px 4px rgba(117, 34, 55, .24))
+        drop-shadow(0 0 5px rgba(249, 197, 121, .26));
+}
+
+/* ======================================================
+   FORM TITLE
+====================================================== */
+
+.auth-panel h2.atelier-auth-heading {
+    margin: 0;
+
+    color: #70253e;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.87rem;
+    font-weight: 600;
+    line-height: 1.16;
+    text-align: center;
+}
+
+.auth-panel .auth-intro {
+    max-width: 320px;
+    margin: 5px auto 11px;
+
+    color: #796369;
+    font-size: .76rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+#panel-login > h3,
+#panel-login > .form-subtitle,
+#panel-register > h3,
+#panel-register > .form-subtitle {
+    display: none;
+}
+
+/* ======================================================
+   SIGN IN / REGISTER TABS
+====================================================== */
+
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+
+    width: 100%;
+    margin-bottom: 11px;
+    padding: 3px;
+
+    border: 1px solid #e8c9b3;
+    border-radius: 18px;
+    background: #fbf0e6;
+}
+
+.auth-tab {
+    min-height: 35px;
+    padding: 7px 10px;
+
+    border: 0;
+    border-radius: 15px;
+
+    background: transparent;
+    color: #773349;
+
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: .77rem;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: background .25s, color .25s, box-shadow .25s;
+}
+
+.auth-tab.active,
+.auth-tab[aria-selected="true"] {
+    color: #fff;
+    background: linear-gradient(120deg, #a03552, #721e3b);
+    box-shadow: 0 3px 10px rgba(114, 32, 61, .2);
+}
+
+.auth-tab:not(.active):hover {
+    background: #fffaf5;
+}
+
+/* ======================================================
+   INPUTS
+====================================================== */
+
+.auth-panel label {
+    display: block;
+    margin: 7px 0 4px;
+
+    color: #612d41;
+    font-size: .76rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.auth-panel label small {
+    color: #967f82;
+    font-size: .69rem;
+    font-weight: 500;
+}
+
+.auth-panel .atelier-input {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 39px;
+
+    padding: 8px 12px;
+
+    border: 1px solid #dec9ba;
+    border-radius: 9px;
+    outline: 0;
+
+    background: #fffdfa;
+    color: #482d39;
+
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: .79rem;
+
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.auth-panel .atelier-input::placeholder {
+    color: #a18b89;
+}
+
+.auth-panel .atelier-input:focus {
+    border-color: #c18b52;
+    box-shadow: 0 0 0 3px rgba(233, 183, 113, .18);
+}
+
+.auth-panel .atelier-input[aria-invalid="true"] {
+    border-color: #b53b52;
+    box-shadow: 0 0 0 3px rgba(181, 59, 82, .1);
+}
+
+/* ======================================================
+   PASSWORD TOGGLE
+====================================================== */
+
+.password-field {
+    position: relative;
+}
+
+.password-field .atelier-input {
+    padding-right: 72px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+
+    padding: 5px 8px;
+
+    border: 0;
+    border-radius: 6px;
+
+    color: #792d47;
+    background: #f8eee9;
+
+    font-size: .7rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* ======================================================
+   LOGIN OPTIONS
+====================================================== */
+
+.login-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin: 9px 0;
+}
+
+.auth-panel .remember-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    margin: 0;
+    color: #725c65;
+    font-size: .72rem;
+    font-weight: 500;
+}
+
+.remember-checkbox {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #7b2c45;
+}
+
+.forgot-link {
+    color: #802b45;
+    font-size: .71rem;
+    font-weight: 700;
+
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* ======================================================
+   CAPTCHA
+====================================================== */
+
+.auth-page .atelier-captcha-section {
+    margin: 9px 0;
+
+    border: 1px solid #e6d3c5 !important;
+    border-radius: 10px !important;
+
+    background: #fffaf6 !important;
+}
+
+.auth-page .atelier-captcha-section iframe {
+    max-width: 100%;
+}
+
+/* ======================================================
+   SIGN IN / REGISTRATION BUTTON
+====================================================== */
+
+.auth-panel .btn-primary-atelier {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 43px;
+
+    margin-top: 10px;
+    padding: 9px 15px;
+
+    border: 1.5px solid #efbd78;
+    border-radius: 20px;
+
+    color: #fff9ef;
+    background: linear-gradient(
+        110deg, #9e3150, #701c3b 55%, #962c4b);
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    overflow: hidden;
+
+    box-shadow:
+        0 0 0 2px rgba(233, 176, 101, .13),
+        0 6px 15px rgba(105, 26, 48, .21);
+
+    transition: transform .25s, box-shadow .25s;
+}
+
+.auth-panel .btn-primary-atelier::before {
+    content: "";
+
+    position: absolute;
+    top: -100%;
+    bottom: -100%;
+    left: -60%;
+    width: 28%;
+
+    transform: rotate(25deg);
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 243, 208, .55),
+        transparent);
+
+    animation: atelier-button-sweep 5.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.auth-panel .btn-primary-atelier:hover:not(:disabled) {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 0 3px rgba(233, 176, 101, .24),
+        0 9px 22px rgba(105, 26, 48, .29);
+}
+
+.auth-panel .btn-primary-atelier span {
+    position: absolute;
+    right: 15px;
+    font-size: 1.1rem;
+}
+
+.auth-panel .btn-primary-atelier:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ======================================================
+   ACCOUNT SWITCH AND FOOTNOTE
+====================================================== */
+
+.switch-prompt {
+    margin: 12px 0 5px;
+
+    color: #755e67;
+    font-size: .76rem;
+    text-align: center;
+}
+
+.switch-prompt button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+
+    color: #822e46;
+    font: inherit;
+    font-weight: 800;
+
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.form-footnote {
+    margin: 9px 0 0;
+
+    color: #947b7d;
+    font-size: .68rem;
+    line-height: 1.45;
+    text-align: center;
+}
+
+.atelier-security-footnote {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.atelier-security-footnote svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    color: #b5854f;
+}
+
+/* ======================================================
+   FLASH AND LOCKOUT MESSAGES
+====================================================== */
+
+.flash-stack {
+    display: grid;
+    gap: 7px;
+    margin: 9px 0;
+}
+
+.flash-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+
+    padding: 9px 11px;
+
+    border-radius: 9px;
+    font-size: .77rem;
+    line-height: 1.5;
+}
+
+.flash-error {
+    border: 1px solid #e5bcc3;
+    background: #fff0f1;
+    color: #96374c;
+}
+
+.flash-success {
+    border: 1px solid #c4ddca;
+    background: #f0f8f1;
+    color: #366849;
+}
+
+.login-lock-banner {
+    margin-bottom: 10px;
+    padding: 9px 11px;
+
+    border: 1px solid #e0b6be;
+    border-left: 4px solid #8c2b48;
+    border-radius: 9px;
+
+    background: #fff0ee;
+    color: #87354a;
+
+    font-size: .76rem;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+}
+
+#login-lock-count {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ======================================================
+   REGISTRATION PROGRESS
+====================================================== */
+
+.registration-progress {
+    display: flex;
+    gap: 7px;
+    margin: 12px 0 8px;
+}
+
+.registration-progress-item {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    min-width: 0;
+    padding: 8px 5px;
+
+    border: 1px solid #e4cfc0;
+    border-radius: 9px;
+
+    background: #fff3e9;
+    color: #896e70;
+
+    font-size: .71rem;
+    font-weight: 700;
+}
+
+.registration-progress-item.active {
+    border-color: #7b2a44;
+    background: #7b2a44;
+    color: #fff;
+}
+
+.registration-progress-item.complete {
+    border-color: #bfd9c4;
+    background: #edf6ee;
+    color: #41704c;
+}
+
+.registration-step-status {
+    margin: 0 0 11px;
+    color: #876e71;
+    font-size: .75rem;
+}
+
+.registration-step-error {
+    padding: 9px 11px;
+    margin-bottom: 10px;
+
+    border: 1px solid #e7bfc5;
+    border-radius: 9px;
+
+    background: #fff1f2;
+    color: #a0374c;
+    font-size: .77rem;
+}
+
+.registration-field-error {
+    margin: 5px 0 9px;
+    color: #a3364d;
+    font-size: .76rem;
+    line-height: 1.5;
+}
+
+#username-availability {
+    margin: 5px 0 9px;
+    font-size: .75rem;
+}
+
+/* ======================================================
+   PASSWORD STRENGTH
+====================================================== */
+
+.strength-container {
+    margin: 9px 0 13px;
+}
+
+.strength-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.strength-bars {
+    display: flex;
+    flex: 1;
+    gap: 5px;
+}
+
+.strength-bar {
+    flex: 1;
+    height: 5px;
+
+    border-radius: 7px;
+    background: #e5d7d1;
+
+    transition: background .25s;
+}
+
+.strength-bar.weak { background: #c55364; }
+.strength-bar.medium { background: #d69d43; }
+.strength-bar.strong { background: #508460; }
+
+.strength-text {
+    min-width: 62px;
+
+    color: #937d7d;
+    font-size: .72rem;
+    font-weight: 700;
+    text-align: right;
+}
+
+.strength-text.weak { color: #bd4a5f; }
+.strength-text.medium { color: #aa7c2e; }
+.strength-text.strong { color: #508460; }
+
+.strength-hint {
+    margin-top: 6px;
+
+    color: #8c7678;
+    font-size: .71rem;
+    line-height: 1.55;
+}
+
+/* ======================================================
+   SECURITY QUESTIONS
+====================================================== */
+
+.security-question-section {
+    margin-top: 18px;
+    padding: 14px;
+
+    border: 1px solid #e6d0bf;
+    border-radius: 12px;
+    background: #fff7ef;
+}
+
+.security-question-section h3 {
+    margin: 0 0 8px;
+
+    color: #722d46;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.17rem;
+}
+
+.security-question-section .form-subtitle {
+    margin: 0 0 11px;
+
+    color: #806c6e;
+    font-size: .75rem;
+    line-height: 1.6;
+}
+
+.security-question-section .atelier-input {
+    margin-bottom: 10px;
+}
+
+/* ======================================================
+   PRIVACY, TERMS AND CONSENT
+====================================================== */
+
+.policy-section {
+    margin-top: 13px;
+}
+
+.policy-details {
+    margin-bottom: 8px;
+
+    border: 1px solid #e7d0bf;
+    border-radius: 10px;
+
+    background: #fffaf5;
+    overflow: hidden;
+}
+
+.policy-details summary {
+    padding: 10px 12px;
+
+    color: #742c46;
+    font-size: .77rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.policy-details summary:hover {
+    background: #faeee4;
+}
+
+.policy-content {
+    padding: 0 12px 12px;
+
+    color: #776063;
+    font-size: .74rem;
+    line-height: 1.65;
+}
+
+.policy-content p {
+    margin: 8px 0;
+}
+
+.consent-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+
+    margin-top: 10px;
+    padding: 10px;
+
+    border: 1px solid #e5cfbd;
+    border-radius: 10px;
+    background: #fff3e9;
+}
+
+.consent-checkbox {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    accent-color: #7a2945;
+}
+
+.auth-panel .consent-label {
+    margin: 0;
+
+    color: #694e59;
+    font-size: .75rem;
+    font-weight: 500;
+    line-height: 1.55;
+}
+
+/* ======================================================
+   REGISTRATION NAVIGATION
+====================================================== */
+
+.registration-navigation {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 13px;
+}
+
+.registration-navigation .btn-primary-atelier {
+    flex: 1;
+    margin-top: 0;
+}
+
+.registration-back {
+    min-height: 42px;
+    padding: 8px 13px;
+
+    border: 1px solid #d9bca9;
+    border-radius: 10px;
+
+    background: #fff8f0;
+    color: #782d47;
+
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.registration-back:hover {
+    background: #f7ebe0;
+}
+
+/* ======================================================
+   IMPORTANT FUNCTIONAL VISIBILITY
+====================================================== */
+
+.auth-page [hidden] {
+    display: none !important;
+}
+
+.atelier-honeypot {
+    position: absolute;
+
+    left: -10000px;
+    top: auto;
+
+    width: 1px;
+    height: 1px;
+
+    overflow: hidden;
+}
+
+.auth-page [data-panel]:not([hidden]) {
+    animation: atelier-panel-enter .3s ease both;
+}
+
+/* ======================================================
+   ACCESSIBILITY
+====================================================== */
+
+.auth-page button:focus-visible,
+.auth-page a:focus-visible,
+.auth-page input:focus-visible,
+.auth-page select:focus-visible,
+.auth-page summary:focus-visible {
+    outline: 3px solid #d5a05d;
+    outline-offset: 3px;
+}
+
+/* ======================================================
+   ANIMATIONS
+====================================================== */
+
+@keyframes atelier-bg-flow {
+    from { background-position: 0% 0%; }
+    to { background-position: 100% 80%; }
+}
+
+@keyframes atelier-card-enter {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(.99);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes atelier-panel-enter {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes atelier-arc-glow {
+    0%, 100% { opacity: .5; }
+    50% { opacity: 1; }
+}
+
+@keyframes atelier-star-glow {
+    0%, 100% {
+        opacity: .5;
+        transform: scale(.9);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.18);
+    }
+}
+
+@keyframes atelier-laurel-glow {
+    0%, 100% {
+        opacity: .75;
+        filter: drop-shadow(0 0 3px rgba(239,174,84,.2));
+    }
+    50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 8px rgba(248,190,94,.48));
+    }
+}
+
+@keyframes atelier-laurel-right-glow {
+    0%, 100% {
+        opacity: .75;
+        transform: scaleX(-1);
+        filter: drop-shadow(0 0 3px rgba(239,174,84,.2));
+    }
+    50% {
+        opacity: 1;
+        transform: scaleX(-1);
+        filter: drop-shadow(0 0 8px rgba(248,190,94,.48));
+    }
+}
+
+@keyframes atelier-emblem-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+}
+
+@keyframes atelier-button-sweep {
+    0%, 60% { left: -60%; }
+    85%, 100% { left: 145%; }
+}
+
+/* ======================================================
+   TABLET
+====================================================== */
+
+@media (max-width: 850px) {
+    .auth-layout {
+        grid-template-columns: 1fr;
+        max-width: 570px;
+        min-height: 0;
+    }
+
+    .auth-hero {
+        min-height: 260px;
+        padding: 25px 30px;
+    }
+
+    .auth-hero .atelier-hero-content {
+        margin-top: 14px;
+    }
+
+    .auth-hero h1 {
+        font-size: 2.12rem;
+    }
+
+    .auth-hero .atelier-hero-features {
+        display: none;
+    }
+
+    .auth-panel {
+        padding: 24px 32px;
+    }
+
+    .auth-form-inner {
+        max-width: 385px;
+    }
+}
+
+/* ======================================================
+   MOBILE
+====================================================== */
+
+@media (max-width: 600px) {
+    .auth-main {
+        padding: 10px 9px 20px;
+    }
+
+    .auth-layout {
+        border-radius: 19px;
+    }
+
+    .auth-hero {
+        min-height: 230px;
+        padding: 22px 22px;
+    }
+
+    .auth-hero .atelier-brand-lockup {
+        font-size: .98rem;
+    }
+
+    .auth-hero .atelier-brand-subtitle {
+        font-size: .54rem;
+    }
+
+    .auth-hero .atelier-hero-content {
+        margin-top: 11px;
+    }
+
+    .auth-hero h1 {
+        font-size: clamp(1.75rem, 6vw, 2.1rem);
+        margin-bottom: 8px;
+    }
+
+    .auth-hero .atelier-hero-lead {
+        font-size: .73rem;
+        line-height: 1.5;
+    }
+
+    .auth-panel {
+        padding: 21px 19px;
+    }
+
+    .atelier-security-emblem {
+        height: 65px;
+    }
+
+    .atelier-security-emblem .atelier-laurel {
+        width: 38px;
+        height: 58px;
+        flex-basis: 38px;
+    }
+
+    .atelier-security-emblem .atelier-auth-shield {
+        width: 52px;
+        height: 60px;
+        flex-basis: 52px;
+    }
+
+    .atelier-security-emblem .atelier-auth-shield svg {
+        width: 52px;
+        height: 59px;
+    }
+
+    .auth-panel h2.atelier-auth-heading {
+        font-size: 1.8rem;
+    }
+
+    .registration-progress-item {
+        font-size: .66rem;
+    }
+
+    .security-question-section {
+        padding: 12px;
+    }
+}
+
+/* ======================================================
+   SMALL MOBILE
+====================================================== */
+
+@media (max-width: 390px) {
+    .auth-hero {
+        padding: 19px 16px;
+    }
+
+    .auth-hero h1 {
+        font-size: 1.65rem;
+    }
+
+    .auth-panel {
+        padding: 19px 15px;
+    }
+
+    .auth-tab {
+        font-size: .72rem;
+    }
+
+    .registration-progress-item {
+        font-size: .61rem;
+    }
+}
+
+/* ======================================================
+   REDUCED MOTION
+====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    body.auth-page,
+    .auth-layout,
+    .auth-hero::before,
+    .atelier-brand-divider span,
+    .atelier-security-emblem .atelier-laurel,
+    .atelier-security-emblem .atelier-auth-shield,
+    .auth-panel .btn-primary-atelier::before,
+    .auth-page [data-panel]:not([hidden]) {
+        animation: none !important;
+    }
+
+    .auth-page * {
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* ==========================================
+   ATELIER STUDIO
+   REFINED RED VALIDATION MESSAGES
+========================================== */
+
+/* Error messages directly below login inputs */
+.auth-page #login-form .field-error,
+.auth-page #login-form .invalid-feedback,
+.auth-page #login-form .error-message,
+.auth-page #login-form .atelier-field-error,
+.auth-page #login-form .validation-error,
+.auth-page #login-form [role="alert"]:not(.flash-message),
+.auth-page #registration-form .registration-field-error,
+.auth-page #registration-form .atelier-field-error {
+    display: block;
+
+    margin: 5px 0 10px;
+    padding: 0 0 0 17px;
+
+    color: #bb354e !important;
+
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: .75rem;
+    font-weight: 600;
+    line-height: 1.45;
+
+    position: relative;
+}
+
+/* Small red dot before errors */
+.auth-page #login-form .field-error::before,
+.auth-page #login-form .invalid-feedback::before,
+.auth-page #login-form .error-message::before,
+.auth-page #login-form .atelier-field-error::before,
+.auth-page #login-form .validation-error::before,
+.auth-page #login-form [role="alert"]:not(.flash-message)::before,
+.auth-page #registration-form .registration-field-error::before,
+.auth-page #registration-form .atelier-field-error::before {
+    content: "!";
+    position: absolute;
+
+    left: 0;
+    top: 2px;
+
+    display: grid;
+    place-items: center;
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+
+    background: #bb354e;
+    color: #fff;
+
+    font-size: 9px;
+    font-weight: 800;
+}
+
+/* Invalid input border matching the messages */
+.auth-page .atelier-input[aria-invalid="true"],
+.auth-page .atelier-input.is-invalid {
+    border-color: #bb354e !important;
+
+    box-shadow:
+        0 0 0 2px rgba(187, 53, 78, .08) !important;
+}
+
+/* Keep valid fields clean */
+.auth-page .atelier-input:not([aria-invalid="true"]):not(.is-invalid):focus {
+    border-color: #c18b52;
+    box-shadow: 0 0 0 3px rgba(233, 183, 113, .18);
+}
+
+
+
+/* ==========================================
+   COMPACT CAPTCHA SPACING FIX
+   ========================================== */
+
+/* Remove empty login options spacing */
+#login-form .login-tools:not(:has(.forgot-link)) {
+    display: none !important;
+}
+
+/* Keep Forgot Password compact when visible */
+#login-form .login-tools {
+    margin: 4px 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+}
+
+/* Compact CAPTCHA container */
+.auth-page #login-form .atelier-captcha-section {
+    margin: 4px 0 8px !important;
+    padding: 8px 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Prevent unnecessary CAPTCHA spacing */
+#login-form .atelier-recaptcha {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Bring Sign In button closer to CAPTCHA */
+#login-form #sign-in-button {
+    margin-top: 5px !important;
+}
+
+/* Keep registration CAPTCHA compact too */
+#registration-form .atelier-captcha-section {
+    margin: 6px 0 10px !important;
+    padding: 8px 0 !important;
+}
+
+
+
+/* ==========================================
+   CAPTCHA BOX FIX
+   ========================================== */
+
+.auth-page #login-form .atelier-captcha-section,
+.auth-page #registration-form .atelier-captcha-section {
+    display: block !important;
+    width: 100% !important;
+    margin: 6px 0 8px !important;
+    padding: 12px !important;
+    border: 1px solid #e9dbd4 !important;
+    border-radius: 12px !important;
+    background: #fffbf8 !important;
+    box-sizing: border-box !important;
+}
+
+.auth-page .atelier-recaptcha {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#login-form .login-tools:not(:has(.forgot-link)) {
+    display: none !important;
+}
+
+#login-form #sign-in-button {
+    margin-top: 6px !important;
+}
+
+

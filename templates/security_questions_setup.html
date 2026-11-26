@@ -1,0 +1,330 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Security Questions | Atelier Studio
+{% endblock %}
+
+{% block body_class %}auth-page{% endblock %}
+{% block main_class %}auth-main{% endblock %}
+
+{% block content %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='verify_email.css') }}"
+>
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='atelier_recovery.css') }}"
+>
+
+<div class="otp-layout atelier-recovery">
+
+    <section
+        class="studio-card recovery-card atelier-questions-card"
+        aria-labelledby="questions-heading"
+    >
+
+        <!-- ATELIER HEADER -->
+
+        <div class="recovery-topbar">
+
+            <span class="recovery-mini-brand">
+                <span aria-hidden="true">✦</span>
+                ATELIER STUDIO
+            </span>
+
+            <span class="recovery-status-pill">
+                ACCOUNT SECURITY
+            </span>
+
+        </div>
+
+
+        <!-- ANIMATED SECURITY SHIELD -->
+
+        <div class="recovery-emblem" aria-hidden="true">
+
+            <svg
+                viewBox="0 0 64 64"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+
+                <path
+                    d="M32 6L49 13V29C49 40 41 49 32 55C23 49 15 40 15 29V13L32 6Z"
+                    stroke-width="2.6"
+                    stroke-linejoin="round"
+                />
+
+                <path
+                    d="M24 31L30 37L40 25"
+                    stroke-width="2.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+
+            </svg>
+
+        </div>
+
+
+        <span class="eyebrow recovery-eyebrow">
+            ATELIER ACCOUNT SECURITY
+        </span>
+
+        <h1
+            id="questions-heading"
+            class="recovery-title"
+        >
+            Security <em>Questions.</em>
+        </h1>
+
+        <p class="recovery-description">
+            Set up three unique security questions
+            to help protect and recover your account.
+
+            Your answers will be securely hashed
+            and stored in the database.
+        </p>
+
+
+        {% if enrolled %}
+
+            <!-- COMPLETED ENROLLMENT -->
+
+            <div
+                class="recovery-success"
+                role="status"
+            >
+
+                <div
+                    class="recovery-success-icon"
+                    aria-hidden="true"
+                >
+                    ✓
+                </div>
+
+                <h2>Setup Completed</h2>
+
+                <p>
+                    Your three security questions
+                    have already been registered.
+                </p>
+
+                <p>
+                    Your answers cannot be viewed
+                    or changed on this page.
+                </p>
+
+            </div>
+
+
+        {% else %}
+
+            <!-- SECURITY NOTICE -->
+
+            <div class="recovery-notice">
+
+                <span
+                    class="recovery-notice-icon"
+                    aria-hidden="true"
+                >
+                    ◇
+                </span>
+
+                <span>
+                    <strong>Choose three different questions.</strong>
+
+                    Answers must contain 2–50 characters,
+                    using letters and single spaces only.
+                    Answers are not case-sensitive.
+                </span>
+
+            </div>
+
+
+            <!-- SECURITY QUESTIONS FORM -->
+
+            <form
+                id="question-setup-form"
+                method="POST"
+                action="{{ url_for('security_questions_setup') }}"
+                class="recovery-form"
+            >
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+
+                {% for slot in range(1, 4) %}
+
+                    <div class="recovery-question-group">
+
+                        <div class="recovery-question-number">
+
+                            <span aria-hidden="true">
+                                {{ slot }}
+                            </span>
+
+                            SECURITY QUESTION {{ slot }}
+
+                        </div>
+
+
+                        <!-- QUESTION SELECT -->
+
+                        <div class="recovery-field">
+
+                            <label
+                                for="security-question-{{ slot }}"
+                            >
+                                Choose Question
+                                <span class="recovery-required">*</span>
+                            </label>
+
+                            <select
+                                id="security-question-{{ slot }}"
+                                name="security_question_{{ slot }}"
+                                class="atelier-input"
+                                required
+                            >
+
+                                <option
+                                    value=""
+                                    disabled
+                                    selected
+                                >
+                                    Choose a question
+                                </option>
+
+                                {% for number, question in questions.items() %}
+
+                                    <option value="{{ number }}">
+                                        Q{{ number }} — {{ question }}
+                                    </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- SECRET ANSWER -->
+
+                        <div class="recovery-field">
+
+                            <label
+                                for="security-answer-{{ slot }}"
+                            >
+                                Answer {{ slot }}
+                                <span class="recovery-required">*</span>
+                            </label>
+
+                            <div class="recovery-password-field">
+
+                                <input
+                                    id="security-answer-{{ slot }}"
+                                    name="security_answer_{{ slot }}"
+                                    type="password"
+                                    class="atelier-input"
+                                    placeholder="Enter your answer"
+                                    minlength="2"
+                                    maxlength="50"
+                                    pattern="[A-Za-z]+( [A-Za-z]+)*"
+                                    autocomplete="off"
+                                    data-reveal-name="answer {{ slot }}"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    class="recovery-toggle"
+                                    data-reveal-target="security-answer-{{ slot }}"
+                                    aria-label="Show answer {{ slot }}"
+                                    aria-pressed="false"
+                                >
+                                    Show
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+
+                <!-- DUPLICATE QUESTION ERROR -->
+
+                <p
+                    id="question-duplicates"
+                    class="recovery-inline-alert"
+                    role="alert"
+                    aria-live="polite"
+                    hidden
+                ></p>
+
+
+                <!-- SAVE BUTTON -->
+
+                <button
+                    type="submit"
+                    class="btn-primary-atelier recovery-submit"
+                >
+
+                    Save Security Questions
+
+                    <span
+                        class="recovery-submit-arrow"
+                        aria-hidden="true"
+                    >
+                        ↗
+                    </span>
+
+                </button>
+
+            </form>
+
+        {% endif %}
+
+
+        <!-- RETURN TO DASHBOARD -->
+
+        <div class="recovery-divider"></div>
+
+        <div class="recovery-footer-links">
+
+            <a
+                class="recovery-back-link"
+                href="{{ url_for(dashboard_endpoint) }}"
+            >
+                ← Return to Dashboard
+            </a>
+
+        </div>
+
+
+        <p class="recovery-footnote">
+            ✦ Thoughtfully tailored.
+            Carefully protected.
+        </p>
+
+    </section>
+
+</div>
+
+
+<script
+    defer
+    src="{{ url_for('static', filename='atelier_recovery.js') }}"
+></script>
+
+{% endblock %}
