@@ -1,12 +1,15 @@
 
-/* ==============================================
+/* ============================================================
    ATELIER STUDIO
-   10-SECOND ABSOLUTE SESSION TIMEOUT
+   FINAL 15-MINUTE IDLE SESSION TIMEOUT
 
-   Temporary testing mode.
-   Mouse movement and dashboard activity cannot
-   extend the authenticated session.
-============================================== */
+   - 15 minutes without activity: automatic logout
+   - 60-second warning countdown
+   - Mouse, keyboard, touch and scroll reset idle time
+   - Stay Signed In button extends the session
+   - Server verifies the actual expiration time
+   - Background status checks do not renew the session
+   ============================================================ */
 
 (() => {
     "use strict";
@@ -18,21 +21,37 @@
     window.__atelierIdleInitialized = true;
 
     const STATUS_URL = "/session-idle/status";
+    const STAY_URL = "/session-idle/stay";
     const LOGIN_URL = "/?timeout=1";
     const LOGOUT_URL = "/logout";
 
-    const SESSION_SECONDS = 10;
-    const WARN_AT = 5;
-    const STATUS_INTERVAL = 1000;
+    const DEFAULT_SESSION_SECONDS = 15 * 60;
+    const DEFAULT_WARNING_SECONDS = 60;
+
+    const STATUS_INTERVAL = 5000;
+    const DISPLAY_INTERVAL = 250;
+
+    // Limit automatic activity requests to one every 15 seconds.
+    const ACTIVITY_THROTTLE_MS = 15000;
 
     function initialize() {
-        if (!document.body) return;
+        if (!document.body) {
+            return;
+        }
 
         let csrf = "";
-        let deadline = Date.now() + SESSION_SECONDS * 1000;
+
+        let deadline =
+            Date.now() + DEFAULT_SESSION_SECONDS * 1000;
+
+        let warningSeconds = DEFAULT_WARNING_SECONDS;
+
         let checking = false;
+        let extending = false;
         let redirected = false;
         let showing = false;
+
+        let lastActivityRequest = 0;
         let previousFocus = null;
 
         const logoutToken = document.querySelector(
@@ -43,9 +62,9 @@
             csrf = logoutToken.value || "";
         }
 
-        // ======================================
-        // BUILD THE EXISTING WARNING DESIGN
-        // ======================================
+        // ====================================================
+        // BUILD EXISTING ATELIER WARNING DESIGN
+        // ====================================================
 
         const backdrop = document.createElement("div");
 
@@ -74,8 +93,10 @@
                     class="atelier-idle-shield"
                     aria-hidden="true"
                 >
-                    <svg viewBox="0 0 64 64"
-                         xmlns="http://www.w3.org/2000/svg">
+                    <svg
+                        viewBox="0 0 64 64"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
                         <path
                             d="M32 6L49 13V29C49 40 41 49 32 55C23 49 15 40 15 29V13L32 6Z"
                         />
@@ -106,10 +127,11 @@
                     id="atelier-idle-description"
                     class="atelier-idle-description"
                 >
-                    For this security test, Atelier
-                    automatically signs you out
-                    10 seconds after login, even if
-                    you are actively using the dashboard.
+                    For your account security, Atelier
+                    automatically signs you out after
+                    15 minutes of inactivity.
+                    Select Stay Signed In to continue
+                    your session.
                 </p>
 
                 <div class="atelier-idle-countdown">
@@ -120,10 +142,10 @@
                     <time
                         id="atelier-idle-time"
                         class="atelier-idle-time"
-                        datetime="PT5S"
+                        datetime="PT60S"
                         role="timer"
                         aria-live="off"
-                    >00:05</time>
+                    >01:00</time>
 
                     <span class="atelier-idle-countdown-caption">
                         Before automatic sign-out
@@ -135,8 +157,8 @@
                         role="progressbar"
                         aria-label="Session time remaining"
                         aria-valuemin="0"
-                        aria-valuemax="5"
-                        aria-valuenow="5"
+                        aria-valuemax="60"
+                        aria-valuenow="60"
                     >
                         <span
                             id="atelier-idle-meter-fill"
@@ -150,10 +172,8 @@
                         type="button"
                         id="atelier-idle-stay"
                         class="atelier-idle-button atelier-idle-stay"
-                        disabled
-                        title="Absolute sessions cannot be extended"
                     >
-                        Fixed Session
+                        Stay Signed In
                     </button>
 
                     <button
@@ -211,9 +231,9 @@
             "atelier-idle-feedback"
         );
 
-        // ======================================
+        // ====================================================
         // TIMER HELPERS
-        // ======================================
+        // ====================================================
 
         function remaining() {
             return Math.max(
@@ -233,8 +253,15 @@
             );
         }
 
+        function updateDeadline(seconds) {
+            deadline =
+                Date.now() + Math.max(0, seconds) * 1000;
+        }
+
         function toLogin() {
-            if (redirected) return;
+            if (redirected) {
+                return;
+            }
 
             redirected = true;
             window.location.replace(LOGIN_URL);
@@ -245,12 +272,14 @@
             feedback.hidden = !message;
         }
 
-        // ======================================
+        // ====================================================
         // WARNING VISIBILITY
-        // ======================================
+        // ====================================================
 
         function setWarning(value) {
-            if (showing === value) return;
+            if (showing === value) {
+                return;
+            }
 
             showing = value;
             backdrop.hidden = !value;
@@ -262,10 +291,14 @@
 
             if (value) {
                 previousFocus = document.activeElement;
-                showFeedback(
-                    "This session cannot be extended."
-                );
-                leave.focus();
+
+                showFeedback("");
+
+                stay.disabled = false;
+                leave.disabled = false;
+
+                stay.focus();
+
             } else {
                 showFeedback("");
 
@@ -282,12 +315,14 @@
             }
         }
 
-        // ======================================
-        // UPDATE COUNTDOWN
-        // ======================================
+        // ====================================================
+        // UPDATE WARNING COUNTDOWN
+        // ====================================================
 
         function refreshDisplay() {
-            if (redirected) return;
+            if (redirected) {
+                return;
+            }
 
             const seconds = remaining();
 
@@ -302,13 +337,12 @@
                 progressFill.style.transform =
                     "scaleX(0)";
 
-                // The server validates the expiry;
-                // this prevents a stale dashboard.
+                // The Flask server confirms actual expiration.
                 checkStatus();
                 return;
             }
 
-            if (seconds > WARN_AT) {
+            if (seconds > warningSeconds) {
                 setWarning(false);
                 return;
             }
@@ -324,11 +358,16 @@
 
             const fraction = Math.min(
                 1,
-                seconds / WARN_AT
+                seconds / warningSeconds
             );
 
             progressFill.style.transform =
                 "scaleX(" + fraction + ")";
+
+            progress.setAttribute(
+                "aria-valuemax",
+                String(warningSeconds)
+            );
 
             progress.setAttribute(
                 "aria-valuenow",
@@ -337,21 +376,23 @@
 
             timeDisplay.classList.toggle(
                 "is-urgent",
-                seconds <= 5
+                seconds <= 10
             );
 
             progressFill.classList.toggle(
                 "is-urgent",
-                seconds <= 5
+                seconds <= 10
             );
         }
 
-        // ======================================
-        // ASK SERVER FOR REAL REMAINING TIME
-        // ======================================
+        // ====================================================
+        // CHECK AUTHENTICATED SESSION WITH THE SERVER
+        // ====================================================
 
         async function checkStatus() {
-            if (checking || redirected) return;
+            if (checking || redirected || extending) {
+                return;
+            }
 
             checking = true;
 
@@ -359,6 +400,7 @@
                 const response = await fetch(
                     STATUS_URL,
                     {
+                        method: "GET",
                         credentials: "same-origin",
                         cache: "no-store",
                         headers: {
@@ -375,16 +417,13 @@
                     return;
                 }
 
-                if (
-                    !response.ok ||
-                    response.redirected
-                ) {
+                if (!response.ok || response.redirected) {
                     return;
                 }
 
                 const state = await response.json();
 
-                if (!state.authenticated) {
+                if (!state.authenticated || state.expired) {
                     toLogin();
                     return;
                 }
@@ -393,93 +432,324 @@
                     csrf = state.csrf_token;
                 }
 
-                const seconds = Number(
-                    state.remaining
-                );
+                if (
+                    Number.isFinite(
+                        Number(state.warning_seconds)
+                    )
+                ) {
+                    warningSeconds = Number(
+                        state.warning_seconds
+                    );
+                }
+
+                const seconds = Number(state.remaining);
 
                 if (!Number.isFinite(seconds)) {
                     return;
                 }
 
-                // Server is authoritative.
-                // No activity event can increase this time.
-                deadline = Date.now() +
-                    Math.max(0, seconds) * 1000;
-
-                // If integer rounding places the client
-                // at zero slightly early, the next status
-                // poll will confirm the actual expiry.
-                if (seconds <= 0) {
-                    setWarning(true);
-                } else {
-                    refreshDisplay();
-                }
+                updateDeadline(seconds);
+                refreshDisplay();
 
             } catch (error) {
                 console.warn(
-                    "Could not verify session status."
+                    "Could not verify session status.",
+                    error
                 );
+
             } finally {
                 checking = false;
             }
         }
 
-        // ======================================
-        // MANUAL CSRF-PROTECTED LOGOUT
-        // ======================================
+        // ====================================================
+        // EXTEND SESSION THROUGH CSRF-PROTECTED POST REQUEST
+        // ====================================================
 
-        leave.addEventListener("click", function () {
-            if (redirected) return;
+        async function extendSession(showResult = false) {
+            if (extending || redirected) {
+                return;
+            }
+
+            if (remaining() <= 0) {
+                await checkStatus();
+                return;
+            }
 
             if (!csrf) {
+                await checkStatus();
+
+                if (!csrf) {
+                    if (showResult) {
+                        showFeedback(
+                            "Unable to verify your session. " +
+                            "Please try again."
+                        );
+                    }
+                    return;
+                }
+            }
+
+            extending = true;
+
+            if (showResult) {
+                stay.disabled = true;
+
                 showFeedback(
-                    "Unable to confirm logout. Please try again."
+                    "Extending your session..."
                 );
+            }
+
+            try {
+                const response = await fetch(
+                    STAY_URL,
+                    {
+                        method: "POST",
+                        credentials: "same-origin",
+                        cache: "no-store",
+                        headers: {
+                            "Accept": "application/json",
+                            "X-CSRFToken": csrf
+                        }
+                    }
+                );
+
+                if (
+                    response.status === 401 ||
+                    response.status === 403
+                ) {
+                    if (response.status === 401) {
+                        toLogin();
+                    } else {
+                        showFeedback(
+                            "Security verification failed. " +
+                            "Please try again."
+                        );
+                    }
+                    return;
+                }
+
+                if (!response.ok || response.redirected) {
+                    throw new Error(
+                        "Unable to extend session."
+                    );
+                }
+
+                const state = await response.json();
+
+                if (!state.authenticated || state.expired) {
+                    toLogin();
+                    return;
+                }
+
+                if (state.extended) {
+                    const seconds = Number(
+                        state.remaining
+                    );
+
+                    if (Number.isFinite(seconds)) {
+                        updateDeadline(seconds);
+                    }
+
+                    lastActivityRequest = Date.now();
+
+                    setWarning(false);
+                    refreshDisplay();
+                }
+
+            } catch (error) {
+                if (showResult) {
+                    showFeedback(
+                        "Unable to extend the session. " +
+                        "Check your connection and try again."
+                    );
+                }
+
+                console.warn(
+                    "Session extension failed.",
+                    error
+                );
+
+            } finally {
+                extending = false;
+                stay.disabled = false;
+            }
+        }
+
+        // ====================================================
+        // AUTOMATIC RENEWAL FROM REAL USER ACTIVITY
+        // ====================================================
+
+        function registerActivity() {
+            if (redirected || showing || document.hidden) {
+                return;
+            }
+
+            if (remaining() <= 0) {
                 checkStatus();
                 return;
             }
 
-            const form = document.createElement("form");
-            form.method = "POST";
-            form.action = LOGOUT_URL;
+            const now = Date.now();
 
-            const token = document.createElement("input");
-            token.type = "hidden";
-            token.name = "csrf_token";
-            token.value = csrf;
+            if (
+                now - lastActivityRequest <
+                ACTIVITY_THROTTLE_MS
+            ) {
+                return;
+            }
 
-            form.appendChild(token);
-            document.body.appendChild(form);
+            lastActivityRequest = now;
 
-            leave.disabled = true;
-            stay.disabled = true;
+            extendSession(false);
+        }
 
-            form.submit();
-        });
+        const activityOptions = {
+            passive: true
+        };
 
-        // ======================================
-        // KEYBOARD CONTROL FOR WARNING
-        // ======================================
+        document.addEventListener(
+            "pointerdown",
+            registerActivity,
+            activityOptions
+        );
+
+        document.addEventListener(
+            "mousemove",
+            registerActivity,
+            activityOptions
+        );
+
+        document.addEventListener(
+            "keydown",
+            registerActivity,
+            activityOptions
+        );
+
+        document.addEventListener(
+            "touchstart",
+            registerActivity,
+            activityOptions
+        );
+
+        document.addEventListener(
+            "scroll",
+            registerActivity,
+            activityOptions
+        );
+
+        document.addEventListener(
+            "wheel",
+            registerActivity,
+            activityOptions
+        );
+
+        // ====================================================
+        // STAY SIGNED IN BUTTON
+        // ====================================================
+
+        stay.addEventListener(
+            "click",
+            function () {
+                extendSession(true);
+            }
+        );
+
+        // ====================================================
+        // MANUAL CSRF-PROTECTED LOGOUT
+        // ====================================================
+
+        leave.addEventListener(
+            "click",
+            function () {
+                if (redirected) {
+                    return;
+                }
+
+                if (!csrf) {
+                    showFeedback(
+                        "Unable to verify logout. " +
+                        "Please try again."
+                    );
+
+                    checkStatus();
+                    return;
+                }
+
+                const form = document.createElement("form");
+
+                form.method = "POST";
+                form.action = LOGOUT_URL;
+
+                const token = document.createElement("input");
+
+                token.type = "hidden";
+                token.name = "csrf_token";
+                token.value = csrf;
+
+                form.appendChild(token);
+                document.body.appendChild(form);
+
+                leave.disabled = true;
+                stay.disabled = true;
+
+                form.submit();
+            }
+        );
+
+        // ====================================================
+        // KEYBOARD ACCESSIBILITY
+        // ====================================================
 
         document.addEventListener(
             "keydown",
             function (event) {
-                if (!showing) return;
+                if (!showing) {
+                    return;
+                }
 
                 if (event.key === "Escape") {
                     event.preventDefault();
                 }
 
-                if (event.key === "Tab") {
+                if (event.key !== "Tab") {
+                    return;
+                }
+
+                const buttons = [
+                    stay,
+                    leave
+                ].filter((button) => !button.disabled);
+
+                if (buttons.length === 0) {
                     event.preventDefault();
-                    leave.focus();
+                    dialog.focus();
+                    return;
+                }
+
+                const first = buttons[0];
+                const last = buttons[buttons.length - 1];
+
+                if (
+                    event.shiftKey &&
+                    document.activeElement === first
+                ) {
+                    event.preventDefault();
+                    last.focus();
+
+                } else if (
+                    !event.shiftKey &&
+                    document.activeElement === last
+                ) {
+                    event.preventDefault();
+                    first.focus();
                 }
             }
         );
 
-        // ======================================
-        // CHECK WHEN RETURNING TO THE PAGE
-        // ======================================
+        // ====================================================
+        // CHECK SESSION WHEN RETURNING TO THE PAGE
+        // ====================================================
 
         document.addEventListener(
             "visibilitychange",
@@ -497,9 +767,9 @@
             }
         );
 
-        // ======================================
-        // INITIALIZE SESSION MONITORING
-        // ======================================
+        // ====================================================
+        // INITIALIZE MONITORING
+        // ====================================================
 
         checkStatus();
 
@@ -510,12 +780,8 @@
 
         window.setInterval(
             refreshDisplay,
-            250
+            DISPLAY_INTERVAL
         );
-
-        // Intentionally NO mousemove, pointerdown,
-        // keydown, scroll, touchstart, or activity-
-        // based session renewal handlers.
     }
 
     if (document.readyState === "loading") {
